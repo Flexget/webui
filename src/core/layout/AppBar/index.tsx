@@ -29,6 +29,9 @@ const appbar = (theme: Theme) => css`
   background-color: ${theme.palette.primary.main};
   color: ${theme.palette.primary.contrastText};
   min-height: ${theme.typography.pxToRem(theme.mixins.appBar.minHeight)};
+  /* anchors LoadingBar's absolute positioning so it overlays instead of
+     pushing page content down/up as requests start and finish */
+  position: relative;
 `;
 
 const contextualAppBar = (theme: Theme) => css`
