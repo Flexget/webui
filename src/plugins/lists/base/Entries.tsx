@@ -12,6 +12,7 @@ import { Options } from './types';
 import { ListContainer, useGetLists, actions } from './hooks/list';
 import { EntryContainer } from './hooks/entry';
 import AddFab from './AddFab';
+import AddListDialog from './AddFab/AddListDialog';
 import TabList from './TabList';
 import RemoveListDialog from './RemoveListDialog';
 
@@ -33,9 +34,12 @@ const Entries: FC = () => {
     [dispatch, setOptions],
   );
   const [removeIsOpen, { open: removeOpen, close: removeClose }] = useOverlayState();
+  const [addListIsOpen, { open: addListOpen, close: addListClose }] = useOverlayState();
   const content = useMemo(
-    () => <TabList handleChange={handleChange} listId={listId} lists={lists} />,
-    [handleChange, listId, lists],
+    () => (
+      <TabList handleChange={handleChange} listId={listId} lists={lists} onAddList={addListOpen} />
+    ),
+    [addListOpen, handleChange, listId, lists],
   );
 
   const menuProps: OverflowMenuProps[] = useMemo(
@@ -61,6 +65,7 @@ const Entries: FC = () => {
       </Formik>
       <EntryList options={options} />
       <AddFab />
+      <AddListDialog open={addListIsOpen} onClose={addListClose} />
       <RemoveListDialog open={removeIsOpen} onClose={removeClose} />
     </EntryContainer.Provider>
   );
