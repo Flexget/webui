@@ -19,7 +19,7 @@ const color = (theme: Theme, hex: string) =>
       `;
 
 const table = css`
-  font-size: 1rem;
+  font-size: 1.15rem;
 `;
 
 interface Props {
@@ -51,14 +51,14 @@ const LogTable: FC<Props> = ({ messages }) => {
                 <Table
                   css={table}
                   rowCount={messages.length}
-                  rowHeight={20}
+                  rowHeight={24}
                   headerHeight={50}
                   width={actualWidth}
                   height={actualHeight}
                   rowGetter={({ index }) => messages[index]}
                   rowClassName={({ index }) => cssMap[messages[index]?.logLevel]}
                 >
-                  <Column label="Time" dataKey="timestamp" width={100} />
+                  <Column label="Time" dataKey="timestamp" width={130} />
                   <Column label="Level" dataKey="logLevel" width={100} />
                   <Column label="Plugin" dataKey="plugin" width={100} />
                   <Column label="Task" dataKey="task" width={100} />
