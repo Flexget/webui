@@ -69,6 +69,17 @@ const addButton = (theme: Theme) => css`
   margin: ${theme.spacing(2)};
 `;
 
+const listItem = css`
+  &:hover .MuiIconButton-root,
+  .MuiIconButton-root:focus-visible {
+    opacity: 1;
+  }
+
+  .MuiIconButton-root {
+    opacity: 0;
+  }
+`;
+
 const filterField = (theme: Theme) => css`
   width: calc(100% - ${theme.spacing(4)});
   margin: 0 ${theme.spacing(2)} ${theme.spacing(1)};
@@ -148,6 +159,7 @@ const SectionItems: FC<Props> = ({ section }) => {
             <ListItem
               key={name}
               disablePadding
+              css={listItem}
               secondaryAction={
                 <IconButton edge="end" aria-label="remove" onClick={() => setRemoveTarget(name)}>
                   <Delete />
