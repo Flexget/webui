@@ -7,7 +7,7 @@ import {
   ListItemButton,
   ListItemText,
   IconButton,
-  Fab,
+  Button,
   Typography,
   Theme,
 } from '@mui/material';
@@ -32,6 +32,7 @@ const singular = (section: string) => (section === 'tasks' ? 'task' : 'template'
 const splitView = css`
   display: flex;
   flex: 1;
+  height: 100%;
   min-height: 0;
 `;
 
@@ -39,6 +40,7 @@ const listPane = (theme: Theme) => css`
   position: relative;
   width: 320px;
   flex-shrink: 0;
+  min-height: 0;
   overflow-y: auto;
   border-right: 1px solid ${theme.palette.divider};
 `;
@@ -46,6 +48,7 @@ const listPane = (theme: Theme) => css`
 const editorPane = css`
   flex: 1;
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 `;
@@ -58,15 +61,8 @@ const placeholder = css`
   text-align: center;
 `;
 
-const list = css`
-  /* leave room so the Fab below doesn't sit on top of the last item(s) */
-  padding-bottom: 88px;
-`;
-
-const speedDial = (theme: Theme) => css`
-  position: absolute;
-  bottom: ${theme.typography.pxToRem(parseFloat(theme.spacing(2)))};
-  right: ${theme.typography.pxToRem(parseFloat(theme.spacing(2)))};
+const addButton = (theme: Theme) => css`
+  margin: ${theme.spacing(2)};
 `;
 
 const SectionItems: FC<Props> = ({ section }) => {
@@ -107,7 +103,16 @@ const SectionItems: FC<Props> = ({ section }) => {
   return (
     <div css={splitView}>
       <div css={listPane}>
-        <List css={list}>
+        <Button
+          variant="contained"
+          color="primary"
+          startIcon={<Add />}
+          onClick={addActions.open}
+          css={addButton}
+        >
+          Add new {label}
+        </Button>
+        <List>
           {items.map(name => (
             <ListItem
               key={name}
@@ -124,9 +129,6 @@ const SectionItems: FC<Props> = ({ section }) => {
             </ListItem>
           ))}
         </List>
-        <Fab aria-label="Add" onClick={addActions.open} css={speedDial} color="primary">
-          <Add />
-        </Fab>
       </div>
       <div css={editorPane}>
         {item ? (
