@@ -1,4 +1,4 @@
-import { FC, useMemo, useState, useCallback } from 'react';
+import { FC, useMemo, useState, useEffect, useCallback } from 'react';
 import YAML from 'yaml';
 import { useNavigate, useParams, Outlet } from 'react-router-dom';
 import {
@@ -8,14 +8,16 @@ import {
   ListItemText,
   IconButton,
   Button,
+  TextField,
+  InputAdornment,
   Typography,
   Theme,
 } from '@mui/material';
-import { Add, Delete } from '@mui/icons-material';
+import { Add, Delete, Search } from '@mui/icons-material';
 import { css } from '@emotion/react';
 import { useInjectPageTitle } from 'core/layout/AppBar/hooks';
 import { useGlobalStatus } from 'core/status/hooks';
-import { useOverlayState } from 'utils/hooks';
+import { useOverlayState, useDebounce } from 'utils/hooks';
 import { Link } from 'common/styles';
 import RemoveDialog from 'plugins/series/RemoveDialog';
 import { useGetConfig } from './hooks';
@@ -28,6 +30,8 @@ interface Props {
 }
 
 const singular = (section: string) => (section === 'tasks' ? 'task' : 'template');
+
+const FILTER_DEBOUNCE_MS = 50;
 
 const splitView = css`
   display: flex;
@@ -65,6 +69,11 @@ const addButton = (theme: Theme) => css`
   margin: ${theme.spacing(2)};
 `;
 
+const filterField = (theme: Theme) => css`
+  width: calc(100% - ${theme.spacing(4)});
+  margin: 0 ${theme.spacing(2)} ${theme.spacing(1)};
+`;
+
 const SectionItems: FC<Props> = ({ section }) => {
   const { item } = useParams<{ item?: string }>();
   useInjectPageTitle(
@@ -79,6 +88,14 @@ const SectionItems: FC<Props> = ({ section }) => {
   const items = useMemo(
     () => Object.keys(YAML.parse(config)?.[section] ?? {}).sort(caseInsensitiveSort),
     [config, section],
+  );
+
+  const [filter, setFilter] = useState('');
+  useEffect(() => setFilter(''), [section]);
+  const debouncedFilter = useDebounce(filter, FILTER_DEBOUNCE_MS);
+  const filteredItems = useMemo(
+    () => items.filter(name => name.toLowerCase().includes(debouncedFilter.trim().toLowerCase())),
+    [items, debouncedFilter],
   );
 
   const [isAddOpen, addActions] = useOverlayState();
@@ -112,8 +129,22 @@ const SectionItems: FC<Props> = ({ section }) => {
         >
           Add new {label}
         </Button>
+        <TextField
+          css={filterField}
+          size="small"
+          placeholder={`Filter ${section}`}
+          value={filter}
+          onChange={e => setFilter(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search fontSize="small" />
+              </InputAdornment>
+            ),
+          }}
+        />
         <List>
-          {items.map(name => (
+          {filteredItems.map(name => (
             <ListItem
               key={name}
               disablePadding
