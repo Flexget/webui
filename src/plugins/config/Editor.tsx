@@ -1,14 +1,31 @@
 import { FC, useEffect } from 'react';
 import { useField } from 'formik';
-import { useTheme } from '@mui/material';
+import { useTheme, PaletteMode } from '@mui/material';
 import MonacoEditor, { loader, useMonaco } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
 import { configureMonacoYaml } from 'monaco-yaml';
+import lightEditorTheme from 'monaco-themes/themes/Tomorrow.json';
+import darkEditorTheme from 'monaco-themes/themes/Oceanic Next.json';
+import { themes } from 'core/theme';
 import { Schema } from './types';
 
 // @monaco-editor/react defaults to fetching monaco from a CDN, bypassing the
 // locally webpack-bundled monaco-editor (and its yaml worker setup below).
 loader.config({ monaco });
+
+// Defined here rather than in core/theme so monaco stays out of the main
+// bundle and only loads with the lazy Config chunk.
+const addEditorTheme = (name: PaletteMode, data: monaco.editor.IStandaloneThemeData) =>
+  monaco.editor.defineTheme(name, {
+    ...data,
+    colors: {
+      ...data.colors,
+      'editor.background': themes[name].background.default,
+    },
+  });
+
+addEditorTheme('light', lightEditorTheme as monaco.editor.IStandaloneThemeData);
+addEditorTheme('dark', darkEditorTheme as monaco.editor.IStandaloneThemeData);
 
 interface Props {
   name: string;
@@ -24,13 +41,13 @@ const editorOptions = {
 
 const Editor: FC<Props> = ({ name, schemas }) => {
   const theme = useTheme();
-  const monaco = useMonaco();
+  const monacoInstance = useMonaco();
 
   const [{ value }, , { setValue }] = useField<string>(name);
 
   useEffect(() => {
-    if (!monaco) return;
-    const { dispose } = configureMonacoYaml(monaco, {
+    if (!monacoInstance) return;
+    const { dispose } = configureMonacoYaml(monacoInstance, {
       validate: true,
       schemas: schemas?.filter((s): s is Required<typeof s> => !!s.fileMatch),
       enableSchemaRequest: true,
@@ -38,7 +55,7 @@ const Editor: FC<Props> = ({ name, schemas }) => {
       completion: true,
     });
     return dispose;
-  }, [monaco, schemas]);
+  }, [monacoInstance, schemas]);
 
   return (
     <MonacoEditor

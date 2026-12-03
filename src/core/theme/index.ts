@@ -1,12 +1,9 @@
 import { useState, useCallback } from 'react';
 import { createContainer } from 'unstated-next';
-import { editor } from 'monaco-editor/esm/vs/editor/editor.api';
 
 import { common, orange, blueGrey } from '@mui/material/colors';
 import { createTheme as createMuiTheme, Theme, PaletteMode } from '@mui/material';
 import { rgba } from 'polished';
-import lightEditorTheme from 'monaco-themes/themes/Tomorrow.json';
-import darkEditorTheme from 'monaco-themes/themes/Oceanic Next.json';
 
 export const ThemeContainer = createContainer(() => {
   const [state, setState] = useState<PaletteMode>('light');
@@ -71,22 +68,10 @@ const light = {
   },
 };
 
-const themes = {
+export const themes = {
   light,
   dark,
 } as const;
-
-const addEditorTheme = (name: PaletteMode, data: editor.IStandaloneThemeData) =>
-  editor?.defineTheme(name, {
-    ...data,
-    colors: {
-      ...data.colors,
-      'editor.background': themes[name].background.default,
-    },
-  });
-
-addEditorTheme('light', lightEditorTheme as editor.IStandaloneThemeData);
-addEditorTheme('dark', darkEditorTheme as editor.IStandaloneThemeData);
 
 export const createTheme = (type: PaletteMode = 'light'): Theme =>
   createMuiTheme({
