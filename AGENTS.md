@@ -101,6 +101,14 @@ Other tasks: `task build`, `task test`, `task test:watch`, `task lint`,
   Monaco setup, keep both the `loader.config` call *and* the
   `MonacoEditorWebpackPlugin`'s `customLanguages` entry for `yaml` in sync —
   either one alone is not enough.
+- **Import Monaco only from the lazy Config chunk.** Monaco is ~3 MiB and
+  loads on demand with the `ConfigPlugin` route (`React.lazy` in
+  `src/plugins/config/index.ts`). A single static `monaco-editor` /
+  `monaco-themes` import from anything in the main bundle (e.g. `core/*`)
+  drags all of it back into the main entrypoint. That's why the editor
+  themes are registered in `src/plugins/config/Editor.tsx`, not in
+  `core/theme`. Check `task build` output keeps the `main`
+  entrypoint around 1 MiB.
 - **`webpack.config.js` isn't watched.** Changing it requires a full dev
   server restart, not just an HMR reload.
 - **Wrong-looking silence often means the proxy, not the app.** If the UI
