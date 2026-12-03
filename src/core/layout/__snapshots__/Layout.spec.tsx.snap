@@ -361,6 +361,7 @@ exports[`common/layout renders correctly 1`] = `
 .emotion-33 {
   grid-area: content;
   position: relative;
+  min-height: 0;
 }
 
 .emotion-34 {

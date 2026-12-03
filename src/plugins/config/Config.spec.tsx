@@ -144,8 +144,7 @@ describe('plugins/config/Config', () => {
   it('adds a new task from the tasks item picker', async () => {
     const { findByLabelText, findByText } = renderWithWrapper(<TestConfig path="/config/tasks" />);
 
-    const addFab = await findByLabelText('Add');
-    fireEvent.click(addFab);
+    fireEvent.click((await findByText('Add new task')).closest('button')!);
 
     const nameField = await findByLabelText('Name');
     fireEvent.change(nameField, { target: { value: 'new-task' } });
