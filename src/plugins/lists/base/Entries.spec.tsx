@@ -77,6 +77,22 @@ describe('plugins/lists/base/entries', () => {
         expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
         expect(fetchMock.called(`glob:/api/${prefix}/2/${itemPrefix}?*`)).toBeTrue();
       });
+
+      it('should open add list dialog when pressing add list button', async () => {
+        const { getByLabelText, findByRole } = renderWithWrapper(<TestEntries />);
+        fireEvent.click(getByLabelText('Add List'));
+        const dialog = await findByRole('dialog');
+        expect(dialog).toHaveTextContent('Add New List');
+      });
+    });
+
+    describe('AddFab', () => {
+      it('should open add entry dialog when pressing the fab', async () => {
+        const { getByLabelText, findByRole } = renderWithWrapper(<TestEntries />);
+        fireEvent.click(getByLabelText('Add'));
+        const dialog = await findByRole('dialog');
+        expect(dialog).toHaveTextContent('Add New Entry');
+      });
     });
 
     describe('EntryListHeader', () => {

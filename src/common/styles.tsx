@@ -22,6 +22,7 @@ export const NoPaddingWrapper = styled.div`
   margin: -${({ theme }) => theme.typography.pxToRem(parseFloat(theme.spacing(1)))};
   display: flex;
   flex-direction: column;
+  min-height: 0;
 
   ${({ theme }) => theme.breakpoints.up('sm')} {
     height: calc(100% + ${({ theme }) => theme.typography.pxToRem(parseFloat(theme.spacing(4)))});
