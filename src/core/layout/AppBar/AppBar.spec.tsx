@@ -1,4 +1,4 @@
-import React, { FC, useEffect } from 'react';
+import { FC, useEffect } from 'react';
 import { Check } from '@mui/icons-material';
 import { fireEvent, screen } from '@testing-library/react';
 import { renderWithWrapper } from 'utils/tests';

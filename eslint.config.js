@@ -16,8 +16,9 @@ module.exports = tseslint.config(
   // TypeScript base rules
   ...tseslint.configs.recommended,
 
-  // React (classic transform: react/jsx-uses-react marks React as used)
+  // React (automatic JSX runtime via jsxImportSource: no React-in-scope rules)
   react.configs.flat.recommended,
+  react.configs.flat['jsx-runtime'],
 
   // Prettier disables formatting rules that conflict with prettier
   prettier,

@@ -1,4 +1,3 @@
-import React from 'react';
 import renderer from 'react-test-renderer';
 import SplashScreen from 'core/auth/Splash';
 import { themed } from 'utils/tests';

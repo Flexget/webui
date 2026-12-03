@@ -1,4 +1,3 @@
-import React from 'react';
 import { Formik } from 'formik';
 import fetchMock from 'fetch-mock';
 import { cleanup, render } from '@testing-library/react';

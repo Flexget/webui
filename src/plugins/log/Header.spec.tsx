@@ -1,4 +1,3 @@
-import React from 'react';
 import { cleanup } from '@testing-library/react';
 import renderer from 'react-test-renderer';
 import { Formik } from 'formik';

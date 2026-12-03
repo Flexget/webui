@@ -1,4 +1,3 @@
-import React from 'react';
 import renderer from 'react-test-renderer';
 import { themed, router } from 'utils/tests';
 import SVGIcon from '@mui/material/SvgIcon';

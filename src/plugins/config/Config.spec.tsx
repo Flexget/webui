@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import fetchMock from 'fetch-mock';
 import { cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { renderWithWrapper } from 'utils/tests';
@@ -103,6 +103,8 @@ describe('plugins/config/Config', () => {
       fireEvent.click(saveButton);
     }
 
-    await waitFor(() => expect(fetchMock.called('/api/variables', { method: Method.Put })).toBeTrue());
+    await waitFor(() =>
+      expect(fetchMock.called('/api/variables', { method: Method.Put })).toBeTrue(),
+    );
   });
 });
