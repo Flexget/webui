@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { useContainer } from 'unstated-next';
 import { renderWithWrapper } from 'utils/tests';

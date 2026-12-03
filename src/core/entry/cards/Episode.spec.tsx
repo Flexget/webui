@@ -1,4 +1,3 @@
-import React from 'react';
 import fetchMock from 'fetch-mock';
 import { compose } from 'utils';
 import { renderWithWrapper } from 'utils/tests';

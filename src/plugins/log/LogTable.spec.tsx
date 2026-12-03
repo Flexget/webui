@@ -1,4 +1,3 @@
-import React from 'react';
 import { cleanup, within } from '@testing-library/react';
 import { renderWithWrapper } from 'utils/tests';
 import { makeLogMessage } from './fixtures';

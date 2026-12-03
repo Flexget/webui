@@ -1,4 +1,3 @@
-import React from 'react';
 import { create } from 'react-test-renderer';
 import { router, themed } from 'utils/tests';
 import { AuthContainer } from 'core/auth/hooks';

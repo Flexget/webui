@@ -1,4 +1,3 @@
-import React from 'react';
 import { Formik } from 'formik';
 import TextField from 'common/inputs/formik/TextField';
 import renderer from 'react-test-renderer';

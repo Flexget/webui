@@ -1,4 +1,3 @@
-import React from 'react';
 import { cleanup, fireEvent } from '@testing-library/react';
 import { ReadyState } from 'core/api';
 import { renderWithWrapper } from 'utils/tests';

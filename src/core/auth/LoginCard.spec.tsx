@@ -1,4 +1,3 @@
-import React from 'react';
 import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { AuthContainer } from 'core/auth/hooks';

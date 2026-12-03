@@ -1,4 +1,4 @@
-import React, { FC, useEffect } from 'react';
+import { FC, useEffect } from 'react';
 import { cleanup } from '@testing-library/react';
 import { useNavigate, Routes, Route } from 'react-router-dom';
 import fetchMock from 'fetch-mock';

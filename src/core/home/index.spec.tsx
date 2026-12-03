@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { cleanup } from '@testing-library/react';
 import AppBar from 'core/layout/AppBar';
 import { renderWithWrapper } from 'utils/tests';

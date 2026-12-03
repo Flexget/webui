@@ -1,4 +1,3 @@
-import React from 'react';
 import fetchMock from 'fetch-mock';
 import { act, create, ReactTestRenderer } from 'react-test-renderer';
 import { BaseProviders } from 'utils/tests';

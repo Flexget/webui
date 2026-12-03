@@ -1,4 +1,4 @@
-import React, { FC, useEffect } from 'react';
+import { FC, useEffect } from 'react';
 import { cleanup } from '@testing-library/react';
 import { AuthContainer } from 'core/auth/hooks';
 import { Routes, Route, useNavigate } from 'react-router-dom';
