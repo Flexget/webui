@@ -1,7 +1,7 @@
 import { coerce } from 'semver';
 
 export const cleanFlexgetVersion = (version: string) => {
-  const coercedVersion = coerce(version, { includePrerelease: true });
+  const coercedVersion = coerce(version);
   if (!coercedVersion) {
     return '';
   }

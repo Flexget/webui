@@ -90,6 +90,7 @@ exports[`core/layout/SideNavEntry renders correctly with link 1`] = `
 }
 
 <a
+  data-discover="true"
   href="/test"
   onClick={[Function]}
 >

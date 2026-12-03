@@ -44,8 +44,7 @@
     "@emotion/babel-plugin": "^11.13.5",
     "@emotion/eslint-plugin": "^11.12.0",
     "@emotion/jest": "^11.14.2",
-    "@faker-js/faker": "^9",
-    "@octokit/rest": "^16.33.0",
+    "@faker-js/faker": "^10",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.6.2",
     "@testing-library/jest-dom": "^6",
     "@testing-library/react": "^14",
@@ -63,14 +62,12 @@
     "@types/react-virtualized": "^9.21.7",
     "@types/semver": "^7.1.0",
     "@types/semver-compare": "^1.0.1",
-    "@types/uuid": "^3.4.6",
     "@types/yaml": "^1.2.0",
     "babel-jest": "^29",
     "babel-loader": "^8.0.0",
     "babel-plugin-dynamic-import-node": "^2.3.0",
     "babel-plugin-polished": "^1.1.0",
     "babel-plugin-transform-react-remove-prop-types": "^0.4.24",
-    "codecov": "^3.7.1",
     "css-loader": "^7",
     "eslint": "^9",
     "eslint-config-prettier": "^9",
@@ -127,14 +124,16 @@
     "react": "^18",
     "react-dom": "^18",
     "react-infinite-scroller": "^1.2.4",
-    "react-router-dom": "^6",
+    "react-router-dom": "^7",
     "react-virtualized": "^9.21.1",
     "regenerator-runtime": "^0.13.3",
     "semver": "^7.1.2",
     "typeface-roboto": "0.0.75",
     "unstated-next": "^1.1.0",
-    "uuid": "^3.3.3",
     "whatwg-fetch": "^3.0.0",
     "yaml": "^1.7.2"
+  },
+  "resolutions": {
+    "websocket-driver": "^0.8.2"
   }
 }
