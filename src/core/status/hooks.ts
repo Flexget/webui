@@ -1,6 +1,5 @@
-import { useCallback, useReducer, useEffect, Reducer, useRef } from 'react';
+import { useCallback, useReducer, useEffect, Reducer, useId } from 'react';
 import { createContainer, useContainer } from 'unstated-next';
-import uuid from 'uuid/v4';
 import { action } from 'utils/hooks/actions';
 
 enum Constants {
@@ -77,15 +76,15 @@ export const StatusContainer = createContainer(() => {
 });
 
 export const useGlobalStatus = (loading: boolean, error?: Error) => {
-  const id = useRef(uuid());
+  const id = useId();
   const [, dispatch] = useContainer(StatusContainer);
 
   useEffect(() => {
     if (error) {
       dispatch(actions.pushError(error));
     }
-    dispatch(actions.setLoading(id.current, loading));
-  }, [dispatch, error, loading]);
+    dispatch(actions.setLoading(id, loading));
+  }, [dispatch, error, id, loading]);
 };
 
 export const useGlobalInfo = () => {

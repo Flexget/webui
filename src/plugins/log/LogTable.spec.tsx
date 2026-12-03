@@ -26,8 +26,9 @@ describe('plugins/log/LogTable', () => {
 
   it('should have rows', async () => {
     const { getByLabelText } = renderWithWrapper(<LogTable messages={messages} />);
-    const headers = await within(getByLabelText('grid')).findAllByRole('row');
+    const rows = await within(getByLabelText('grid')).findAllByRole('row');
 
-    expect(headers).toHaveLength(4);
+    // react-virtualized also marks its inner scroll container as role="row"
+    expect(rows.filter((r) => r.hasAttribute('aria-rowindex'))).toHaveLength(4);
   });
 });
