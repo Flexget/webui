@@ -39,6 +39,18 @@ describe('utils/fetch', () => {
     });
   });
 
+  it('preserves a plain-text error message', async () => {
+    const body = 'Service temporarily unavailable';
+    mockFetchResponse(createResponse(body, 503, 'Service Unavailable'));
+
+    const response = await request<unknown>('/api/resource', Method.Get, undefined);
+
+    expect(response).toMatchObject({
+      ok: false,
+      error: { message: body, status: 503 },
+    });
+  });
+
   it('falls back to the status text when a non-JSON error has an empty body', async () => {
     mockFetchResponse(createResponse('', 502, 'Bad Gateway'));
 
