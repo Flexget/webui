@@ -49,16 +49,24 @@ export type APIResponse<T> = SuccessResponse<T> | ErrorResponse;
 
 const status = async <T>(r: Response, skipCamelize = false): Promise<APIResponse<T>> => {
   const response = r as APIResponse<T>;
+  const errorBody = !r.ok ? r.clone() : undefined;
+  let fallbackMessage: string | undefined;
   try {
     response.data = await response.json();
   } catch {
-    // do nothing for nwo;
+    if (errorBody) {
+      fallbackMessage = await errorBody.text();
+    }
   }
 
   if (response.ok) {
     response.data = response.data && !skipCamelize ? camelize<T>(response.data) : response.data;
   } else {
-    response.error = new StatusError(response.data?.message, response.status);
+    const rawMessage = fallbackMessage?.trim() ? fallbackMessage : undefined;
+    response.error = new StatusError(
+      response.data?.message ?? rawMessage ?? (response.statusText || undefined),
+      response.status,
+    );
   }
   return response;
 };
