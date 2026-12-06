@@ -55,7 +55,11 @@ const status = async <T>(r: Response, skipCamelize = false): Promise<APIResponse
     response.data = await response.json();
   } catch {
     if (errorBody) {
-      fallbackMessage = await errorBody.text();
+      try {
+        fallbackMessage = await errorBody.text();
+      } catch {
+        fallbackMessage = undefined;
+      }
     }
   }
 

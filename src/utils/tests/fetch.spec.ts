@@ -2,12 +2,17 @@ import { Method, request } from 'utils/fetch';
 
 const originalFetch = Object.getOwnPropertyDescriptor(globalThis, 'fetch');
 
-const createResponse = (body: string, status: number, statusText: string): Response =>
+const createResponse = (
+  body: string,
+  status: number,
+  statusText: string,
+  readBody: () => Promise<string> = async () => body,
+): Response =>
   ({
     ok: status >= 200 && status < 300,
     status,
     statusText,
-    clone: () => ({ text: async () => body }),
+    clone: () => ({ text: readBody }),
     json: async () => JSON.parse(body),
   }) as Response;
 
@@ -59,6 +64,21 @@ describe('utils/fetch', () => {
     expect(response).toMatchObject({
       ok: false,
       error: { message: 'Bad Gateway' },
+    });
+  });
+
+  it('falls back to the status text when reading the error body rejects', async () => {
+    mockFetchResponse(
+      createResponse('', 502, 'Bad Gateway', async () => {
+        throw new Error('Body read failed');
+      }),
+    );
+
+    const response = await request<unknown>('/api/resource', Method.Get, undefined);
+
+    expect(response).toMatchObject({
+      ok: false,
+      error: { message: 'Bad Gateway', status: 502 },
     });
   });
 
