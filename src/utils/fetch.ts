@@ -47,28 +47,35 @@ export interface SuccessResponse<T> extends OptionalProps<TypedResponse<T>, 'err
 
 export type APIResponse<T> = SuccessResponse<T> | ErrorResponse;
 
+const MAX_ERROR_BODY_LENGTH = 200;
+
+const nonEmptyString = (value: unknown): string | undefined =>
+  typeof value === 'string' && value.trim() ? value : undefined;
+
 const status = async <T>(r: Response, skipCamelize = false): Promise<APIResponse<T>> => {
   const response = r as APIResponse<T>;
-  const errorBody = !r.ok ? r.clone() : undefined;
+  let text: string | undefined;
   let fallbackMessage: string | undefined;
   try {
-    response.data = await response.json();
+    text = await r.text();
+    response.data = JSON.parse(text);
   } catch {
-    if (errorBody) {
-      try {
-        fallbackMessage = await errorBody.text();
-      } catch {
-        fallbackMessage = undefined;
-      }
-    }
+    fallbackMessage = text;
   }
 
   if (response.ok) {
     response.data = response.data && !skipCamelize ? camelize<T>(response.data) : response.data;
   } else {
-    const rawMessage = fallbackMessage?.trim() ? fallbackMessage : undefined;
+    const contentType = r.headers?.get('content-type') ?? '';
+    const isPlainText = contentType.split(';')[0].trim().toLowerCase() === 'text/plain';
+    const trimmedFallback = typeof fallbackMessage === 'string' ? fallbackMessage.trim() : '';
+    const rawMessage =
+      isPlainText && trimmedFallback.length > 0 && trimmedFallback.length <= MAX_ERROR_BODY_LENGTH
+        ? trimmedFallback
+        : undefined;
+
     response.error = new StatusError(
-      response.data?.message ?? rawMessage ?? (response.statusText || undefined),
+      nonEmptyString(response.data?.message) ?? rawMessage ?? nonEmptyString(response.statusText),
       response.status,
     );
   }
