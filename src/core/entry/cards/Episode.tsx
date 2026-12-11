@@ -37,7 +37,7 @@ const EpisodeCard: FC<Props> = ({ series: rawSeries, entry: rawEpisode, classNam
     },
   } = useEpisodeLookup(rawSeries, rawEpisode);
   const traktUrl = series[TraktFields.Url]
-    ? `${entry[TraktFields.Url]}/seasons/${seriesSeason}/episodes/${seriesEpisode}`
+    ? `${(entry as Partial<Record<TraktFields.Url, string>>)[TraktFields.Url]}/seasons/${seriesSeason}/episodes/${seriesEpisode}`
     : undefined;
   const options = [
     { url: entry[TVMazeFields.Url], label: 'TVMaze' },
