@@ -27,8 +27,9 @@ export function useFlexgetAPI<Response>(
 
   const requestFn = useCallback(
     async (body: unknown = undefined) => {
+      setLoading(true);
+      setError(undefined);
       try {
-        setLoading(true);
         const payload: APIResponse<Response> = await request<Response, unknown>(
           `${baseURI.current.pathname}api${url}`,
           method,
@@ -40,15 +41,18 @@ export function useFlexgetAPI<Response>(
         if (payload.status === 401) {
           setLoggedIn(false);
         }
-        setLoading(false);
         if (!payload.ok) {
           setError(payload.error);
         }
         return payload;
       } catch (err) {
-        setError(err as StatusError);
-        setLoading(false);
+        // aborts come from unmount cleanup, not failures worth showing
+        if ((err as Error)?.name !== 'AbortError') {
+          setError(err as StatusError);
+        }
         return { ok: false, error: err, data: err } as ErrorResponse;
+      } finally {
+        setLoading(false);
       }
     },
     [method, setLoggedIn, skipCamelize, url],
