@@ -101,6 +101,7 @@ const config = {
   },
   optimization: {
     sideEffects: true,
+    runtimeChunk: 'single',
     splitChunks: {
       cacheGroups: {
         default: {
