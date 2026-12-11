@@ -1,4 +1,4 @@
-import { Reducer, useCallback, useEffect, useState, useReducer, ChangeEvent } from 'react';
+import { Reducer, useCallback, useEffect, useState, useReducer, SyntheticEvent } from 'react';
 import { stringify } from 'qs';
 import { createContainer } from 'unstated-next';
 import { useFlexgetAPI, useFlexgetStream } from 'core/api';
@@ -211,7 +211,7 @@ const taskReducer: Reducer<ExecuteState, Actions> = (state, act) => {
     }
     case EventTypes.Summary: {
       const e = act.payload;
-      const task = state[e.taskId];
+      const task = state.tasks[e.taskId];
       return {
         ...state,
         tasks: {
@@ -266,7 +266,10 @@ export const useExecuteTaskStream = () => {
       .node('{summary}', (e: SummaryEvent) => dispatch(actions.entryDump(camelize(e))));
   }, [stream]);
 
-  const setTask = useCallback((_: ChangeEvent, id: number) => dispatch(actions.setTask(id)), []);
+  const setTask = useCallback(
+    (_: SyntheticEvent, id: number) => dispatch(actions.setTask(id)),
+    [],
+  );
 
   return [
     { state, readyState },
