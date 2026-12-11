@@ -46,6 +46,8 @@ export function useFlexgetAPI<Response>(
         }
         return payload;
       } catch (err) {
+        setError(err as StatusError);
+        setLoading(false);
         return { ok: false, error: err, data: err } as ErrorResponse;
       }
     },
