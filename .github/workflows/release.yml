@@ -8,9 +8,15 @@ jobs:
       matrix:
         node: [22.x]
     steps:
+      - uses: actions/create-github-app-token@v2
+        id: app
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: Flexget
       - uses: actions/checkout@v4
         with:
-          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          token: ${{ steps.app.outputs.token }}
           fetch-depth: 0
       - uses: actions/checkout@v4
         name: Checkout Flexget
@@ -18,7 +24,7 @@ jobs:
           ref: develop
           repository: Flexget/flexget
           path: flexget
-          token: ${{ secrets.PERSONAL_ACCESS_TOKEN }}
+          token: ${{ steps.app.outputs.token }}
       - name: Setup Git
         run: |
           git config --global user.email $GIT_EMAIL
@@ -39,6 +45,7 @@ jobs:
         with:
           state: pending
           token: ${{ github.token }}
+          deployment-id: ${{ github.event.deployment.id }}
       - name: Run Build
         run: VERSION=$(yarn -s release:bump release --dry-run) yarn build
       - name: Zip Dist Folder
@@ -52,9 +59,11 @@ jobs:
         with:
           state: success
           token: ${{ github.token }}
+          deployment-id: ${{ github.event.deployment.id }}
       - name: Set Deployment Status Failure
         if: failure() || cancelled()
         uses: chrnorm/deployment-status@v2
         with:
           state: failure
           token: ${{ github.token }}
+          deployment-id: ${{ github.event.deployment.id }}
