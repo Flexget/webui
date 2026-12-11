@@ -1,6 +1,7 @@
 import { FC, useEffect } from 'react';
 import { useField } from 'formik';
 import { useTheme, PaletteMode } from '@mui/material';
+import { css } from '@emotion/react';
 import MonacoEditor, { loader, useMonaco } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
 import { configureMonacoYaml } from 'monaco-yaml';
@@ -8,6 +9,15 @@ import lightEditorTheme from 'monaco-themes/themes/Tomorrow.json';
 import darkEditorTheme from 'monaco-themes/themes/Oceanic Next.json';
 import { themes } from 'core/theme';
 import { Schema } from './types';
+
+// The parent (a column flexbox with an auto-height toolbar above this) needs
+// this to be the flexed, height-bounded item - otherwise Monaco's own default
+// height:100% has no definite height to resolve against, so it falls back to
+// its full content height instead of a scrollable box confined to the pane.
+const editorWrapper = css`
+  flex: 1;
+  min-height: 0;
+`;
 
 // @monaco-editor/react defaults to fetching monaco from a CDN, bypassing the
 // locally webpack-bundled monaco-editor (and its yaml worker setup below).
@@ -58,13 +68,15 @@ const Editor: FC<Props> = ({ name, schemas }) => {
   }, [monacoInstance, schemas]);
 
   return (
-    <MonacoEditor
-      language="yaml"
-      theme={theme.palette.mode}
-      options={editorOptions}
-      value={value}
-      onChange={v => setValue(v ?? '')}
-    />
+    <div css={editorWrapper}>
+      <MonacoEditor
+        language="yaml"
+        theme={theme.palette.mode}
+        options={editorOptions}
+        value={value}
+        onChange={v => setValue(v ?? '')}
+      />
+    </div>
   );
 };
 

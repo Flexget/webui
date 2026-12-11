@@ -1,9 +1,10 @@
 import { stringify } from 'qs';
-import { snakeCase } from 'utils/fetch';
-import { useFlexgetAPI } from 'core/api';
-import { useState, useEffect, useMemo } from 'react';
+import { Method, request, snakeCase } from 'utils/fetch';
+import { uriParser } from 'utils';
+import { useState, useEffect, useLayoutEffect, useMemo } from 'react';
 import { TMDBFields, RawMovieFields, IMDBFields, TraktFields, MovieEntry } from '../fields/movies';
 import { toMovieEntry } from '../utils';
+import { cachedLookup, lookupCacheKey, peekLookup } from './cache';
 
 export interface TMDBOptions {
   title?: string;
@@ -56,58 +57,95 @@ const tmdbToFields = (movie: TMDBMovie): RawMovieFields => ({
   [IMDBFields.ID]: movie.imdbId,
 });
 
-export const useTMDBLookup = (options: TMDBOptions) => {
-  const query = stringify(snakeCase(options));
-  const [entry, setEntry] = useState<RawMovieFields>();
+const apiUrl = (path: string) => `${uriParser(document.baseURI).pathname}api${path}`;
 
-  const [state, request] = useFlexgetAPI<TMDBMovie>(`/tmdb/movies?${query}`);
+const useCachedLookup = <T, R>(
+  namespace: string,
+  path: string,
+  options: Record<string, unknown>,
+  toEntry: (data: T) => R,
+  enabled = true,
+) => {
+  const cacheKey = useMemo(() => lookupCacheKey(options), [options]);
+  const cached = enabled ? peekLookup<R>(namespace, cacheKey) : undefined;
+  const [entry, setEntry] = useState(cached?.entry);
+  const [loading, setLoading] = useState(enabled && !cached);
+  const [settled, setSettled] = useState(!enabled || !!cached);
+  const [error, setError] = useState(cached?.error);
+
+  useLayoutEffect(() => {
+    if (!enabled) {
+      setLoading(false);
+      setSettled(true);
+      return;
+    }
+
+    const hit = peekLookup<R>(namespace, cacheKey);
+    if (hit) {
+      setEntry(hit.entry);
+      setError(hit.error);
+      setLoading(false);
+      setSettled(true);
+      return;
+    }
+
+    setLoading(true);
+    setSettled(false);
+  }, [enabled, namespace, cacheKey]);
 
   useEffect(() => {
-    const fn = async () => {
-      const resp = await request();
-      if (resp.ok) {
-        setEntry(tmdbToFields(resp.data));
-      }
-      return resp;
-    };
-    fn();
-  }, [request]);
+    if (!enabled) {
+      return undefined;
+    }
 
-  return { ...state, entry };
+    const hit = peekLookup<R>(namespace, cacheKey);
+    if (hit) {
+      return undefined;
+    }
+
+    let cancelled = false;
+    const query = stringify(snakeCase(options));
+
+    cachedLookup<R>(namespace, cacheKey, async () => {
+      const resp = await request<T>(`${path}?${query}`, Method.Get, undefined);
+      if (resp.ok) {
+        return { entry: toEntry(resp.data) };
+      }
+      return { error: resp.error };
+    })
+      .then(result => {
+        if (cancelled) {
+          return;
+        }
+        setEntry(result.entry);
+        setError(result.error);
+        setLoading(false);
+        setSettled(true);
+      })
+      .catch(() => {
+        if (cancelled) {
+          return;
+        }
+        setLoading(false);
+        setSettled(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [namespace, path, cacheKey, enabled, toEntry, options]);
+
+  return { loading, settled, error, entry };
 };
 
-// interface IMDBMovie {
-// imdbId: string;
-// name: string;
-// year: number;
-// url: string;
-// }
-
-// const imdbToFields = (movie: IMDBMovie): RawMovieFields => ({
-// movieName: movie.name,
-// movieYear: movie.year,
-// [IMDBFields.Url]: movie.url,
-// [IMDBFields.ID]: movie.imdbId,
-// });
-
-// export const useIMDBLookup = (titleOrId?: string | number) => {
-// const [entry, setEntry] = useState<RawMovieFields>();
-
-// const [state, request] = useFlexgetAPI<IMDBMovie[]>(`/imdb/search/${titleOrId}`);
-
-// useEffect(() => {
-// const fn = async () => {
-// const resp = await request();
-// if (resp.ok) {
-// setEntry(imdbToFields(resp.data[0]));
-// }
-// return resp;
-// };
-// fn();
-// }, [request]);
-
-// return { ...state, entry };
-// };
+export const useTMDBLookup = (options: TMDBOptions, enabled = true) =>
+  useCachedLookup<TMDBMovie, RawMovieFields>(
+    'tmdb',
+    apiUrl('/tmdb/movies'),
+    options as Record<string, unknown>,
+    tmdbToFields,
+    enabled,
+  );
 
 interface TraktOptions {
   title?: string;
@@ -149,39 +187,41 @@ const traktToFields = (movie: TraktMovie): RawMovieFields => ({
   [TMDBFields.ID]: movie.tmdbId,
 });
 
-export const useTraktLookup = (options: TraktOptions) => {
-  const query = stringify(snakeCase(options));
-  const [entry, setEntry] = useState<RawMovieFields>();
-
-  const [state, request] = useFlexgetAPI<TraktMovie>(`/trakt/movies?${query}`);
-
-  useEffect(() => {
-    const fn = async () => {
-      const resp = await request();
-      if (resp.ok) {
-        setEntry(traktToFields(resp.data));
-      }
-      return resp;
-    };
-    fn();
-  }, [request]);
-
-  return { ...state, entry };
-};
+export const useTraktLookup = (options: TraktOptions, enabled = true) =>
+  useCachedLookup<TraktMovie, RawMovieFields>(
+    'trakt',
+    apiUrl('/trakt/movies'),
+    options as Record<string, unknown>,
+    traktToFields,
+    enabled,
+  );
 
 export const useMovieLookup = (movie: MovieEntry) => {
-  const { loading: tmdbLoading, entry: tmdbEntry } = useTMDBLookup({
-    title: movie.movieName,
-    imdbId: movie[IMDBFields.ID],
-    tmdbId: movie[TMDBFields.ID],
-    includePosters: true,
-    includeBackdrops: true,
-  });
-  const { loading: traktLoading, entry: traktEntry } = useTraktLookup({
-    title: movie.movieName,
-    traktId: movie[TraktFields.ID],
-  });
-  // const { loading: imdbLoading, entry: imdbEntry } = useIMDBLookup(entry.movieName || entry[IMDBFields.ID]);
+  const tmdbOptions = useMemo(
+    () => ({
+      title: movie.movieName,
+      imdbId: movie[IMDBFields.ID],
+      tmdbId: movie[TMDBFields.ID],
+      includePosters: true,
+      includeBackdrops: true,
+    }),
+    [movie],
+  );
+
+  const traktOptions = useMemo(
+    () => ({
+      title: movie.movieName,
+      traktId: movie[TraktFields.ID],
+    }),
+    [movie],
+  );
+
+  const { settled: tmdbSettled, entry: tmdbEntry } = useTMDBLookup(tmdbOptions);
+  const needsTrakt = tmdbSettled && !tmdbEntry;
+  const { settled: traktSettled, entry: traktEntry } = useTraktLookup(
+    traktOptions,
+    needsTrakt,
+  );
 
   const entry = useMemo(
     () =>
@@ -189,13 +229,11 @@ export const useMovieLookup = (movie: MovieEntry) => {
         ...movie,
         ...(traktEntry ?? {}),
         ...(tmdbEntry ?? {}),
-        // ...(imdbEntry ?? {}),
       }),
     [movie, tmdbEntry, traktEntry],
   );
 
-  // const loading = tmdbLoading || traktLoading || imdbLoading;
-  const loading = tmdbLoading || traktLoading;
+  const loading = !tmdbSettled || (needsTrakt && !traktSettled);
 
   return { loading, entry };
 };
