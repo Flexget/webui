@@ -33,14 +33,17 @@ const getPropFn = <T, U>(mapping: ReadonlyArray<Partial<Record<keyof T, string>>
       Object.entries(item).reduce(
         (out, [k, v]) => ({
           ...out,
-          [k]: [...(out[k] ?? []), v],
+          [k]: [...(out[k as keyof T] ?? []), v],
         }),
         res,
       ),
     {},
   );
   return (entry: U, field: keyof T) =>
-    (mapByField[field] ?? ([] as string[])).reduce((res, val) => res ?? entry[val], undefined);
+    (mapByField[field] ?? ([] as string[])).reduce<unknown>(
+      (res, val) => res ?? (entry as Record<string, unknown>)[val],
+      undefined,
+    );
 };
 
 const makeGetters = <T, U>(
