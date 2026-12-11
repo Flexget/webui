@@ -41,7 +41,10 @@ const EpisodesPage: FC = () => {
     order: Direction.Desc,
   });
 
-  const handleSubmit = useCallback(values => setOptions(values), [setOptions]);
+  const handleSubmit = useCallback(
+    (values: GetEpisodeOptions) => setOptions(values),
+    [setOptions],
+  );
 
   return (
     <EpisodeContainer.Provider>
