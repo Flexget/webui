@@ -72,8 +72,8 @@ export const request = async <PayloadType, BodyType = undefined>(
 ): Promise<APIResponse<PayloadType>> => {
   const options: RequestInit = { method };
 
-  const headers = {
-    ...opts.headers,
+  const headers: Record<string, string> = {
+    ...(opts.headers as Record<string, string> | undefined),
     Accept: 'application/json',
   };
 

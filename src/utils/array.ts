@@ -1,9 +1,9 @@
-export function groupBy<T extends object>(
+export function groupBy<T extends object, K extends keyof T>(
   array: T[],
-  key: keyof T,
-  transform: (i: T[typeof key]) => PropertyKey = f => `${f}`,
-) {
-  return array.reduce((obj, curr) => {
+  key: K,
+  transform: (i: T[K]) => PropertyKey = f => `${f}`,
+): Record<PropertyKey, T[]> {
+  return array.reduce<Record<PropertyKey, T[]>>((obj, curr) => {
     const modKey: PropertyKey = transform(curr[key]);
     return {
       ...obj,
