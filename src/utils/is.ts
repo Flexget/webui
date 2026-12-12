@@ -8,8 +8,6 @@ const is = {
   string: (s: unknown): s is string => typeof s === 'string',
   object: (obj: unknown): obj is object =>
     Boolean(obj) && !Array.isArray(obj) && typeof obj === 'object',
-  instanceOf: <T>(c: unknown, p: new (...args: any[]) => T): c is T =>
-    Boolean(c) && Boolean(p) && (c as object) instanceof p,
 };
 
 export default is;
