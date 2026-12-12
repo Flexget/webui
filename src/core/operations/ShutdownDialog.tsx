@@ -18,7 +18,7 @@ interface Props {
 }
 
 const errorStyle = (theme: Theme) => css`
-  color: ${(theme.palette.error as unknown as Record<number, string>)[500]};
+  color: ${theme.palette.error.main};
   text-align: center;
 `;
 
