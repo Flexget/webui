@@ -29,7 +29,10 @@ const ShowPage: FC = () => {
     inConfig: ConfigState.Configured,
   });
 
-  const handleSubmit = useCallback(values => setOptions(values), [setOptions]);
+  const handleSubmit = useCallback(
+    (values: GetShowOptions) => setOptions(values),
+    [setOptions],
+  );
 
   const [isOpen, { close, open }] = useOverlayState();
 

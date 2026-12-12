@@ -29,7 +29,7 @@ function useMovieAPI(url: string, method?: Method) {
   const [state, makeRequest] = useFlexgetAPI<Movie | Movie[]>(url, method);
 
   const request = useCallback(
-    async (...args) => {
+    async (...args: Parameters<typeof makeRequest>) => {
       const resp = await makeRequest(...args);
 
       if (resp.ok) {
@@ -85,13 +85,13 @@ export const MovieListContainer = createPluginContainer(() => {
         useRemove: (listId?: number) => useFlexgetAPI(`/movie_list/${listId}`, Method.Delete),
       },
       entry: {
-        useGet: (listId: number, query: string) =>
+        useGet: (listId: number | undefined, query: string) =>
           useMovieAPI<Movie[]>(`/movie_list/${listId}/movies?${query}`),
         useAdd: (listId?: number) =>
           useMovieAPI<Movie>(`/movie_list/${listId}/movies`, Method.Post),
-        useRemove: (listId: number, entryId: number) =>
+        useRemove: (listId: number | undefined, entryId: number | undefined) =>
           useFlexgetAPI(`/movie_list/${listId}/movies/${entryId}`, Method.Delete),
-        useRemoveBulk: (listId: number) =>
+        useRemoveBulk: (listId: number | undefined) =>
           useFlexgetAPI(`/movie_list/${listId}/movies/batch`, Method.Delete),
       },
     },

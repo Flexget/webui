@@ -1,4 +1,4 @@
-import { useCallback, useMemo, FC } from 'react';
+import React, { useCallback, useMemo, FC } from 'react';
 import { useContainer } from 'unstated-next';
 import { Direction } from 'utils/query';
 import { useInjectContent, useSetMenuProps } from 'core/layout/AppBar/hooks';
@@ -27,7 +27,7 @@ const Entries: FC = () => {
   const [{ lists, listId }, dispatch] = useContainer(ListContainer);
 
   const handleChange = useCallback(
-    (_, selected: number) => {
+    (_: React.SyntheticEvent, selected: number) => {
       dispatch(actions.selectList(selected));
       return setOptions({ page: 0 });
     },
