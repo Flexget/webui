@@ -26,17 +26,6 @@ module.exports = function config(api) {
       production: {
         plugins: ['transform-react-remove-prop-types'],
       },
-      test: {
-        presets: [
-          [
-            '@babel/preset-env',
-            {
-              modules: 'commonjs',
-            },
-          ],
-        ],
-        plugins: ['dynamic-import-node'],
-      },
     },
   };
 };
