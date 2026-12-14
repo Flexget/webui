@@ -131,9 +131,11 @@ const config = {
         resolve: { fullySpecified: false },
       },
       {
-        test: /\.(t|j)sx?$/,
-        loader: 'babel-loader',
+        test: /\.tsx?$/,
+        loader: 'ts-loader',
         exclude: /node_modules/,
+        // type checking runs in ForkTsCheckerWebpackPlugin
+        options: { transpileOnly: true },
       },
       {
         test: /\.(woff2?|ttf|eot|svg|otf)(\?.*)?$/,
