@@ -1,7 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
-import { stringify } from 'qs';
-import { snakeCase } from 'utils/fetch';
-import { useFlexgetAPI } from 'core/api';
+import { useMemo } from 'react';
 import { toSeriesEntry } from 'core/entry/utils';
 import {
   RawSeriesFields,
@@ -10,6 +7,7 @@ import {
   TraktFields,
   SeriesEntry,
 } from '../fields/series';
+import { apiUrl, useCachedLookup } from './cache';
 
 export interface TVDBOptions {
   includeActors?: boolean;
@@ -52,25 +50,13 @@ const tvdbToFields = (series: TVDBSeries): RawSeriesFields => ({
   [TVDBFields.ID]: series.tvdbId,
 });
 
-export const useTVDBLookup = (titleOrId: string | number, options: TVDBOptions) => {
-  const query = stringify(snakeCase(options));
-  const [entry, setEntry] = useState<RawSeriesFields>();
-
-  const [state, request] = useFlexgetAPI<TVDBSeries>(`/tvdb/series/${titleOrId}?${query}`);
-
-  useEffect(() => {
-    const fn = async () => {
-      const resp = await request();
-      if (resp.ok) {
-        setEntry(tvdbToFields(resp.data));
-      }
-      return resp;
-    };
-    fn();
-  }, [request]);
-
-  return { ...state, entry };
-};
+export const useTVDBLookup = (titleOrId: string | number, options: TVDBOptions) =>
+  useCachedLookup<TVDBSeries, RawSeriesFields>(
+    'tvdb-series',
+    apiUrl(`/tvdb/series/${titleOrId}`),
+    options as Record<string, unknown>,
+    tvdbToFields,
+  );
 
 interface TVMazeSchedule {
   days: string[];
@@ -115,24 +101,15 @@ const tvMazeToFields = (series: TVMazeSeries): RawSeriesFields => ({
   [TVMazeFields.ID]: series.tvmazeId,
 });
 
-export const useTVMazeLookup = (titleOrId: string | number) => {
-  const [entry, setEntry] = useState<RawSeriesFields>();
+const noOptions = {};
 
-  const [state, request] = useFlexgetAPI<TVMazeSeries>(`/tvmaze/series/${titleOrId}`);
-
-  useEffect(() => {
-    const fn = async () => {
-      const resp = await request();
-      if (resp.ok) {
-        setEntry(tvMazeToFields(resp.data));
-      }
-      return resp;
-    };
-    fn();
-  }, [request]);
-
-  return { ...state, entry };
-};
+export const useTVMazeLookup = (titleOrId: string | number) =>
+  useCachedLookup<TVMazeSeries, RawSeriesFields>(
+    'tvmaze-series',
+    apiUrl(`/tvmaze/series/${titleOrId}`),
+    noOptions,
+    tvMazeToFields,
+  );
 
 interface TraktOptions {
   title?: string;
@@ -189,35 +166,24 @@ const traktToFields = (series: TraktSeries): RawSeriesFields => ({
   [TVDBFields.ID]: series.tvdbId,
 });
 
-export const useTraktLookup = (options: TraktOptions) => {
-  const query = stringify(snakeCase(options));
-  const [entry, setEntry] = useState<RawSeriesFields>();
-
-  const [state, request] = useFlexgetAPI<TraktSeries>(`/trakt/series/?${query}`);
-
-  useEffect(() => {
-    const fn = async () => {
-      const resp = await request();
-      if (resp.ok) {
-        setEntry(traktToFields(resp.data));
-      }
-      return resp;
-    };
-    fn();
-  }, [request]);
-
-  return { ...state, entry };
-};
+export const useTraktLookup = (options: TraktOptions) =>
+  useCachedLookup<TraktSeries, RawSeriesFields>(
+    'trakt-series',
+    apiUrl('/trakt/series/'),
+    options as Record<string, unknown>,
+    traktToFields,
+  );
 
 export const useSeriesLookup = (series: SeriesEntry) => {
+  const traktOptions = useMemo(
+    () => ({ title: series.seriesName, traktId: series[TraktFields.ID] }),
+    [series],
+  );
   const { loading: tvdbLoading, entry: tvdbEntry } = useTVDBLookup(
     series[TVDBFields.ID] ?? series.seriesName,
-    {},
+    noOptions,
   );
-  const { loading: traktLoading, entry: traktEntry } = useTraktLookup({
-    title: series.seriesName,
-    traktId: series[TraktFields.ID],
-  });
+  const { loading: traktLoading, entry: traktEntry } = useTraktLookup(traktOptions);
   const { loading: tvMazeLoading, entry: tvMazeEntry } = useTVMazeLookup(
     series[TVMazeFields.ID] ?? series.seriesName,
   );
