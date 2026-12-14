@@ -41,19 +41,6 @@ module.exports = function config(api) {
         ],
         plugins: ['dynamic-import-node'],
       },
-      release: {
-        presets: [
-          [
-            '@babel/preset-env',
-            {
-              useBuiltIns: 'usage',
-              corejs: 3,
-              modules: 'commonjs',
-            },
-          ],
-          '@babel/preset-typescript',
-        ],
-      },
     },
   };
 };
