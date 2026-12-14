@@ -46,11 +46,9 @@ Other tasks: `task build`, `task test`, `task test:watch`, `task lint`,
 
 ## Architecture
 
-- `src/app.tsx` — entry point, mounts `<Root />`. Note the webpack `entry`
-  array in `webpack.config.js` also injects `core-js/stable` and
-  `regenerator-runtime/runtime` here (required because `babel.config.js`
-  uses `useBuiltIns: 'entry'`, which does nothing unless something in the
-  entry chain imports them).
+- `src/app.tsx` — entry point, mounts `<Root />`. No polyfills are
+  bundled (no core-js / regenerator-runtime / whatwg-fetch): the app
+  targets evergreen browsers only.
 - `src/Root.tsx` — top-level providers (`ThemeProvider`, `AuthContainer`,
   `PluginContainer`, `TaskContainer`), routes for `/login` vs everything
   else, and calls each feature's `register*()` function to install it into

@@ -101,14 +101,12 @@
   },
   "dependencies": {
     "@babel/runtime": "^7.5.5",
-    "@babel/runtime-corejs3": "^7.5.5",
     "@emotion/react": "^11",
     "@emotion/styled": "^11",
     "@loadable/component": "^5.11.0",
     "@monaco-editor/react": "^4.6",
     "@mui/icons-material": "^5",
     "@mui/material": "^5",
-    "core-js": "^3.1.4",
     "formik": "^2.4.0",
     "humps": "^2.0.1",
     "monaco-editor": "^0.50",
@@ -123,11 +121,9 @@
     "react-infinite-scroller": "^1.2.4",
     "react-router-dom": "^7",
     "react-virtualized": "^9.21.1",
-    "regenerator-runtime": "^0.13.3",
     "semver": "^7.1.2",
     "typeface-roboto": "0.0.75",
     "unstated-next": "^1.1.0",
-    "whatwg-fetch": "^3.0.0",
     "yaml": "^1.7.2"
   },
   "resolutions": {

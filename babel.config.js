@@ -4,8 +4,6 @@ module.exports = function config(api) {
     [
       '@babel/preset-env',
       {
-        corejs: 3,
-        useBuiltIns: 'entry',
         modules: false,
       },
     ],
@@ -33,8 +31,6 @@ module.exports = function config(api) {
           [
             '@babel/preset-env',
             {
-              useBuiltIns: 'usage',
-              corejs: 3,
               modules: 'commonjs',
             },
           ],
