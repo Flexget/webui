@@ -74,6 +74,7 @@
     "node-fetch": "^2.6.7",
     "prettier": "^3.0.0",
     "react-refresh": "^0.18.0",
+    "react-refresh-typescript": "^2.0.12",
     "react-test-renderer": "^18",
     "style-loader": "^4",
     "ts-jest": "^29",
