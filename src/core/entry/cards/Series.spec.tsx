@@ -1,4 +1,4 @@
-import { cleanup } from '@testing-library/react';
+import { cleanup, waitFor } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { compose } from 'utils';
 import { renderWithWrapper } from 'utils/tests';
@@ -9,10 +9,12 @@ import {
   withTVDBSeriesFields,
 } from '../fixtures';
 import { toSeriesEntry } from '../utils';
+import { clearLookupCache } from '../lookup/cache';
 import Card from './index';
 
 describe('core/entry/cards/Series', () => {
   beforeEach(() => {
+    clearLookupCache();
     fetchMock
       .get('glob:/api/tvdb/series/*', 404)
       .get('glob:/api/trakt/series/?*', 404)
@@ -22,6 +24,7 @@ describe('core/entry/cards/Series', () => {
 
   afterEach(() => {
     fetchMock.reset();
+    clearLookupCache();
     cleanup();
   });
 
@@ -68,5 +71,18 @@ describe('core/entry/cards/Series', () => {
         }),
       ).toBeInTheDocument();
     });
+  });
+
+  it('reuses cached lookups across mounts', async () => {
+    const entry = toSeriesEntry(baseRawEntry);
+    const tvdbCalls = () =>
+      fetchMock.calls().filter(([url]) => String(url).includes('/api/tvdb/series/'));
+
+    const { unmount } = renderWithWrapper(<Card entry={entry} />);
+    await waitFor(() => expect(tvdbCalls()).toHaveLength(1));
+    unmount();
+
+    renderWithWrapper(<Card entry={entry} />);
+    await waitFor(() => expect(tvdbCalls()).toHaveLength(1));
   });
 });

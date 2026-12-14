@@ -1,10 +1,7 @@
-import { stringify } from 'qs';
-import { Method, request, snakeCase } from 'utils/fetch';
-import { uriParser } from 'utils';
-import { useState, useEffect, useLayoutEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { TMDBFields, RawMovieFields, IMDBFields, TraktFields, MovieEntry } from '../fields/movies';
 import { toMovieEntry } from '../utils';
-import { cachedLookup, lookupCacheKey, peekLookup } from './cache';
+import { apiUrl, useCachedLookup } from './cache';
 
 export interface TMDBOptions {
   title?: string;
@@ -56,87 +53,6 @@ const tmdbToFields = (movie: TMDBMovie): RawMovieFields => ({
   [TMDBFields.Description]: movie.overview,
   [IMDBFields.ID]: movie.imdbId,
 });
-
-const apiUrl = (path: string) => `${uriParser(document.baseURI).pathname}api${path}`;
-
-const useCachedLookup = <T, R>(
-  namespace: string,
-  path: string,
-  options: Record<string, unknown>,
-  toEntry: (data: T) => R,
-  enabled = true,
-) => {
-  const cacheKey = useMemo(() => lookupCacheKey(options), [options]);
-  const cached = enabled ? peekLookup<R>(namespace, cacheKey) : undefined;
-  const [entry, setEntry] = useState(cached?.entry);
-  const [loading, setLoading] = useState(enabled && !cached);
-  const [settled, setSettled] = useState(!enabled || !!cached);
-  const [error, setError] = useState(cached?.error);
-
-  useLayoutEffect(() => {
-    if (!enabled) {
-      setLoading(false);
-      setSettled(true);
-      return;
-    }
-
-    const hit = peekLookup<R>(namespace, cacheKey);
-    if (hit) {
-      setEntry(hit.entry);
-      setError(hit.error);
-      setLoading(false);
-      setSettled(true);
-      return;
-    }
-
-    setLoading(true);
-    setSettled(false);
-  }, [enabled, namespace, cacheKey]);
-
-  useEffect(() => {
-    if (!enabled) {
-      return undefined;
-    }
-
-    const hit = peekLookup<R>(namespace, cacheKey);
-    if (hit) {
-      return undefined;
-    }
-
-    let cancelled = false;
-    const query = stringify(snakeCase(options));
-
-    cachedLookup<R>(namespace, cacheKey, async () => {
-      const resp = await request<T>(`${path}?${query}`, Method.Get, undefined);
-      if (resp.ok) {
-        return { entry: toEntry(resp.data) };
-      }
-      return { error: resp.error };
-    })
-      .then(result => {
-        if (cancelled) {
-          return;
-        }
-        setEntry(result.entry);
-        setError(result.error);
-        setLoading(false);
-        setSettled(true);
-      })
-      .catch(() => {
-        if (cancelled) {
-          return;
-        }
-        setLoading(false);
-        setSettled(true);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [namespace, path, cacheKey, enabled, toEntry, options]);
-
-  return { loading, settled, error, entry };
-};
 
 export const useTMDBLookup = (options: TMDBOptions, enabled = true) =>
   useCachedLookup<TMDBMovie, RawMovieFields>(
