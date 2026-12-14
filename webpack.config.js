@@ -4,6 +4,7 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
 const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
+const ReactRefreshTypeScript = require('react-refresh-typescript').default;
 const MonacoEditorWebpackPlugin = require('monaco-editor-webpack-plugin');
 const webpack = require('webpack');
 const cfg = require('./package.json');
@@ -14,7 +15,7 @@ const mode = __DEV__ ? 'development' : 'production';
 const __VERSION__ = process.env.VERSION || cfg.version;
 
 const entry = {
-  main: ['core-js/stable', 'regenerator-runtime/runtime', 'whatwg-fetch', './src/app.tsx'],
+  main: './src/app.tsx',
 };
 
 const output = {
@@ -131,9 +132,17 @@ const config = {
         resolve: { fullySpecified: false },
       },
       {
-        test: /\.(t|j)sx?$/,
-        loader: 'babel-loader',
+        test: /\.tsx?$/,
+        loader: 'ts-loader',
         exclude: /node_modules/,
+        options: {
+          // type checking runs in ForkTsCheckerWebpackPlugin
+          transpileOnly: true,
+          // must stay in sync with ReactRefreshWebpackPlugin (__DEV__ only)
+          ...(__DEV__ && {
+            getCustomTransformers: () => ({ before: [ReactRefreshTypeScript()] }),
+          }),
+        },
       },
       {
         test: /\.(woff2?|ttf|eot|svg|otf)(\?.*)?$/,

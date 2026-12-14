@@ -19,8 +19,9 @@ a separate repo/process you point the dev proxy at.
   `tsconfig.json`), MUI (`@mui/material`) components
 - Forms: `formik`
 - Config/YAML editor: `@monaco-editor/react` + `monaco-yaml`
-- Build: webpack 5 (`webpack.config.js`), Babel (`babel.config.js`) — not
-  `ts-loader`; `ForkTsCheckerWebpackPlugin` only type-checks in parallel
+- Build: webpack 5 (`webpack.config.js`) with `ts-loader` in
+  `transpileOnly` mode (no Babel); `ForkTsCheckerWebpackPlugin` does the
+  type checking in parallel
 - Tests: Jest + `ts-jest` + Testing Library
 - Package manager: yarn (classic, v1) via corepack
 - Task runner: `Taskfile.yml` (go-task) wraps the yarn scripts
@@ -46,11 +47,9 @@ Other tasks: `task build`, `task test`, `task test:watch`, `task lint`,
 
 ## Architecture
 
-- `src/app.tsx` — entry point, mounts `<Root />`. Note the webpack `entry`
-  array in `webpack.config.js` also injects `core-js/stable` and
-  `regenerator-runtime/runtime` here (required because `babel.config.js`
-  uses `useBuiltIns: 'entry'`, which does nothing unless something in the
-  entry chain imports them).
+- `src/app.tsx` — entry point, mounts `<Root />`. No polyfills are
+  bundled (no core-js / regenerator-runtime / whatwg-fetch): the app
+  targets evergreen browsers only.
 - `src/Root.tsx` — top-level providers (`ThemeProvider`, `AuthContainer`,
   `PluginContainer`, `TaskContainer`), routes for `/login` vs everything
   else, and calls each feature's `register*()` function to install it into
@@ -118,9 +117,9 @@ Other tasks: `task build`, `task test`, `task test:watch`, `task lint`,
   error handling can swallow malformed (non-JSON) error bodies.
 - `yarn.lock` can carry stale transitive pins from long before this repo was
   "resurrected" even when `package.json`'s semver range would allow newer —
-  e.g. `@babel/preset-react` was locked to `7.8.3`, which predates the
-  `runtime: 'automatic'` JSX option, silently falling back to the classic
-  transform and throwing `React is not defined` at runtime. When
+  e.g. `@babel/preset-react` (since removed) was locked to `7.8.3`, which
+  predates the `runtime: 'automatic'` JSX option, silently falling back to
+  the classic transform and throwing `React is not defined` at runtime. When
   `package.json`'s range looks fine but behavior doesn't match the version
   you'd expect, check what's actually pinned in `yarn.lock`.
 
