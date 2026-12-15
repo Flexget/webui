@@ -1,5 +1,4 @@
 import { FC, useRef, useEffect, useCallback } from 'react';
-import { findDOMNode } from 'react-dom';
 import { useInjectPageTitle } from 'core/layout/AppBar/hooks';
 import { NoPaddingWrapper } from 'common/styles';
 import { useMergeState } from 'utils/hooks';
@@ -23,11 +22,7 @@ const History: FC = () => {
 
   useEffect(() => {
     if (scroll.current && options.page === 1) {
-      const node = findDOMNode(scroll.current); // eslint-disable-line react/no-find-dom-node
-
-      if (node && 'scrollIntoView' in node) {
-        node.scrollIntoView();
-      }
+      scroll.current.scrollComponent?.scrollIntoView();
       scroll.current.pageLoaded = 1;
     }
   }, [options.page]);

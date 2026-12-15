@@ -1,10 +1,10 @@
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 import SplashScreen from 'core/auth/Splash';
 import { themed } from 'utils/tests';
 
 describe('pages/splash', () => {
   it('renders correctly', () => {
-    const tree = renderer.create(themed(<SplashScreen />)).toJSON();
-    expect(tree).toMatchSnapshot();
+    const { container } = render(themed(<SplashScreen />));
+    expect(container).toMatchSnapshot();
   });
 });
