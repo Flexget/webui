@@ -2,6 +2,7 @@
   "compilerOptions": {
     "pretty": true,
     "outDir": "./dist/",
+    "rootDir": "./src",
     "strictNullChecks": true,
     "target": "esnext",
     "module": "esnext",
