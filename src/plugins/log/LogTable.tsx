@@ -1,9 +1,6 @@
-import React, { FC } from 'react';
-// ponytail: casts bridge react-virtualized / React 18 JSX type gap; remove when lib upgrades or replaced
-import { AutoSizer as AutoSizer_, Column as Column_, Table as Table_ } from 'react-virtualized';
-const AutoSizer = AutoSizer_ as unknown as React.FC<any>;
-const Table = Table_ as unknown as React.FC<any>;
-const Column = Column_ as unknown as React.FC<any>;
+import { FC } from 'react';
+import { AutoSizer } from 'react-virtualized-auto-sizer';
+import { Column, Table } from 'react-virtualized';
 import 'react-virtualized/styles.css';
 import { css, ClassNames } from '@emotion/react';
 import { Theme, useTheme } from '@mui/material';
@@ -39,8 +36,10 @@ const LogTable: FC<Props> = ({ messages }) => {
         };
 
         return (
-          <AutoSizer>
-            {({ height, width }: { height: number; width: number }) => {
+          <AutoSizer
+            // v9 AutoSizer's own wrapper style: keeps the table from inflating the parent it measures
+            style={{ width: 0, height: 0, overflow: 'visible' }}
+            renderProp={({ height = 0, width = 0 }) => {
               let actualWidth = width;
               let actualHeight = height;
               if (process.env.NODE_ENV === 'test') {
@@ -69,7 +68,7 @@ const LogTable: FC<Props> = ({ messages }) => {
                 </Table>
               );
             }}
-          </AutoSizer>
+          />
         );
       }}
     </ClassNames>
