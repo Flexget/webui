@@ -69,10 +69,6 @@ Other tasks: `task build`, `task test`, `task test:watch`, `task lint`,
   bodies are snake_case ⇄ camelCase converted via `humps`
   (`snakeCase`/`camelize` in `utils/fetch.ts`). A 401 response flips
   `AuthContainer`'s `loggedIn` to false app-wide.
-  - Known gap: `requestFn`'s `catch` block returns an error response but
-    never calls `setError(...)`, so a *thrown* fetch exception (real
-    network failure, not just a non-2xx status) shows no message in the
-    UI. Non-2xx responses do surface correctly via the `try` path.
 - **Auth** (`src/core/auth/`): `POST /auth/login` with `{username, password}`;
   session is a cookie set by the FlexGet server, not a token kept in JS.
   Default username is `flexget`; password is set server-side via
