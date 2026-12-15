@@ -23,9 +23,8 @@ module.exports = {
     __VERSION__: '2.0.28',
   },
   transform: {
-    '^.+\\.tsx?$': ['ts-jest', { tsconfig: 'tsconfig.jest.json', diagnostics: { warnOnly: true } }],
-    // @faker-js/faker v10 is ESM-only
-    '^.+\\.js$': 'babel-jest',
+    // .js only for @faker-js/faker v10, which is ESM-only (see transformIgnorePatterns)
+    '^.+\\.[jt]sx?$': ['ts-jest', { tsconfig: 'tsconfig.jest.json', diagnostics: { warnOnly: true } }],
   },
   transformIgnorePatterns: ['/node_modules/(?!@faker-js/)'],
   moduleFileExtensions: ['js', 'jsx', 'ts', 'tsx'],

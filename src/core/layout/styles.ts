@@ -16,6 +16,7 @@ export const wrapper = css`
 export const main = css`
   grid-area: content;
   position: relative;
+  min-height: 0;
 `;
 
 export const header = css`

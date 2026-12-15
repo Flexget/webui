@@ -4,6 +4,7 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const { BundleAnalyzerPlugin } = require('webpack-bundle-analyzer');
 const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
+const ReactRefreshTypeScript = require('react-refresh-typescript').default;
 const MonacoEditorWebpackPlugin = require('monaco-editor-webpack-plugin');
 const webpack = require('webpack');
 const cfg = require('./package.json');
@@ -14,7 +15,7 @@ const mode = __DEV__ ? 'development' : 'production';
 const __VERSION__ = process.env.VERSION || cfg.version;
 
 const entry = {
-  main: ['core-js/stable', 'regenerator-runtime/runtime', 'whatwg-fetch', './src/app.tsx'],
+  main: './src/app.tsx',
 };
 
 const output = {
@@ -83,7 +84,16 @@ const devServer = {
     {
       context: ['/api'],
       target: process.env.SERVER || 'http://localhost:5050',
-      changeOrigin: true,
+      // Left false deliberately: the FlexGet server builds absolute URLs
+      // (e.g. JSON Schema `id`/`$ref`s served from /api/schema/*) from the
+      // request's own Host header. With changeOrigin: true that header gets
+      // rewritten to the proxy target's host, so those URLs point at the
+      // backend directly - a different origin than the dev server, which
+      // breaks any client-side code (like monaco-yaml's schema fetching)
+      // that follows them, since it can't carry the session cookie
+      // cross-origin. Leaving the browser's original Host header intact
+      // makes the server emit same-origin URLs instead.
+      changeOrigin: false,
     },
   ],
 };
@@ -101,6 +111,7 @@ const config = {
   },
   optimization: {
     sideEffects: true,
+    runtimeChunk: 'single',
     splitChunks: {
       cacheGroups: {
         default: {
@@ -121,9 +132,17 @@ const config = {
         resolve: { fullySpecified: false },
       },
       {
-        test: /\.(t|j)sx?$/,
-        loader: 'babel-loader',
+        test: /\.tsx?$/,
+        loader: 'ts-loader',
         exclude: /node_modules/,
+        options: {
+          // type checking runs in ForkTsCheckerWebpackPlugin
+          transpileOnly: true,
+          // must stay in sync with ReactRefreshWebpackPlugin (__DEV__ only)
+          ...(__DEV__ && {
+            getCustomTransformers: () => ({ before: [ReactRefreshTypeScript()] }),
+          }),
+        },
       },
       {
         test: /\.(woff2?|ttf|eot|svg|otf)(\?.*)?$/,

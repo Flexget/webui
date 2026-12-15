@@ -45,6 +45,7 @@ jobs:
         with:
           state: pending
           token: ${{ github.token }}
+          deployment-id: ${{ github.event.deployment.id }}
       - name: Run Build
         run: VERSION=$(yarn -s release:bump release --dry-run) yarn build
       - name: Zip Dist Folder
@@ -58,9 +59,11 @@ jobs:
         with:
           state: success
           token: ${{ github.token }}
+          deployment-id: ${{ github.event.deployment.id }}
       - name: Set Deployment Status Failure
         if: failure() || cancelled()
         uses: chrnorm/deployment-status@v2
         with:
           state: failure
           token: ${{ github.token }}
+          deployment-id: ${{ github.event.deployment.id }}

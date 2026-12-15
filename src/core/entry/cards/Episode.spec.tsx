@@ -1,7 +1,7 @@
 import fetchMock from 'fetch-mock';
 import { compose } from 'utils';
 import { renderWithWrapper } from 'utils/tests';
-import { cleanup } from '@testing-library/react';
+import { cleanup, waitFor } from '@testing-library/react';
 import { RawEpisodeEntry } from 'core/entry/fields/episodes';
 import {
   makeRawEntry,
@@ -11,10 +11,12 @@ import {
   withTraktSeriesFields,
 } from '../fixtures';
 import { toEpisodeEntry, toSeriesEntry } from '../utils';
+import { clearLookupCache } from '../lookup/cache';
 import Card from './index';
 
 describe('core/entry/cards/Episode', () => {
   beforeEach(() => {
+    clearLookupCache();
     fetchMock
       .get('glob:/api/tvdb/series/*', 404)
       .get('glob:/api/tvdb/episode/*', 404)
@@ -26,6 +28,7 @@ describe('core/entry/cards/Episode', () => {
 
   afterEach(() => {
     fetchMock.reset();
+    clearLookupCache();
     cleanup();
   });
 
@@ -93,5 +96,25 @@ describe('core/entry/cards/Episode', () => {
         }),
       ).toBeInTheDocument();
     });
+  });
+
+  it('reuses cached episode lookups across mounts', async () => {
+    fetchMock.reset();
+    fetchMock
+      .get('glob:/api/tvdb/series/*', { tvdb_id: 42, series_name: 'Show' })
+      .get('glob:/api/tvdb/episode/*', 404)
+      .get('glob:/api/trakt/series/?*', 404)
+      .get('glob:/api/tvmaze/series/*', 404)
+      .catch();
+    const entry = toEpisodeEntry(baseRawEntry);
+    const episodeCalls = () =>
+      fetchMock.calls().filter(([url]) => String(url).includes('/api/tvdb/episode/42'));
+
+    const { unmount } = renderWithWrapper(<Card entry={entry} />);
+    await waitFor(() => expect(episodeCalls()).toHaveLength(1));
+    unmount();
+
+    renderWithWrapper(<Card entry={entry} />);
+    await waitFor(() => expect(episodeCalls()).toHaveLength(1));
   });
 });

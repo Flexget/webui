@@ -86,6 +86,11 @@ interface SchemaResponse {
   schemas: Record<string, any>[];
 }
 
+// The bulk /schema listing includes every registered schema (full config,
+// each top-level config key, plugin schemas, ...). Which one monaco-yaml
+// should actively validate the current editor content against depends on
+// what's being edited, so callers pick the active one by uri rather than
+// this hook hardcoding it.
 export const useGetSchema = () => {
   const [state, getRequest] = useFlexgetAPI<SchemaResponse>('/schema', Method.Get, true);
   const [schemas, setSchemas] = useState<Schema[]>([]);
@@ -94,17 +99,39 @@ export const useGetSchema = () => {
     const fn = async () => {
       const resp = await getRequest();
       if (resp.ok) {
-        setSchemas(
-          resp.data.schemas.map(schema => ({
-            uri: schema.id,
-            fileMatch: schema.id === `${document.baseURI}api/schema/config` ? ['*'] : undefined,
-            schema,
-          })),
-        );
+        setSchemas(resp.data.schemas.map(schema => ({ uri: schema.id, schema })));
       }
     };
     fn();
   }, [getRequest]);
 
   return { ...state, schemas };
+};
+
+export const withActiveSchema = (schemas: Schema[], uri: string): Schema[] =>
+  schemas.map(schema => (schema.uri === uri ? { ...schema, fileMatch: ['*'] } : schema));
+
+// A single task/template's schema (shared by both, since a template is a
+// task-shaped config fragment) isn't in the bulk /schema listing above -
+// the server only includes unfiltered/no-query schemas there - so it needs
+// its own request.
+export const useGetItemSchema = () => {
+  const [state, getRequest] = useFlexgetAPI<Record<string, any>>(
+    '/schema/plugins?interface=task',
+    Method.Get,
+    true,
+  );
+  const [schema, setSchema] = useState<Schema>();
+
+  useEffect(() => {
+    const fn = async () => {
+      const resp = await getRequest();
+      if (resp.ok) {
+        setSchema({ uri: resp.data.id, fileMatch: ['*'], schema: resp.data });
+      }
+    };
+    fn();
+  }, [getRequest]);
+
+  return { ...state, schema };
 };

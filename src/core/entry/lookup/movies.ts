@@ -1,9 +1,7 @@
-import { stringify } from 'qs';
-import { snakeCase } from 'utils/fetch';
-import { useFlexgetAPI } from 'core/api';
-import { useState, useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { TMDBFields, RawMovieFields, IMDBFields, TraktFields, MovieEntry } from '../fields/movies';
 import { toMovieEntry } from '../utils';
+import { apiUrl, useCachedLookup } from './cache';
 
 export interface TMDBOptions {
   title?: string;
@@ -56,58 +54,14 @@ const tmdbToFields = (movie: TMDBMovie): RawMovieFields => ({
   [IMDBFields.ID]: movie.imdbId,
 });
 
-export const useTMDBLookup = (options: TMDBOptions) => {
-  const query = stringify(snakeCase(options));
-  const [entry, setEntry] = useState<RawMovieFields>();
-
-  const [state, request] = useFlexgetAPI<TMDBMovie>(`/tmdb/movies?${query}`);
-
-  useEffect(() => {
-    const fn = async () => {
-      const resp = await request();
-      if (resp.ok) {
-        setEntry(tmdbToFields(resp.data));
-      }
-      return resp;
-    };
-    fn();
-  }, [request]);
-
-  return { ...state, entry };
-};
-
-// interface IMDBMovie {
-// imdbId: string;
-// name: string;
-// year: number;
-// url: string;
-// }
-
-// const imdbToFields = (movie: IMDBMovie): RawMovieFields => ({
-// movieName: movie.name,
-// movieYear: movie.year,
-// [IMDBFields.Url]: movie.url,
-// [IMDBFields.ID]: movie.imdbId,
-// });
-
-// export const useIMDBLookup = (titleOrId?: string | number) => {
-// const [entry, setEntry] = useState<RawMovieFields>();
-
-// const [state, request] = useFlexgetAPI<IMDBMovie[]>(`/imdb/search/${titleOrId}`);
-
-// useEffect(() => {
-// const fn = async () => {
-// const resp = await request();
-// if (resp.ok) {
-// setEntry(imdbToFields(resp.data[0]));
-// }
-// return resp;
-// };
-// fn();
-// }, [request]);
-
-// return { ...state, entry };
-// };
+export const useTMDBLookup = (options: TMDBOptions, enabled = true) =>
+  useCachedLookup<TMDBMovie, RawMovieFields>(
+    'tmdb',
+    apiUrl('/tmdb/movies'),
+    options as Record<string, unknown>,
+    tmdbToFields,
+    enabled,
+  );
 
 interface TraktOptions {
   title?: string;
@@ -149,39 +103,41 @@ const traktToFields = (movie: TraktMovie): RawMovieFields => ({
   [TMDBFields.ID]: movie.tmdbId,
 });
 
-export const useTraktLookup = (options: TraktOptions) => {
-  const query = stringify(snakeCase(options));
-  const [entry, setEntry] = useState<RawMovieFields>();
-
-  const [state, request] = useFlexgetAPI<TraktMovie>(`/trakt/movies?${query}`);
-
-  useEffect(() => {
-    const fn = async () => {
-      const resp = await request();
-      if (resp.ok) {
-        setEntry(traktToFields(resp.data));
-      }
-      return resp;
-    };
-    fn();
-  }, [request]);
-
-  return { ...state, entry };
-};
+export const useTraktLookup = (options: TraktOptions, enabled = true) =>
+  useCachedLookup<TraktMovie, RawMovieFields>(
+    'trakt',
+    apiUrl('/trakt/movies'),
+    options as Record<string, unknown>,
+    traktToFields,
+    enabled,
+  );
 
 export const useMovieLookup = (movie: MovieEntry) => {
-  const { loading: tmdbLoading, entry: tmdbEntry } = useTMDBLookup({
-    title: movie.movieName,
-    imdbId: movie[IMDBFields.ID],
-    tmdbId: movie[TMDBFields.ID],
-    includePosters: true,
-    includeBackdrops: true,
-  });
-  const { loading: traktLoading, entry: traktEntry } = useTraktLookup({
-    title: movie.movieName,
-    traktId: movie[TraktFields.ID],
-  });
-  // const { loading: imdbLoading, entry: imdbEntry } = useIMDBLookup(entry.movieName || entry[IMDBFields.ID]);
+  const tmdbOptions = useMemo(
+    () => ({
+      title: movie.movieName,
+      imdbId: movie[IMDBFields.ID],
+      tmdbId: movie[TMDBFields.ID],
+      includePosters: true,
+      includeBackdrops: true,
+    }),
+    [movie],
+  );
+
+  const traktOptions = useMemo(
+    () => ({
+      title: movie.movieName,
+      traktId: movie[TraktFields.ID],
+    }),
+    [movie],
+  );
+
+  const { settled: tmdbSettled, entry: tmdbEntry } = useTMDBLookup(tmdbOptions);
+  const needsTrakt = tmdbSettled && !tmdbEntry;
+  const { settled: traktSettled, entry: traktEntry } = useTraktLookup(
+    traktOptions,
+    needsTrakt,
+  );
 
   const entry = useMemo(
     () =>
@@ -189,13 +145,11 @@ export const useMovieLookup = (movie: MovieEntry) => {
         ...movie,
         ...(traktEntry ?? {}),
         ...(tmdbEntry ?? {}),
-        // ...(imdbEntry ?? {}),
       }),
     [movie, tmdbEntry, traktEntry],
   );
 
-  // const loading = tmdbLoading || traktLoading || imdbLoading;
-  const loading = tmdbLoading || traktLoading;
+  const loading = !tmdbSettled || (needsTrakt && !traktSettled);
 
   return { loading, entry };
 };

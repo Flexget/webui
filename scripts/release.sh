@@ -24,7 +24,7 @@ if git log --skip 1 origin/master..origin/develop|grep '^commit '; then
   git branch -f master $VERSION
   git push origin master develop --follow-tags
   if [ $? -eq 0 ]; then
-    yarn release:upload $VERSION
+    gh release create "$VERSION" "/tmp/dist.zip#Production Build" --notes ""
   fi
   # Add empty commit to main repo
   cd flexget
