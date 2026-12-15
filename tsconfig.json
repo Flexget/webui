@@ -2,11 +2,15 @@
   "compilerOptions": {
     "pretty": true,
     "outDir": "./dist/",
+    "rootDir": "./src",
     "strictNullChecks": true,
     "target": "esnext",
     "module": "esnext",
-    "baseUrl": "./src",
-    "moduleResolution": "node",
+    "paths": {
+      "*": [
+        "./src/*"
+      ]
+    },
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "jsx": "react-jsx",

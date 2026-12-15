@@ -10,9 +10,12 @@ export class PluginRegistry {
   _plugins: Record<string, Plugin> = {};
 
   constructor() {
-    document.addEventListener(Events.RegisterPlugin, (e: CustomEvent<PluginEvent>) => {
-      this.registerPlugin(e.detail.path, e.detail.plugin);
-    });
+    document.addEventListener(
+      Events.RegisterPlugin,
+      ((e: CustomEvent<PluginEvent>) => {
+        this.registerPlugin(e.detail.path, e.detail.plugin);
+      }) as EventListener,
+    );
   }
 
   get plugins() {
@@ -46,8 +49,8 @@ export const subscribe = (fn: SubscribeHandler) => {
 
   // Make an inital call incase all plugins have already been registered
   fn(registry.plugins);
-  document.addEventListener(Events.Update, handler);
-  return () => document.removeEventListener(Events.Update, handler);
+  document.addEventListener(Events.Update, handler as EventListener);
+  return () => document.removeEventListener(Events.Update, handler as EventListener);
 };
 
 export const registerPlugin = (path: string, plugin: Plugin) => {

@@ -13,7 +13,7 @@ export type Action<T extends string, P = undefined> = P extends undefined
 
 export function action<T extends string>(type: T): NoPayloadAction<T>;
 export function action<T extends string, P>(type: T, payload: P): PayloadAction<T, P>;
-export function action(type, payload?) {
+export function action(type: string, payload?: unknown) {
   if (payload) {
     return {
       type,

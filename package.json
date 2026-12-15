@@ -79,7 +79,7 @@
     "style-loader": "^4",
     "ts-jest": "^29",
     "ts-loader": "^9",
-    "typescript": "^5.5.0",
+    "typescript": "^6.0.0",
     "typescript-eslint": "^8",
     "webpack": "^5",
     "webpack-bundle-analyzer": "^4",

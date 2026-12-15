@@ -29,7 +29,7 @@ const LogTable: FC<Props> = ({ messages }) => {
   return (
     <ClassNames>
       {({ css: cssString }) => {
-        const cssMap = {
+        const cssMap: Partial<Record<LogLevel, string>> = {
           [LogLevel.Error]: cssString(color(theme, '#f2dede')),
           [LogLevel.Critical]: cssString(color(theme, '#f2dede')),
           [LogLevel.Warning]: cssString(color(theme, '#fcf8e3')),
@@ -54,8 +54,11 @@ const LogTable: FC<Props> = ({ messages }) => {
                   headerHeight={50}
                   width={actualWidth}
                   height={actualHeight}
-                  rowGetter={({ index }) => messages[index]}
-                  rowClassName={({ index }) => cssMap[messages[index]?.logLevel]}
+                  rowGetter={({ index }: { index: number }) => messages[index]}
+                  rowClassName={({ index }: { index: number }) => {
+                    const logLevel = messages[index]?.logLevel;
+                    return logLevel === undefined ? undefined : cssMap[logLevel];
+                  }}
                 >
                   <Column label="Time" dataKey="timestamp" width={130} />
                   <Column label="Level" dataKey="logLevel" width={100} />

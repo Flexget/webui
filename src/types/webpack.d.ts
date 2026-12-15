@@ -13,3 +13,9 @@ declare module '*.otf';
 
 // videos
 declare module '*.mp4';
+
+// styles
+declare module '*.css';
+
+// side-effect packages without bundled types
+declare module 'typeface-roboto';

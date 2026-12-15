@@ -124,12 +124,12 @@ export const PendingListContainer = createPluginContainer(() => {
         useRemove: (listId?: number) => useFlexgetAPI(`/pending_list/${listId}`, Method.Delete),
       },
       entry: {
-        useGet: (listId: number, query: string) =>
+        useGet: (listId: number | undefined, query: string) =>
           useFlexgetAPI(`/pending_list/${listId}/entries?${query}`),
         useAdd: (listId?: number) => useFlexgetAPI(`/pending_list/${listId}/entries`, Method.Post),
-        useRemove: (listId: number, pendingId: number) =>
+        useRemove: (listId: number | undefined, pendingId: number | undefined) =>
           useFlexgetAPI(`/pending_list/${listId}/entries/${pendingId}`, Method.Delete),
-        useRemoveBulk: (listId: number) =>
+        useRemoveBulk: (listId: number | undefined) =>
           useFlexgetAPI(`/pending_list/${listId}/entries/batch`, Method.Delete),
       },
     },
