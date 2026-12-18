@@ -1,5 +1,4 @@
-import { cleanup } from '@testing-library/react';
-import renderer from 'react-test-renderer';
+import { cleanup, render } from '@testing-library/react';
 import { Formik } from 'formik';
 import { themed } from 'utils/tests';
 import { ReadyState } from 'core/api';
@@ -11,20 +10,18 @@ describe('plugins/log/Header', () => {
   });
 
   it('renders correctly', () => {
-    const tree = renderer
-      .create(
-        themed(
-          <Formik initialValues={{ query: '', lines: 400 }} onSubmit={jest.fn()}>
-            <Header
-              connect={jest.fn()}
-              readyState={ReadyState.Open}
-              disconnect={jest.fn()}
-              clear={jest.fn()}
-            />
-          </Formik>,
-        ),
-      )
-      .toJSON();
-    expect(tree).toMatchSnapshot();
+    const { container } = render(
+      themed(
+        <Formik initialValues={{ query: '', lines: 400 }} onSubmit={jest.fn()}>
+          <Header
+            connect={jest.fn()}
+            readyState={ReadyState.Open}
+            disconnect={jest.fn()}
+            clear={jest.fn()}
+          />
+        </Formik>,
+      ),
+    );
+    expect(container).toMatchSnapshot();
   });
 });

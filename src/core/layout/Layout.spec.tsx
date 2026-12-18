@@ -1,5 +1,5 @@
 import fetchMock from 'fetch-mock';
-import { act, create, ReactTestRenderer } from 'react-test-renderer';
+import { act, render } from '@testing-library/react';
 import { BaseProviders } from 'utils/tests';
 import Layout from './Layout';
 
@@ -27,11 +27,8 @@ describe('common/layout', () => {
   });
 
   it('renders correctly', async () => {
-    let tree: ReactTestRenderer | undefined;
-    await act(() => {
-      tree = create(renderLayout());
-      return Promise.resolve();
-    });
-    expect(tree?.toJSON()).toMatchSnapshot();
+    const { container } = render(renderLayout());
+    await act(() => Promise.resolve());
+    expect(container).toMatchSnapshot();
   });
 });

@@ -89,32 +89,32 @@ exports[`core/layout/SideNavEntry renders correctly with link 1`] = `
   color: #b0bec5;
 }
 
-<a
-  data-discover="true"
-  href="/test"
-  onClick={[Function]}
->
-  <li
-    className="MuiListItem-root MuiListItem-gutters MuiListItem-padding emotion-0"
-    disabled={false}
+<div>
+  <a
+    data-discover="true"
+    href="/test"
   >
-    <div
-      className="MuiListItemIcon-root emotion-1"
+    <li
+      class="MuiListItem-root MuiListItem-gutters MuiListItem-padding emotion-0"
     >
-      <svg
-        aria-hidden={true}
-        className="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-2"
-        focusable="false"
-        viewBox="0 0 24 24"
-      />
-    </div>
-    <div
-      className="MuiListItemText-root emotion-3"
-    >
-      Test
-    </div>
-  </li>
-</a>
+      <div
+        class="MuiListItemIcon-root emotion-1"
+      >
+        <svg
+          aria-hidden="true"
+          class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-2"
+          focusable="false"
+          viewBox="0 0 24 24"
+        />
+      </div>
+      <div
+        class="MuiListItemText-root emotion-3"
+      >
+        Test
+      </div>
+    </li>
+  </a>
+</div>
 `;
 
 exports[`core/layout/SideNavEntry renders correctly without link 1`] = `
@@ -206,24 +206,25 @@ exports[`core/layout/SideNavEntry renders correctly without link 1`] = `
   color: #b0bec5;
 }
 
-<li
-  className="MuiListItem-root MuiListItem-gutters MuiListItem-padding emotion-0"
-  disabled={false}
->
-  <div
-    className="MuiListItemIcon-root emotion-1"
+<div>
+  <li
+    class="MuiListItem-root MuiListItem-gutters MuiListItem-padding emotion-0"
   >
-    <svg
-      aria-hidden={true}
-      className="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-2"
-      focusable="false"
-      viewBox="0 0 24 24"
-    />
-  </div>
-  <div
-    className="MuiListItemText-root emotion-3"
-  >
-    Test
-  </div>
-</li>
+    <div
+      class="MuiListItemIcon-root emotion-1"
+    >
+      <svg
+        aria-hidden="true"
+        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-2"
+        focusable="false"
+        viewBox="0 0 24 24"
+      />
+    </div>
+    <div
+      class="MuiListItemText-root emotion-3"
+    >
+      Test
+    </div>
+  </li>
+</div>
 `;
