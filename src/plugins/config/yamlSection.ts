@@ -5,7 +5,23 @@ export const extractSection = (fullYaml: string, path: string[]): string =>
 
 export const mergeSection = (fullYaml: string, path: string[], fragmentYaml: string): string => {
   const doc = YAML.parseDocument(fullYaml);
-  doc.setIn(path, YAML.parseDocument(fragmentYaml).contents);
+  const fragment = YAML.parseDocument(fragmentYaml);
+  const contents = fragment.contents ?? new YAML.Scalar(null);
+
+  // Document comments need a node to travel with when embedding the fragment.
+  if (fragment.commentBefore) {
+    // Keep the blank line separating the document comment from its contents.
+    contents.commentBefore = contents.commentBefore
+      ? `${fragment.commentBefore}\n\n${contents.commentBefore}`
+      : `${fragment.commentBefore}\n`;
+  }
+  if (fragment.comment) {
+    contents.comment = contents.comment
+      ? `${contents.comment}\n${fragment.comment}`
+      : fragment.comment;
+  }
+
+  doc.setIn(path, contents);
   return doc.toString();
 };
 
