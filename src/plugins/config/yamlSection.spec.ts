@@ -1,3 +1,4 @@
+import YAML from 'yaml';
 import { extractSection, mergeSection, removeSection } from './yamlSection';
 
 const fullYaml = `# top comment
@@ -25,6 +26,10 @@ describe('plugins/config/yamlSection', () => {
     expect(extractSection(fullYaml, ['schedules'])).toBe('{}\n');
   });
 
+  it.each(['false', '0', '""'])('preserves the scalar %s when extracting a section', value => {
+    expect(YAML.parse(extractSection(`value: ${value}\n`, ['value']))).toEqual(YAML.parse(value));
+  });
+
   it('merges an edited fragment back without disturbing the rest of the document', () => {
     const merged = mergeSection(fullYaml, ['tasks', 'my-task'], 'rss: http://example.com/new\n');
 
@@ -40,6 +45,37 @@ describe('plugins/config/yamlSection', () => {
 
     expect(merged).toContain('new-task');
     expect(merged).toContain('my-task');
+  });
+
+  it('creates the parent sections when merging into an empty document', () => {
+    const merged = mergeSection('', ['tasks', 'new-task'], 'accept_all: true\n');
+
+    expect(YAML.parse(merged)).toEqual({ tasks: { 'new-task': { accept_all: true } } });
+  });
+
+  it('replaces a section with a sequence fragment', () => {
+    const merged = mergeSection('schedules: []\n', ['schedules'], '- tasks: "*"\n');
+
+    expect(YAML.parse(merged)).toEqual({ schedules: [{ tasks: '*' }] });
+  });
+
+  it('preserves anchors and aliases outside the edited section', () => {
+    const anchoredYaml = `templates:
+  source: &source
+    rss: http://example.com/feed
+tasks:
+  my-task:
+    accept_all: true
+  other-task: *source
+`;
+    const merged = mergeSection(anchoredYaml, ['tasks', 'my-task'], 'accept_all: false\n');
+
+    expect(merged).toContain('&source');
+    expect(merged).toContain('*source');
+    expect(YAML.parse(merged).tasks).toEqual({
+      'my-task': { accept_all: false },
+      'other-task': { rss: 'http://example.com/feed' },
+    });
   });
 
   it('removes a single item, keeping its siblings and comments', () => {
