@@ -107,7 +107,12 @@ const config = {
   resolve: {
     extensions: ['.js', '.jsx', '.ts', '.tsx'],
     modules: [path.resolve('./src'), 'node_modules'],
-    alias: {},
+    // Their package `exports` hide these paths, which we, monaco-worker-manager
+    // and MonacoEditorWebpackPlugin's loader rule all rely on
+    alias: {
+      'monaco-editor/esm': path.resolve('node_modules/monaco-editor/esm'),
+      'monaco-themes/themes': path.resolve('node_modules/monaco-themes/themes'),
+    },
   },
   optimization: {
     sideEffects: true,
