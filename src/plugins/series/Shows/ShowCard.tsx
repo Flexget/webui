@@ -6,6 +6,8 @@ import {
   Card,
   CardActionArea,
   CardActions,
+  CardContent,
+  Collapse,
   IconButton,
   Tooltip,
   Theme,
@@ -13,6 +15,7 @@ import {
 } from '@mui/material';
 import { Delete, PlaylistRemove } from '@mui/icons-material';
 import Entry from 'core/entry/cards';
+import ExpandButton from 'common/ExpandButton';
 import { Link } from 'common/styles';
 import { ListContainer } from 'plugins/lists/base/hooks/list';
 import { useOverlayState } from 'utils/hooks';
@@ -100,16 +103,11 @@ const RemoveButton: FC<Props> = ({ show }) => {
 
 const ShowCard: FC<Props> = ({ show }) => {
   const basePath = useHref('.');
+  const [expanded, { toggle }] = useOverlayState();
   return (
     <Card css={cardCss}>
       <CardActionArea css={actionArea} component={Link} to={`${basePath}/${show.id}`}>
         <Entry entry={showToEntry(show)} css={entryCard}>
-          <Detail label="Followed by">
-            {show.inTasks.length ? show.inTasks.join(', ') : 'no task yet'}
-          </Detail>
-          {!!show.lists.length && (
-            <Detail label="On lists">{show.lists.map(({ name }) => name).join(', ')}</Detail>
-          )}
           {!!show.latestEntity && (
             <Detail label="Latest Release">
               {show.latestEntity.identifier} ({show.latestEntity.latestRelease?.quality})
@@ -118,15 +116,29 @@ const ShowCard: FC<Props> = ({ show }) => {
         </Entry>
       </CardActionArea>
       <CardActions css={cardActions}>
+        <Begin show={show} />
         <span>
-          {/* The card heading comes from the online lookup, this is what the series is known as */}
-          <Typography variant="body2" color="textSecondary" component="span" sx={{ mr: 1 }}>
-            {show.name}
-          </Typography>
-          <Begin show={show} />
+          <RemoveButton show={show} />
+          <ExpandButton
+            open={expanded}
+            onClick={toggle}
+            aria-label="Show more"
+            aria-expanded={expanded}
+          />
         </span>
-        <RemoveButton show={show} />
       </CardActions>
+      <Collapse in={expanded} timeout="auto" mountOnEnter unmountOnExit>
+        <CardContent>
+          {/* The card heading comes from the online lookup, this is what the series is known as */}
+          <Detail label="Series name">{show.name}</Detail>
+          <Detail label="Followed by">
+            {show.inTasks.length ? show.inTasks.join(', ') : 'no task yet'}
+          </Detail>
+          {!!show.lists.length && (
+            <Detail label="On lists">{show.lists.map(({ name }) => name).join(', ')}</Detail>
+          )}
+        </CardContent>
+      </Collapse>
     </Card>
   );
 };

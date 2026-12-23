@@ -77,6 +77,10 @@ describe('plugins/series/shows', () => {
 
     await waitFor(() => expect(headings()).toEqual(['Castle (2009)', 'Lost']));
     expect(fetchMock.lastUrl(allUrl)).not.toContain('list_id');
+    expect(screen.queryByText('Followed by:')).not.toBeInTheDocument();
+    expect(screen.queryByText('On lists:')).not.toBeInTheDocument();
+    fireEvent.click(screen.getAllByLabelText('Show more')[0]);
+    expect(screen.getByText('Series name:')).toBeInTheDocument();
     expect(screen.getByText('tv, more tv')).toBeInTheDocument();
     expect(screen.getByText('On lists:')).toBeInTheDocument();
     expect(fetchMock.called('glob:/api/tvdb/series/83462*')).toBeTrue();
@@ -94,6 +98,7 @@ describe('plugins/series/shows', () => {
 
     await selectTab('List 1');
     await waitFor(() => expect(headings()).toEqual(['Castle (2009)']));
+    fireEvent.click(screen.getByLabelText('Show more'));
     expect(screen.getByText('no task yet')).toBeInTheDocument();
     expect(screen.getByLabelText('Remove List')).toBeInTheDocument();
   });
@@ -420,6 +425,7 @@ describe('plugins/series/shows', () => {
       expect(await edit(begin, value)).toEqual({ begin_episode: sent });
       expect(await screen.findByRole('button', { name: label })).toBeInTheDocument();
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      fireEvent.click(screen.getByLabelText('Show more'));
       expect(screen.getByText('On lists:')).toBeInTheDocument();
     });
 
