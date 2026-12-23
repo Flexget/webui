@@ -96,6 +96,12 @@ Other tasks: `task build`, `task test`, `task test:watch`, `task lint`,
   Monaco setup, keep both the `loader.config` call *and* the
   `MonacoEditorWebpackPlugin`'s `customLanguages` entry for `yaml` in sync —
   either one alone is not enough.
+- **Monaco's `exports` map hides paths we depend on.** `webpack.config.js`
+  aliases `monaco-editor/esm` and `monaco-themes/themes` to get past it, and
+  `Editor.tsx` hands `monaco-yaml` Monaco's internal `createWebWorker` helper,
+  because `monaco-worker-manager` still uses the old API. A passing build does
+  not prove this works: open the config editor and check that invalid YAML
+  gets markers.
 - **Import Monaco only from the lazy Config chunk.** Monaco is ~3 MiB and
   loads on demand with the `ConfigPlugin` route (`React.lazy` in
   `src/plugins/config/index.ts`). A single static `monaco-editor` /
