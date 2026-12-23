@@ -90,7 +90,7 @@ const entryReducer: Reducer<State, Actions> = (state, act) => {
 
       return {
         ...state,
-        totalCount: state.totalCount - 1,
+        totalCount: state.totalCount - idSet.size,
         entries: state.entries.filter(entry => !idSet.has(entry.id)),
         selectedIds: new Set(),
       };
@@ -137,6 +137,7 @@ export const useGetEntries = (options: Options) => {
 
   useEffect(() => {
     if (!listId) {
+      dispatch(actions.getEntries([], 0));
       return;
     }
     const fn = async () => {

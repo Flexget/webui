@@ -38,6 +38,11 @@ interface EntryFields {
   type?: string;
 }
 
+/** Enough for the tabs and dialogs of lists, when the page has its own way to show the entries */
+interface ListsState {
+  api: Pick<API, 'list'>;
+}
+
 interface ListState<T extends Entry> {
   api: API;
   card?: Card<T>;
@@ -57,7 +62,7 @@ export const usePluginContainer = <T extends Entry>() => {
 };
 
 export function createPluginContainer<T extends Entry, State = void>(
-  useHook: (initialState?: State) => ListState<T>,
+  useHook: (initialState?: State) => ListState<T> | ListsState,
 ) {
   function Provider({ initialState, children }: ContainerProviderProps<State>) {
     const value = useHook(initialState);

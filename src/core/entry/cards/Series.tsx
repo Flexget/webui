@@ -3,7 +3,8 @@ import { Typography, Theme } from '@mui/material';
 import { css } from '@emotion/react';
 import BaseCard from 'core/entry/cards/BaseCard';
 import { StarRate } from '@mui/icons-material';
-import { SeriesEntry, TraktFields, TVDBFields, TVMazeFields } from '../fields/series';
+import { SeriesEntry } from '../fields/series';
+import { getSeriesLinks } from '../utils';
 import { Bullet, titleArea, ratingLine, selectableType } from './styles';
 import LinkDropdown from './LinkDropdown';
 import { useSeriesLookup } from '../lookup/series';
@@ -12,6 +13,10 @@ interface Props {
   entry: SeriesEntry;
   className?: string;
   children?: React.ReactNode;
+  /** Shown instead of the summary */
+  details?: React.ReactNode;
+  /** Leaves the place of the links for a menu that is on top of the card */
+  hasOwnMenu?: boolean;
 }
 
 const summary = (theme: Theme) => css`
@@ -20,7 +25,13 @@ const summary = (theme: Theme) => css`
   margin-top: ${theme.typography.pxToRem(parseFloat(theme.spacing(0.5)))};
 `;
 
-const SeriesCard: FC<Props> = ({ entry, className, children }) => {
+// The size of an icon button at the edge
+const menuSpace = css`
+  flex: 0 0 2.8rem;
+  height: 4rem;
+`;
+
+const SeriesCard: FC<Props> = ({ entry, className, children, details, hasOwnMenu = false }) => {
   const {
     loading,
     entry: {
@@ -34,11 +45,6 @@ const SeriesCard: FC<Props> = ({ entry, className, children }) => {
       ...hydratedEntry
     },
   } = useSeriesLookup(entry);
-  const options = [
-    { url: hydratedEntry[TVMazeFields.Url], label: 'TVMaze' },
-    { url: hydratedEntry[TVDBFields.Url], label: 'TVDB' },
-    { url: hydratedEntry[TraktFields.Url], label: 'Trakt' },
-  ];
 
   return (
     <BaseCard
@@ -58,7 +64,11 @@ const SeriesCard: FC<Props> = ({ entry, className, children }) => {
         >
           {seriesName}
         </Typography>
-        <LinkDropdown options={options} />
+        {hasOwnMenu ? (
+          <div css={menuSpace} />
+        ) : (
+          <LinkDropdown options={getSeriesLinks(hydratedEntry)} />
+        )}
       </div>
       <Typography variant="h6" color="textPrimary" css={ratingLine}>
         <StarRate color="primary" /> {typeof rating === 'number' ? rating.toFixed(1) : rating}
@@ -72,11 +82,13 @@ const SeriesCard: FC<Props> = ({ entry, className, children }) => {
       </Typography>
       {children}
       <Typography css={summary} variant="body1" component="h3">
-        Summary
+        {details ? 'Details' : 'Summary'}
       </Typography>
-      <Typography color="textSecondary" variant="body2">
-        {description}
-      </Typography>
+      {details ?? (
+        <Typography color="textSecondary" variant="body2">
+          {description}
+        </Typography>
+      )}
     </BaseCard>
   );
 };

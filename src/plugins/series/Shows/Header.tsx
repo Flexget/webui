@@ -44,6 +44,10 @@ const sortByOptions = [
     value: SortByShow.LastDownloadDate,
     label: 'Last Download Date',
   },
+  {
+    value: SortByShow.AddedToList,
+    label: 'Date Added to List',
+  },
 ];
 
 const orderByOptions = [
@@ -59,16 +63,20 @@ const orderByOptions = [
 
 const configOptions = [
   {
+    value: ConfigState.Active,
+    label: 'Followed or on a List',
+  },
+  {
     value: ConfigState.Configured,
-    label: 'Configured',
+    label: 'Followed by a Task',
   },
   {
     value: ConfigState.Unconfigured,
-    label: 'Unconfigured',
+    label: 'Not Followed',
   },
   {
     value: ConfigState.All,
-    label: 'All Shows',
+    label: 'Everything',
   },
 ];
 
@@ -79,6 +87,11 @@ const Header: FC<Props> = ({ options: { page, perPage } }) => {
 
   const handleChangePerPage = (event: ChangeEvent<HTMLInputElement>) => {
     setFieldValue('perPage', parseInt(event.target.value, 10));
+    setFieldValue('page', 0);
+  };
+
+  const handleChangeConfig = (event: ChangeEvent<HTMLInputElement>) => {
+    setFieldValue('inConfig', event.target.value);
     setFieldValue('page', 0);
   };
 
@@ -96,12 +109,13 @@ const Header: FC<Props> = ({ options: { page, perPage } }) => {
             <div css={container} />
             <div css={container}>
               <SelectField
-                label="Configured"
+                label="Show"
                 name="inConfig"
                 id="inConfig"
                 size="small"
                 slotProps={{ input: { className: cssString(input) } }}
                 options={configOptions}
+                onChange={handleChangeConfig}
               />
               <SelectField
                 css={item}

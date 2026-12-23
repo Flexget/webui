@@ -3,12 +3,15 @@ import { css } from '@emotion/react';
 import { Tabs, Tab, IconButton } from '@mui/material';
 import { Add } from '@mui/icons-material';
 import { List } from './types';
+import { ALL_LISTS } from './hooks/list';
 
 interface Props {
   handleChange: (_: any, selected: number) => void;
   listId?: number;
   lists: List[];
   onAddList: () => void;
+  /** Have a tab that is not for any particular list */
+  showAll?: boolean;
 }
 
 const wrapper = css`
@@ -29,7 +32,7 @@ const addButton = css`
   flex-shrink: 0;
 `;
 
-const TabList: FC<Props> = ({ listId, lists, handleChange, onAddList }) => (
+const TabList: FC<Props> = ({ listId, lists, handleChange, onAddList, showAll = false }) => (
   <div css={wrapper}>
     <Tabs
       css={tabsCss}
@@ -40,6 +43,7 @@ const TabList: FC<Props> = ({ listId, lists, handleChange, onAddList }) => (
       textColor="inherit"
       indicatorColor="secondary"
     >
+      {showAll && <Tab label="All" value={ALL_LISTS} />}
       {lists.map(({ name, id }) => (
         <Tab label={name} value={id} key={id} />
       ))}
