@@ -9,18 +9,12 @@ import {
   TextField,
 } from '@mui/material';
 import { dialogFields } from 'common/styles';
-import { useOverlayState } from 'utils/hooks';
 import { useSetBegin } from '../hooks/shows';
-import { Show } from '../types';
-
-interface FormProps {
-  show: Show;
-  onClose: () => void;
-}
+import { ShowDialogProps } from '../types';
 
 const FORMATS = 'S04E01, S04, 2026-01-31 or an episode number. Leave empty for no begin.';
 
-const BeginForm: FC<FormProps> = ({ show, onClose }) => {
+const BeginForm: FC<Omit<ShowDialogProps, 'open'>> = ({ show, onClose }) => {
   const [value, setValue] = useState(show.beginEpisode?.identifier ?? '');
   const [{ loading, error }, setBegin] = useSetBegin(show.id);
 
@@ -66,19 +60,10 @@ const BeginForm: FC<FormProps> = ({ show, onClose }) => {
   );
 };
 
-const Begin: FC<{ show: Show }> = ({ show }) => {
-  const [isOpen, { open, close }] = useOverlayState();
+const BeginDialog: FC<ShowDialogProps> = ({ show, open, onClose }) => (
+  <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs">
+    <BeginForm show={show} onClose={onClose} />
+  </Dialog>
+);
 
-  return (
-    <>
-      <Button size="small" onClick={open}>
-        {show.beginEpisode ? `Begin: ${show.beginEpisode.identifier}` : 'Set begin'}
-      </Button>
-      <Dialog open={isOpen} onClose={close} fullWidth maxWidth="xs">
-        <BeginForm show={show} onClose={close} />
-      </Dialog>
-    </>
-  );
-};
-
-export default Begin;
+export default BeginDialog;

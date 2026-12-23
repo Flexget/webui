@@ -18,6 +18,12 @@ export interface Show {
   latestEntity?: Episode;
 }
 
+export interface ShowDialogProps {
+  show: Show;
+  open: boolean;
+  onClose: () => void;
+}
+
 export enum SortByShow {
   ShowName = 'show_name',
   LastDownloadDate = 'last_download_date',

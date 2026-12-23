@@ -72,6 +72,11 @@ describe('plugins/series/shows', () => {
   const selectTab = async (name: string) =>
     fireEvent.click(await screen.findByRole('tab', { name }));
 
+  const select = async (name: string) => {
+    fireEvent.click((await screen.findAllByLabelText('Actions'))[0]);
+    fireEvent.click(await screen.findByRole('menuitem', { name }));
+  };
+
   it('should show the state of the series, looked up by the stored identifiers', async () => {
     renderWithWrapper(<TestShows />);
 
@@ -79,11 +84,16 @@ describe('plugins/series/shows', () => {
     expect(fetchMock.lastUrl(allUrl)).not.toContain('list_id');
     expect(screen.queryByText('Followed by:')).not.toBeInTheDocument();
     expect(screen.queryByText('On lists:')).not.toBeInTheDocument();
-    fireEvent.click(screen.getAllByLabelText('Show more')[0]);
+    await select('Show details');
+    // Of the other series
+    expect(screen.getAllByText('Summary')).toHaveLength(1);
     expect(screen.getByText('Series name:')).toBeInTheDocument();
     expect(screen.getByText('tv, more tv')).toBeInTheDocument();
     expect(screen.getByText('On lists:')).toBeInTheDocument();
-    expect(fetchMock.called('glob:/api/tvdb/series/83462*')).toBeTrue();
+    await select('Show summary');
+    expect(screen.queryByText('On lists:')).not.toBeInTheDocument();
+    // Shared by the card and its menu
+    expect(fetchMock.calls('glob:/api/tvdb/series/83462*')).toHaveLength(1);
     expect(fetchMock.called('glob:/api/tvmaze/series/68*')).toBeTrue();
     expect(fetchMock.called('glob:/api/trakt/series/?*trakt_id=1410*')).toBeTrue();
   });
@@ -98,7 +108,7 @@ describe('plugins/series/shows', () => {
 
     await selectTab('List 1');
     await waitFor(() => expect(headings()).toEqual(['Castle (2009)']));
-    fireEvent.click(screen.getByLabelText('Show more'));
+    await select('Show details');
     expect(screen.getByText('no task yet')).toBeInTheDocument();
     expect(screen.getByLabelText('Remove List')).toBeInTheDocument();
   });
@@ -405,8 +415,7 @@ describe('plugins/series/shows', () => {
         { overwriteRoutes: true },
       );
       renderWithWrapper(<TestShows />);
-      const name = begin ? `Begin: ${begin}` : 'Set begin';
-      fireEvent.click(await screen.findByRole('button', { name }));
+      await select('Set begin…');
       const field = await screen.findByLabelText('Begin');
       expect(field).toHaveValue(begin ?? '');
       fireEvent.change(field, { target: { value } });
@@ -416,16 +425,16 @@ describe('plugins/series/shows', () => {
     };
 
     it.each([
-      [null, ' s04e01 ', 's04e01', { begin_episode: { identifier: 'S04E01' } }, 'Begin: S04E01'],
-      ['S04E01', '', null, {}, 'Set begin'],
-    ])('should change %s to "%s"', async (begin, value, sent, response, label) => {
+      [null, ' s04e01 ', 's04e01', { begin_episode: { identifier: 'S04E01' } }],
+      ['S04E01', '', null, {}],
+    ])('should change %s to "%s"', async (begin, value, sent, response) => {
       // The response does not have the latest release, nor a cleared begin
       fetchMock.put(url, { id: 1, name: 'Castle (2009)', ...response });
 
       expect(await edit(begin, value)).toEqual({ begin_episode: sent });
-      expect(await screen.findByRole('button', { name: label })).toBeInTheDocument();
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
-      fireEvent.click(screen.getByLabelText('Show more'));
+      expect(screen.queryAllByText('S04E01')).toHaveLength(sent ? 1 : 0);
+      await select('Show details');
       expect(screen.getByText('On lists:')).toBeInTheDocument();
     });
 
@@ -440,7 +449,7 @@ describe('plugins/series/shows', () => {
 
   describe('lists', () => {
     const openLists = async () => {
-      fireEvent.click((await screen.findAllByRole('button', { name: 'Lists' }))[0]);
+      await select('Lists…');
       return screen.findByRole('checkbox', { name: 'List 1' });
     };
     const close = () => fireEvent.click(screen.getByRole('button', { name: 'Close' }));
@@ -506,8 +515,7 @@ describe('plugins/series/shows', () => {
       await selectTab('List 1');
       await waitFor(() => expect(headings()).toEqual(['Castle (2009)']));
 
-      fireEvent.click(screen.getByLabelText('Show more'));
-      fireEvent.click(screen.getByRole('button', { name: 'Delete with history' }));
+      await select('Delete with history…');
       expect(await screen.findByText(/removes it from list\(s\): List 1\./)).toBeInTheDocument();
       if (forget) {
         fireEvent.click(screen.getByRole('checkbox', { name: /^Also forget/ }));
