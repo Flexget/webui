@@ -93,7 +93,13 @@ const AppBar: FC<Props> = ({ toggleSidebar, className }) => {
         <IconButton onClick={menuClick} aria-label={menuLabel} color="inherit">
           <SpeedDialIcon icon={<icon.Component />} openIcon={<Clear />} open={contextualMode} />
         </IconButton>
-        <Typography variant="h6" color="inherit" noWrap>
+        <Typography
+          variant="h6"
+          noWrap
+          sx={{
+            color: 'inherit',
+          }}
+        >
           {contextualMode && contextualProps?.title ? contextualProps.title : title}
         </Typography>
         <Spacer />

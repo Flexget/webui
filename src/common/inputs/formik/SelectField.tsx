@@ -11,17 +11,13 @@ type Props = TextFieldProps & {
   options: Option[];
 };
 
-const SelectField: FC<Props> = ({ options, SelectProps = {}, ...props }) => {
+const SelectField: FC<Props> = ({ options, slotProps, ...props }) => {
   const theme = useTheme();
   const native = useMediaQuery(theme.breakpoints.down('sm'));
-  const sp = {
-    native,
-    ...SelectProps,
-  };
   return (
-    <TextField {...props} select SelectProps={sp}>
+    <TextField {...props} select slotProps={{ ...slotProps, select: { native } }}>
       {options.map(option =>
-        sp.native ? (
+        native ? (
           <option key={option.value} value={option.value}>
             {option.label}
           </option>

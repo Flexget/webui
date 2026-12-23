@@ -51,7 +51,8 @@ exports[`common/layout renders correctly 1`] = `
   color: rgba(55,71,79,0.87);
   -webkit-transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-  box-shadow: none;
+  box-shadow: var(--Paper-shadow);
+  background-image: var(--Paper-overlay);
   overflow-y: auto;
   display: -webkit-box;
   display: -webkit-flex;
@@ -142,10 +143,10 @@ exports[`common/layout renders correctly 1`] = `
   font-size: 2.4rem;
   padding: 8px;
   border-radius: 50%;
-  overflow: visible;
   color: rgba(55,71,79,0.54);
   -webkit-transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  --IconButton-hoverBg: rgba(55, 71, 79, 0.08);
   color: inherit;
 }
 
@@ -166,7 +167,7 @@ exports[`common/layout renders correctly 1`] = `
 }
 
 .emotion-6:hover {
-  background-color: rgba(55, 71, 79, 0.08);
+  background-color: var(--IconButton-hoverBg);
 }
 
 @media (hover: none) {
@@ -180,6 +181,10 @@ exports[`common/layout renders correctly 1`] = `
   color: rgba(55,71,79,0.26);
 }
 
+.emotion-6.MuiIconButton-loading {
+  color: transparent;
+}
+
 .emotion-7 {
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -188,28 +193,16 @@ exports[`common/layout renders correctly 1`] = `
   width: 1em;
   height: 1em;
   display: inline-block;
-  fill: currentColor;
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
   -webkit-transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  fill: currentColor;
   font-size: 2.4rem;
 }
 
 .emotion-8 {
-  overflow: hidden;
-  pointer-events: none;
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  border-radius: inherit;
-}
-
-.emotion-9 {
   width: inherit;
   height: inherit;
   display: -webkit-box;
@@ -224,7 +217,7 @@ exports[`common/layout renders correctly 1`] = `
   justify-content: space-between;
 }
 
-.emotion-10 {
+.emotion-9 {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -234,7 +227,7 @@ exports[`common/layout renders correctly 1`] = `
   width: inherit;
 }
 
-.emotion-11 {
+.emotion-10 {
   margin: 0;
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
@@ -247,7 +240,7 @@ exports[`common/layout renders correctly 1`] = `
   border-bottom-color: #b0bec5;
 }
 
-.emotion-12 {
+.emotion-11 {
   color: #ef6c00;
   opacity: 1;
   padding: 1.6rem;
@@ -256,7 +249,7 @@ exports[`common/layout renders correctly 1`] = `
   transition: width 195ms cubic-bezier(0.4, 0, 0.6, 1) 0ms,margin 195ms cubic-bezier(0.4, 0, 0.6, 1) 0ms,opacity 195ms cubic-bezier(0.4, 0, 0.6, 1) 0ms,background-size 195ms cubic-bezier(0.4, 0, 0.6, 1) 0ms;
 }
 
-.emotion-13 {
+.emotion-12 {
   margin: 0;
   font-family: "Roboto","Helvetica","Arial",sans-serif;
   font-weight: 400;
@@ -265,16 +258,17 @@ exports[`common/layout renders correctly 1`] = `
   letter-spacing: 0.00938em;
 }
 
-.emotion-17 {
+.emotion-16 {
   grid-area: header;
 }
 
-.emotion-18 {
+.emotion-17 {
   background-color: #fff;
   color: rgba(55,71,79,0.87);
   -webkit-transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   transition: box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-  box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);
+  box-shadow: var(--Paper-shadow);
+  background-image: var(--Paper-overlay);
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -288,7 +282,8 @@ exports[`common/layout renders correctly 1`] = `
   -ms-flex-negative: 0;
   flex-shrink: 0;
   position: static;
-  color: inherit;
+  --AppBar-color: inherit;
+  color: var(--AppBar-color);
   background-color: #ef6c00;
   color: #fff;
   min-height: 5rem;
@@ -297,7 +292,7 @@ exports[`common/layout renders correctly 1`] = `
   transition: width 225ms cubic-bezier(0.4, 0, 0.6, 1) 0ms,margin 225ms cubic-bezier(0.4, 0, 0.6, 1) 0ms,opacity 225ms cubic-bezier(0.4, 0, 0.6, 1) 0ms,background-size 225ms cubic-bezier(0.4, 0, 0.6, 1) 0ms;
 }
 
-.emotion-19 {
+.emotion-18 {
   position: relative;
   display: -webkit-box;
   display: -webkit-flex;
@@ -313,22 +308,22 @@ exports[`common/layout renders correctly 1`] = `
 }
 
 @media (min-width:600px) {
-  .emotion-19 {
+  .emotion-18 {
     padding-left: 24px;
     padding-right: 24px;
   }
 }
 
-.emotion-21 {
+.emotion-20 {
   height: 24px;
 }
 
-.emotion-21 .MuiSpeedDialIcon-icon {
+.emotion-20 .MuiSpeedDialIcon-icon {
   -webkit-transition: -webkit-transform 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,opacity 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,opacity 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
 }
 
-.emotion-21 .MuiSpeedDialIcon-openIcon {
+.emotion-20 .MuiSpeedDialIcon-openIcon {
   position: absolute;
   -webkit-transition: -webkit-transform 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,opacity 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,opacity 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
@@ -339,7 +334,7 @@ exports[`common/layout renders correctly 1`] = `
   transform: rotate(-45deg);
 }
 
-.emotion-25 {
+.emotion-23 {
   margin: 0;
   font-family: "Roboto","Helvetica","Arial",sans-serif;
   font-weight: 500;
@@ -352,19 +347,19 @@ exports[`common/layout renders correctly 1`] = `
   color: inherit;
 }
 
-.emotion-26 {
+.emotion-24 {
   -webkit-flex: 1;
   -ms-flex: 1;
   flex: 1;
 }
 
-.emotion-33 {
+.emotion-29 {
   grid-area: content;
   position: relative;
   min-height: 0;
 }
 
-.emotion-34 {
+.emotion-30 {
   overflow-y: auto;
   padding: 1.6rem;
   height: 100%;
@@ -373,7 +368,7 @@ exports[`common/layout renders correctly 1`] = `
 }
 
 @media (min-width:600px) {
-  .emotion-34 {
+  .emotion-30 {
     padding: 1.6rem;
   }
 }
@@ -386,10 +381,11 @@ exports[`common/layout renders correctly 1`] = `
       class="emotion-1"
     >
       <div
-        class="MuiDrawer-root MuiDrawer-docked emotion-2"
+        class="MuiDrawer-root MuiDrawer-anchorLeft MuiDrawer-docked emotion-2"
       >
         <div
-          class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 MuiDrawer-paper MuiDrawer-paperAnchorLeft MuiDrawer-paperAnchorDockedLeft emotion-3"
+          class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 MuiDrawer-paper emotion-3"
+          style="--Paper-shadow: none;"
         >
           <div
             class="emotion-4"
@@ -420,41 +416,38 @@ exports[`common/layout renders correctly 1`] = `
                   d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6"
                 />
               </svg>
-              <span
-                class="MuiTouchRipple-root emotion-8"
-              />
             </button>
           </div>
           <div
-            class="emotion-9"
+            class="emotion-8"
           >
             <nav
-              class="MuiList-root MuiList-padding emotion-10"
+              class="MuiList-root MuiList-padding emotion-9"
             />
             <div>
               <hr
-                class="MuiDivider-root MuiDivider-fullWidth emotion-11"
+                class="MuiDivider-root MuiDivider-fullWidth emotion-10"
               />
               <div
-                class="emotion-12"
+                class="emotion-11"
               >
                 <p
-                  class="MuiTypography-root MuiTypography-body1 emotion-13"
+                  class="MuiTypography-root MuiTypography-body1 emotion-12"
                 >
                   Version Info
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 emotion-13"
+                  class="MuiTypography-root MuiTypography-body1 emotion-12"
                 >
                   Flexget: 2.10.60 
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 emotion-13"
+                  class="MuiTypography-root MuiTypography-body1 emotion-12"
                 >
                   Web UI: 2.0.28
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 emotion-13"
+                  class="MuiTypography-root MuiTypography-body1 emotion-12"
                 >
                   API: 1.1.2
                 </p>
@@ -465,13 +458,14 @@ exports[`common/layout renders correctly 1`] = `
       </div>
     </aside>
     <header
-      class="emotion-17"
+      class="emotion-16"
     >
       <header
-        class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorInherit MuiAppBar-positionStatic emotion-18"
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorInherit MuiAppBar-positionStatic emotion-17"
+        style="--Paper-shadow: 0px 2px 4px -1px rgba(0,0,0,0.2),0px 4px 5px 0px rgba(0,0,0,0.14),0px 1px 10px 0px rgba(0,0,0,0.12);"
       >
         <div
-          class="MuiToolbar-root MuiToolbar-gutters MuiToolbar-regular emotion-19"
+          class="MuiToolbar-root MuiToolbar-gutters MuiToolbar-regular emotion-18"
         >
           <button
             aria-label="toggle sidebar"
@@ -480,7 +474,7 @@ exports[`common/layout renders correctly 1`] = `
             type="button"
           >
             <span
-              class="MuiSpeedDialIcon-root emotion-21"
+              class="MuiSpeedDialIcon-root emotion-20"
             >
               <svg
                 aria-hidden="true"
@@ -505,17 +499,14 @@ exports[`common/layout renders correctly 1`] = `
                 />
               </svg>
             </span>
-            <span
-              class="MuiTouchRipple-root emotion-8"
-            />
           </button>
           <h6
-            class="MuiTypography-root MuiTypography-h6 MuiTypography-noWrap emotion-25"
+            class="MuiTypography-root MuiTypography-h6 MuiTypography-noWrap emotion-23"
           >
             Flexget Manager
           </h6>
           <div
-            class="emotion-26"
+            class="emotion-24"
           />
           <button
             aria-label="toggle mode"
@@ -535,9 +526,6 @@ exports[`common/layout renders correctly 1`] = `
                 d="M12 3c-.46 0-.93.04-1.4.14-2.76.53-4.96 2.76-5.48 5.52-.48 2.61.48 5.01 2.22 6.56.43.38.66.91.66 1.47V19c0 1.1.9 2 2 2h.28c.35.6.98 1 1.72 1s1.38-.4 1.72-1H14c1.1 0 2-.9 2-2v-2.31c0-.55.22-1.09.64-1.46C18.09 13.95 19 12.08 19 10c0-3.87-3.13-7-7-7m2 16h-4v-1h4zm0-2h-4v-1h4zm-1.5-5.59V14h-1v-2.59L9.67 9.59l.71-.71L12 10.5l1.62-1.62.71.71z"
               />
             </svg>
-            <span
-              class="MuiTouchRipple-root emotion-8"
-            />
           </button>
           <button
             aria-label="more info"
@@ -557,18 +545,15 @@ exports[`common/layout renders correctly 1`] = `
                 d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 17h-2v-2h2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25"
               />
             </svg>
-            <span
-              class="MuiTouchRipple-root emotion-8"
-            />
           </button>
         </div>
       </header>
     </header>
     <main
-      class="emotion-33"
+      class="emotion-29"
     >
       <section
-        class="emotion-34"
+        class="emotion-30"
       >
         <div />
       </section>

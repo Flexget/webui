@@ -100,7 +100,7 @@ const Header: FC<Props> = ({ options: { page, perPage } }) => {
                 name="inConfig"
                 id="inConfig"
                 size="small"
-                InputProps={{ className: cssString(input) }}
+                slotProps={{ input: { className: cssString(input) } }}
                 options={configOptions}
               />
               <SelectField
@@ -109,7 +109,7 @@ const Header: FC<Props> = ({ options: { page, perPage } }) => {
                 name="sortBy"
                 id="sortBy"
                 size="small"
-                InputProps={{ className: cssString(input) }}
+                slotProps={{ input: { className: cssString(input) } }}
                 options={sortByOptions}
               />
               <SelectField
@@ -118,7 +118,7 @@ const Header: FC<Props> = ({ options: { page, perPage } }) => {
                 name="order"
                 id="order"
                 size="small"
-                InputProps={{ className: cssString(input) }}
+                slotProps={{ input: { className: cssString(input) } }}
                 options={orderByOptions}
               />
 

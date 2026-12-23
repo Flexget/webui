@@ -41,7 +41,13 @@ const HistoryList = forwardRef<InfiniteScroll, Props>(({ options, loadMore }, sc
     return (
       <div css={empty}>
         <SearchOff color="disabled" fontSize="large" />
-        <Typography color="text.secondary">No history found</Typography>
+        <Typography
+          sx={{
+            color: 'text.secondary',
+          }}
+        >
+          No history found
+        </Typography>
       </div>
     );
   }

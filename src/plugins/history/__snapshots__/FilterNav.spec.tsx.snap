@@ -60,22 +60,47 @@ exports[`plugins/history/FilterNav renders correctly 1`] = `
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: calc(133% - 32px);
+  max-width: 100%;
   position: absolute;
   left: 0;
   top: 0;
-  -webkit-transform: translate(14px, -9px) scale(0.75);
-  -moz-transform: translate(14px, -9px) scale(0.75);
-  -ms-transform: translate(14px, -9px) scale(0.75);
-  transform: translate(14px, -9px) scale(0.75);
+  -webkit-transform: translate(0, 20px) scale(1);
+  -moz-transform: translate(0, 20px) scale(1);
+  -ms-transform: translate(0, 20px) scale(1);
+  transform: translate(0, 20px) scale(1);
+  -webkit-transform: translate(0, 17px) scale(1);
+  -moz-transform: translate(0, 17px) scale(1);
+  -ms-transform: translate(0, 17px) scale(1);
+  transform: translate(0, 17px) scale(1);
+  -webkit-transform: translate(0, -1.5px) scale(0.75);
+  -moz-transform: translate(0, -1.5px) scale(0.75);
+  -ms-transform: translate(0, -1.5px) scale(0.75);
+  transform: translate(0, -1.5px) scale(0.75);
+  transform-origin: top left;
+  max-width: 133%;
   -webkit-transition: color 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms,-webkit-transform 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms,max-width 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms;
   transition: color 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms,transform 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms,max-width 200ms cubic-bezier(0.0, 0, 0.2, 1) 0ms;
   z-index: 1;
-  pointer-events: auto;
+  pointer-events: none;
+  -webkit-transform: translate(14px, 16px) scale(1);
+  -moz-transform: translate(14px, 16px) scale(1);
+  -ms-transform: translate(14px, 16px) scale(1);
+  transform: translate(14px, 16px) scale(1);
+  max-width: calc(100% - 24px);
+  -webkit-transform: translate(14px, 9px) scale(1);
+  -moz-transform: translate(14px, 9px) scale(1);
+  -ms-transform: translate(14px, 9px) scale(1);
+  transform: translate(14px, 9px) scale(1);
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
+  pointer-events: auto;
+  max-width: calc(133% - 32px);
+  -webkit-transform: translate(14px, -9px) scale(0.75);
+  -moz-transform: translate(14px, -9px) scale(0.75);
+  -ms-transform: translate(14px, -9px) scale(0.75);
+  transform: translate(14px, -9px) scale(0.75);
 }
 
 .emotion-3.Mui-focused {
@@ -128,8 +153,11 @@ exports[`plugins/history/FilterNav renders correctly 1`] = `
 }
 
 .emotion-4.Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-color: #ef6c00;
   border-width: 2px;
+}
+
+.emotion-4.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #ef6c00;
 }
 
 .emotion-4.Mui-error .MuiOutlinedInput-notchedOutline {
@@ -147,8 +175,9 @@ exports[`plugins/history/FilterNav renders correctly 1`] = `
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-  border-radius: 4px;
+  border-radius: 0;
   cursor: pointer;
+  border-radius: 4px;
   font: inherit;
   letter-spacing: inherit;
   color: currentColor;
@@ -167,15 +196,12 @@ exports[`plugins/history/FilterNav renders correctly 1`] = `
   -webkit-animation-duration: 10ms;
   animation-duration: 10ms;
   padding-top: 1px;
+  padding: 16.5px 14px;
   padding: 8.5px 14px;
 }
 
 .emotion-5:focus {
-  border-radius: 4px;
-}
-
-.emotion-5::-ms-expand {
-  display: none;
+  border-radius: 0;
 }
 
 .emotion-5.Mui-disabled {
@@ -191,8 +217,34 @@ exports[`plugins/history/FilterNav renders correctly 1`] = `
   background-color: #fff;
 }
 
+.emotion-5~.MuiInputAdornment-root {
+  position: absolute;
+  top: 50%;
+  -webkit-transform: translateY(-50%);
+  -moz-transform: translateY(-50%);
+  -ms-transform: translateY(-50%);
+  transform: translateY(-50%);
+  right: calc(var(--_caret, 24px) + (var(--_endAdornment, 28px) - 1.5rem)/2);
+}
+
+.MuiInputBase-root:has(> .emotion-5) {
+  --_endAdornment: 0px;
+}
+
+.MuiInputBase-root:has(> .emotion-5) {
+  --_caret: 32px;
+}
+
+.MuiInputBase-root:has(> .emotion-5 ~ .MuiInputAdornment-root) {
+  --_endAdornment: 28px;
+}
+
+.emotion-5:focus {
+  border-radius: 4px;
+}
+
 .emotion-5.emotion-5.emotion-5 {
-  padding-right: 32px;
+  padding-right: calc(var(--_caret, 32px) + var(--_endAdornment, 0px));
 }
 
 .emotion-5.MuiSelect-select {
@@ -211,13 +263,6 @@ exports[`plugins/history/FilterNav renders correctly 1`] = `
 }
 
 .emotion-5::-moz-placeholder {
-  color: currentColor;
-  opacity: 0.42;
-  -webkit-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-  transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-}
-
-.emotion-5:-ms-input-placeholder {
   color: currentColor;
   opacity: 0.42;
   -webkit-transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
@@ -251,10 +296,6 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5::-moz-placeholder 
   opacity: 0!important;
 }
 
-label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:-ms-input-placeholder {
-  opacity: 0!important;
-}
-
 label[data-shrink=false]+.MuiInputBase-formControl .emotion-5::-ms-input-placeholder {
   opacity: 0!important;
 }
@@ -264,10 +305,6 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-webkit-inp
 }
 
 label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-moz-placeholder {
-  opacity: 0.42;
-}
-
-label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus:-ms-input-placeholder {
   opacity: 0.42;
 }
 
@@ -309,18 +346,19 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
   width: 1em;
   height: 1em;
   display: inline-block;
-  fill: currentColor;
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
   -webkit-transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  fill: currentColor;
   font-size: 2.4rem;
   position: absolute;
-  right: 7px;
+  right: 0;
   top: calc(50% - .5em);
   pointer-events: none;
   color: rgba(55,71,79,0.54);
+  right: 7px;
 }
 
 .emotion-7.Mui-disabled {
@@ -354,10 +392,13 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
   height: 11px;
   font-size: 0.75em;
   visibility: hidden;
+  max-width: 0.01px;
+  -webkit-transition: max-width 50ms cubic-bezier(0.0, 0, 0.2, 1) 0ms;
+  transition: max-width 50ms cubic-bezier(0.0, 0, 0.2, 1) 0ms;
+  white-space: nowrap;
   max-width: 100%;
   -webkit-transition: max-width 100ms cubic-bezier(0.0, 0, 0.2, 1) 50ms;
   transition: max-width 100ms cubic-bezier(0.0, 0, 0.2, 1) 50ms;
-  white-space: nowrap;
 }
 
 .emotion-9>span {
@@ -431,10 +472,10 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
   font-size: 2.4rem;
   padding: 8px;
   border-radius: 50%;
-  overflow: visible;
   color: rgba(55,71,79,0.54);
   -webkit-transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  --IconButton-hoverBg: rgba(55, 71, 79, 0.08);
   color: inherit;
   -webkit-transition: -webkit-transform 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
@@ -461,7 +502,7 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
 }
 
 .emotion-29:hover {
-  background-color: rgba(55, 71, 79, 0.08);
+  background-color: var(--IconButton-hoverBg);
 }
 
 @media (hover: none) {
@@ -475,6 +516,10 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
   color: rgba(55,71,79,0.26);
 }
 
+.emotion-29.MuiIconButton-loading {
+  color: transparent;
+}
+
 .emotion-30 {
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -483,25 +528,13 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
   width: 1em;
   height: 1em;
   display: inline-block;
-  fill: currentColor;
   -webkit-flex-shrink: 0;
   -ms-flex-negative: 0;
   flex-shrink: 0;
   -webkit-transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
   transition: fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  fill: currentColor;
   font-size: 2.4rem;
-}
-
-.emotion-31 {
-  overflow: hidden;
-  pointer-events: none;
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  border-radius: inherit;
 }
 
 <div>
@@ -514,28 +547,27 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
       <div
         class="MuiFormControl-root MuiTextField-root emotion-2"
       >
-        <label
+        <div
           class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary Mui-focused MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined emotion-3"
           data-shrink="true"
-          for="task"
           id="task-label"
         >
           Task Name
-        </label>
+        </div>
         <div
-          class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary Mui-focused MuiInputBase-formControl MuiInputBase-sizeSmall emotion-4"
+          class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary Mui-focused MuiInputBase-formControl MuiInputBase-sizeSmall MuiSelect-root emotion-4"
         >
           <div
-            aria-controls="_r_2_"
             aria-expanded="false"
             aria-haspopup="listbox"
-            aria-labelledby="task-label task"
-            class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall emotion-5"
+            aria-labelledby="task-label"
+            class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input emotion-5"
             id="task"
             role="combobox"
             tabindex="0"
           >
             <span
+              aria-hidden="true"
               class="notranslate"
             >
               ​
@@ -545,13 +577,14 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
             aria-hidden="true"
             aria-invalid="false"
             class="MuiSelect-nativeInput emotion-6"
+            id="_r_3_"
             name="task"
             tabindex="-1"
             value=""
           />
           <svg
             aria-hidden="true"
-            class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSelect-icon MuiSelect-iconOutlined emotion-7"
+            class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSelect-icon emotion-7"
             data-testid="ArrowDropDownIcon"
             focusable="false"
             viewBox="0 0 24 24"
@@ -584,23 +617,21 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
       <div
         class="MuiFormControl-root MuiTextField-root emotion-12"
       >
-        <label
+        <div
           class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined emotion-3"
           data-shrink="true"
-          for="sort"
           id="sort-label"
         >
           Sort By
-        </label>
+        </div>
         <div
-          class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall emotion-4"
+          class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall MuiSelect-root emotion-4"
         >
           <div
-            aria-controls="_r_4_"
             aria-expanded="false"
             aria-haspopup="listbox"
-            aria-labelledby="sort-label sort"
-            class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall emotion-5"
+            aria-labelledby="sort-label"
+            class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input emotion-5"
             id="sort"
             role="combobox"
             tabindex="0"
@@ -611,13 +642,14 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
             aria-hidden="true"
             aria-invalid="false"
             class="MuiSelect-nativeInput emotion-6"
+            id="_r_6_"
             name="sort"
             tabindex="-1"
             value="time"
           />
           <svg
             aria-hidden="true"
-            class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSelect-icon MuiSelect-iconOutlined emotion-7"
+            class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSelect-icon emotion-7"
             data-testid="ArrowDropDownIcon"
             focusable="false"
             viewBox="0 0 24 24"
@@ -647,23 +679,21 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
       <div
         class="MuiFormControl-root MuiTextField-root emotion-12"
       >
-        <label
+        <div
           class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiFormLabel-filled MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-shrink MuiInputLabel-sizeSmall MuiInputLabel-outlined emotion-3"
           data-shrink="true"
-          for="grouping"
           id="grouping-label"
         >
           Group By
-        </label>
+        </div>
         <div
-          class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall emotion-4"
+          class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall MuiSelect-root emotion-4"
         >
           <div
-            aria-controls="_r_6_"
             aria-expanded="false"
             aria-haspopup="listbox"
-            aria-labelledby="grouping-label grouping"
-            class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall emotion-5"
+            aria-labelledby="grouping-label"
+            class="MuiSelect-select MuiSelect-outlined MuiInputBase-input MuiOutlinedInput-input emotion-5"
             id="grouping"
             role="combobox"
             tabindex="0"
@@ -674,13 +704,14 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
             aria-hidden="true"
             aria-invalid="false"
             class="MuiSelect-nativeInput emotion-6"
+            id="_r_9_"
             name="grouping"
             tabindex="-1"
             value="time"
           />
           <svg
             aria-hidden="true"
-            class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSelect-icon MuiSelect-iconOutlined emotion-7"
+            class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSelect-icon emotion-7"
             data-testid="ArrowDropDownIcon"
             focusable="false"
             viewBox="0 0 24 24"
@@ -724,9 +755,6 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-5:focus::-ms-input-p
           d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
         />
       </svg>
-      <span
-        class="MuiTouchRipple-root emotion-31"
-      />
     </button>
   </div>
 </div>

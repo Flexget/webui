@@ -109,5 +109,14 @@ export const createTheme = (type: PaletteMode = 'light'): Theme =>
           square: true,
         },
       },
+      // MUI 9 narrowed this to 36px, which misaligns the lists and lets the
+      // entry names show in the collapsed side nav
+      MuiListItemIcon: {
+        styleOverrides: {
+          root: {
+            minWidth: 56,
+          },
+        },
+      },
     },
   });

@@ -74,7 +74,7 @@ const Header: FC<Props> = ({ options: { page, perPage } }) => {
               name="order"
               id="order"
               size="small"
-              InputProps={{ className: cssString(input) }}
+              slotProps={{ input: { className: cssString(input) } }}
               options={orderByOptions}
             />
             <TablePagination
