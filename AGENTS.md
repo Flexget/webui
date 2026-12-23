@@ -76,7 +76,7 @@ Other tasks: `task build`, `task test`, `task test:watch`, `task lint`,
 - Feature code lives under `src/plugins/<feature>/` (config, history,
   lists, log, series, tasks) with an `index.ts` that self-registers via
   `registerPlugin`, mirrored by shared/global stuff under `src/core/`.
-- Path aliases: `baseUrl: "./src"` in `tsconfig.json` (and
+- Path aliases: `paths: { "*": ["./src/*"] }` in `tsconfig.json` (and
   `modules: [path.resolve('./src'), 'node_modules']` in webpack) means
   absolute imports like `import { X } from 'core/api'` resolve from `src/`,
   no `../../..` climbing.

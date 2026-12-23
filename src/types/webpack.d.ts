@@ -19,3 +19,6 @@ declare module '*.css';
 
 // side-effect packages without bundled types
 declare module 'typeface-roboto';
+
+// internal monaco helper without types, see plugins/config/Editor.tsx
+declare module 'monaco-editor/esm/vs/internal/common/workers';

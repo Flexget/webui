@@ -7,6 +7,12 @@
     "target": "esnext",
     "module": "esnext",
     "paths": {
+      "monaco-editor/esm/*": [
+        "./node_modules/monaco-editor/esm/*"
+      ],
+      "monaco-themes/themes/*": [
+        "./node_modules/monaco-themes/themes/*"
+      ],
       "*": [
         "./src/*"
       ]

@@ -57,7 +57,7 @@ const LogTable: FC<Props> = ({ messages }) => {
                   rowGetter={({ index }: { index: number }) => messages[index]}
                   rowClassName={({ index }: { index: number }) => {
                     const logLevel = messages[index]?.logLevel;
-                    return logLevel === undefined ? undefined : cssMap[logLevel];
+                    return (logLevel && cssMap[logLevel]) ?? '';
                   }}
                 >
                   <Column label="Time" dataKey="timestamp" width={130} />
