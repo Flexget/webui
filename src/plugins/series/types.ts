@@ -1,9 +1,18 @@
 import { Direction } from 'utils/query';
 
+export interface SeriesIdentifiers {
+  tvdbId?: string | number;
+  tvmazeId?: string | number;
+  traktShowId?: string | number;
+  embySeriesId?: string | number;
+}
+
 export interface Show {
   name: string;
   alternateNames: string[];
   beginEpisode?: Episode;
+  identifiers: SeriesIdentifiers;
+  lists: { id: number; name: string }[];
   id: number;
   inTasks: string[];
   latestEntity?: Episode;
@@ -12,9 +21,11 @@ export interface Show {
 export enum SortByShow {
   ShowName = 'show_name',
   LastDownloadDate = 'last_download_date',
+  AddedToList = 'added_to_list',
 }
 
 export enum ConfigState {
+  Active = 'active',
   Configured = 'configured',
   Unconfigured = 'unconfigured',
   All = 'all',
@@ -28,11 +39,23 @@ export interface GetShowOptions {
   inConfig?: ConfigState;
 }
 
-export interface ShowRequest {
-  name: string;
-  alternateNames?: string[];
-  beginEpisode?: string;
+export interface SeriesSuggestion {
+  provider: string;
+  title: string;
+  year: number | null;
+  seriesIdentifiers: SeriesIdentifiers;
 }
+
+export interface AddSeriesValues {
+  seriesName: string;
+  seriesYear: number | '';
+  picked?: SeriesSuggestion;
+}
+
+/** Either a series that is in the database already by its id, or one by its name */
+export type AddShowRequest = { seriesIdentifiers?: SeriesIdentifiers } & (
+  { seriesId: number } | { seriesName: string; seriesYear?: number; allowSimilar?: boolean }
+);
 
 export interface Release {
   downloaded: boolean;

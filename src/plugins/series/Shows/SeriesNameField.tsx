@@ -3,7 +3,7 @@ import { useFormikContext } from 'formik';
 import { Autocomplete, TextField, TextFieldProps, Typography } from '@mui/material';
 import { apiUrl, useCachedLookup } from 'core/entry/lookup/cache';
 import { useDebounce } from 'utils/hooks';
-import { AddSeriesValues, SeriesSuggestion } from './types';
+import { AddSeriesValues, SeriesSuggestion } from '../types';
 
 const MIN_QUERY_LENGTH = 2; // There are series such as ER and 24
 const LOOKUP_PATH = apiUrl('/series_list/lookup/');

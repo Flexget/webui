@@ -1,5 +1,6 @@
-import { FC } from 'react';
+import { FC, ReactNode } from 'react';
 import { useHref } from 'react-router-dom';
+import { useContainer } from 'unstated-next';
 import { css } from '@emotion/react';
 import {
   Card,
@@ -10,15 +11,19 @@ import {
   Theme,
   Typography,
 } from '@mui/material';
-import { Delete } from '@mui/icons-material';
+import { Delete, PlaylistRemove } from '@mui/icons-material';
 import Entry from 'core/entry/cards';
 import { Link } from 'common/styles';
+import { ListContainer } from 'plugins/lists/base/hooks/list';
+import { useOverlayState } from 'utils/hooks';
+import RemoveDialog from '../RemoveDialog';
+import { useRemoveShow } from '../hooks/shows';
 import { Show } from '../types';
 import { showToEntry } from '../utils';
+import Begin from './Begin';
 
 interface Props {
   show: Show;
-  onRemoveClick: () => void;
 }
 
 const heading = css`
@@ -50,39 +55,77 @@ const cardActions = (theme: Theme) => css`
   justify-content: space-between;
 `;
 
-const ShowCard: FC<Props> = ({ show, onRemoveClick }) => {
+const Detail: FC<{ label: string; children: ReactNode }> = ({ label, children }) => (
+  <Typography variant="body2" color="textSecondary">
+    <Typography variant="body2" css={heading} color="textPrimary" component="span">
+      {label}:
+    </Typography>{' '}
+    {children}
+  </Typography>
+);
+
+const RemoveButton: FC<Props> = ({ show }) => {
+  const [{ lists, listId }] = useContainer(ListContainer);
+  const [isOpen, { open, close }] = useOverlayState();
+  const [state, request] = useRemoveShow(show.id, listId);
+
+  const list = lists.find(({ id }) => id === listId);
+  const label = list ? 'Remove from list' : 'Delete with history';
+  const lostLists = show.lists.length
+    ? ` and removes it from: ${show.lists.map(({ name }) => name).join(', ')}`
+    : '';
+
+  return (
+    <>
+      <Tooltip title={label} placement="top">
+        <IconButton aria-label={label} onClick={open}>
+          {list ? <PlaylistRemove /> : <Delete />}
+        </IconButton>
+      </Tooltip>
+      <RemoveDialog
+        open={isOpen}
+        onClose={close}
+        request={request}
+        state={state}
+        name={list ? `${show.name} from ${list.name}` : show.name}
+        description={
+          list
+            ? 'The download history of the series is kept.'
+            : `This deletes the download history of the series${lostLists}. The series will be back if a task still follows it.`
+        }
+      />
+    </>
+  );
+};
+
+const ShowCard: FC<Props> = ({ show }) => {
   const basePath = useHref('.');
   return (
     <Card css={cardCss}>
       <CardActionArea css={actionArea} component={Link} to={`${basePath}/${show.id}`}>
         <Entry entry={showToEntry(show)} css={entryCard}>
-          {!!show.beginEpisode && (
-            <Typography variant="body2" color="textSecondary">
-              <Typography variant="body2" css={heading} color="textPrimary" component="span">
-                Begin Episode:
-              </Typography>{' '}
-              {show.beginEpisode.identifier}
-            </Typography>
+          <Detail label="Followed by">
+            {show.inTasks.length ? show.inTasks.join(', ') : 'no task yet'}
+          </Detail>
+          {!!show.lists.length && (
+            <Detail label="On lists">{show.lists.map(({ name }) => name).join(', ')}</Detail>
           )}
           {!!show.latestEntity && (
-            <Typography variant="body2" color="textSecondary">
-              <Typography variant="body2" color="textPrimary" component="span" css={heading}>
-                Latest Release:
-              </Typography>{' '}
+            <Detail label="Latest Release">
               {show.latestEntity.identifier} ({show.latestEntity.latestRelease?.quality})
-            </Typography>
+            </Detail>
           )}
         </Entry>
       </CardActionArea>
       <CardActions css={cardActions}>
-        <span />
         <span>
-          <Tooltip title="Remove" placement="top">
-            <IconButton aria-label="remove" onClick={onRemoveClick}>
-              <Delete />
-            </IconButton>
-          </Tooltip>
+          {/* The card heading comes from the online lookup, this is what the series is known as */}
+          <Typography variant="body2" color="textSecondary" component="span" sx={{ mr: 1 }}>
+            {show.name}
+          </Typography>
+          <Begin show={show} />
         </span>
+        <RemoveButton show={show} />
       </CardActions>
     </Card>
   );

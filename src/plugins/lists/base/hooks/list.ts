@@ -20,9 +20,13 @@ export const actions = {
 
 type Actions = PropReturnType<typeof actions>;
 
+/** Used as the list id when not showing any particular list */
+export const ALL_LISTS = 0;
+
 interface State {
   lists: List[];
   listId?: number;
+  isFetched?: boolean;
 }
 
 const listReducer: Reducer<State, Actions> = (state, act) => {
@@ -30,16 +34,23 @@ const listReducer: Reducer<State, Actions> = (state, act) => {
     case Constants.GET_LISTS:
       return {
         lists: act.payload,
-        listId: act.payload.length && act.payload[0].id,
+        // Keep the selection when returning to the page
+        listId:
+          state.listId === ALL_LISTS || act.payload.some(({ id }) => id === state.listId)
+            ? state.listId
+            : act.payload.length && act.payload[0].id,
+        isFetched: true,
       };
     case Constants.ADD_LIST:
       return {
+        ...state,
         lists: [...state.lists, act.payload],
         listId: act.payload.id,
       };
     case Constants.REMOVE_LIST: {
       const lists = state.lists.filter(item => item.id !== act.payload);
       return {
+        ...state,
         lists,
         listId: state.listId === act.payload ? lists.length && lists[0].id : state.listId,
       };
@@ -54,7 +65,7 @@ const listReducer: Reducer<State, Actions> = (state, act) => {
   }
 };
 
-const useLists = () => useReducer(listReducer, { lists: [] });
+const useLists = (listId?: number) => useReducer(listReducer, { lists: [], listId });
 
 export const ListContainer = createContainer(useLists);
 

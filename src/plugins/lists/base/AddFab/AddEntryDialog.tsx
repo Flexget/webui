@@ -12,7 +12,8 @@ import {
 } from '@mui/material';
 import { Form, Formik } from 'formik';
 import { dialogFields } from 'common/styles';
-import { useAddEntryForm } from '../hooks/addEntryForm';
+import { useAddEntry } from '../hooks/entry';
+import { usePluginContainer } from '../hooks/api';
 
 interface Props {
   open?: boolean;
@@ -25,18 +26,35 @@ const errorStyle = (theme: Theme) => css`
 `;
 
 const AddEntryDialog: FC<Props> = ({ open = false, onClose }) => {
-  const { addEntryProps, initialValues, onSubmit, loading, error } = useAddEntryForm(onClose);
+  const { addEntryProps } = usePluginContainer();
+  const initialValues: Record<string, string> = addEntryProps.reduce(
+    (obj, { name }) => ({
+      ...obj,
+      [name]: '',
+    }),
+    {},
+  );
+  const [{ loading, error }, addEntry] = useAddEntry();
 
   return (
     <Dialog open={open} onClose={onClose} fullWidth maxWidth="xs">
       <DialogTitle>Add New Entry</DialogTitle>
 
-      <Formik initialValues={initialValues} onSubmit={onSubmit}>
+      <Formik
+        initialValues={initialValues}
+        onSubmit={async (values, actions) => {
+          const resp = await addEntry(values);
+          if (resp.ok) {
+            actions.resetForm();
+            onClose();
+          }
+        }}
+      >
         <Form>
           <DialogContent css={dialogFields}>
             {error && <DialogContentText css={errorStyle}>{error.message}</DialogContentText>}
-            {addEntryProps.map(({ name, label, type, Field = TextField }, index) => (
-              <Field
+            {addEntryProps.map(({ name, label, type }, index) => (
+              <TextField
                 key={name}
                 id={name}
                 label={label}

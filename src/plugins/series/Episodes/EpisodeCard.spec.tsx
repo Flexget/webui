@@ -35,6 +35,8 @@ describe('plugins/series/episodes', () => {
     name: 'show 1',
     id: 2,
     alternateNames: [],
+    identifiers: {},
+    lists: [],
     inTasks: ['task 1'],
   };
 

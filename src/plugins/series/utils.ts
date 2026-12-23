@@ -1,4 +1,5 @@
 import { RawEntry } from 'core/entry/types';
+import { TVDBFields, TVMazeFields, TraktFields } from 'core/entry/fields/series';
 import { Show, Episode } from './types';
 
 export const showToEntry = (show: Show): RawEntry => ({
@@ -6,6 +7,10 @@ export const showToEntry = (show: Show): RawEntry => ({
   originalUrl: '',
   quality: 'unknown',
   seriesName: show.name,
+  // The card's lookups know these identifiers by different names than the API
+  [TVDBFields.ID]: show.identifiers.tvdbId,
+  [TVMazeFields.ID]: show.identifiers.tvmazeId,
+  [TraktFields.ID]: show.identifiers.traktShowId,
 });
 
 export const episodeToEntry = (show: Show, episode: Episode): RawEntry => ({

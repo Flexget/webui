@@ -29,7 +29,7 @@ const EntryList: FC<Props> = ({ options }) => {
 
   const defaultValue = useMemo(() => [], []);
 
-  const { hideInject = false, useMenuProps = () => defaultValue } = usePluginContainer();
+  const { useMenuProps = () => defaultValue } = usePluginContainer();
   const menuProps = useMenuProps();
 
   const count = selectedIds.size;
@@ -37,15 +37,11 @@ const EntryList: FC<Props> = ({ options }) => {
     () => ({
       menuItems: [
         ...menuProps,
-        ...(hideInject
-          ? []
-          : [
-              {
-                name: 'Inject All',
-                onClick: () => setEntryPrompt({ open: true, type: 'inject' }),
-                Icon: Repeat,
-              },
-            ]),
+        {
+          name: 'Inject All',
+          onClick: () => setEntryPrompt({ open: true, type: 'inject' }),
+          Icon: Repeat,
+        },
         {
           name: 'Remove All',
           onClick: () => setEntryPrompt({ open: true, type: 'remove' }),
@@ -55,7 +51,7 @@ const EntryList: FC<Props> = ({ options }) => {
       title: `${count} selected`,
       onClose: clearSelected,
     }),
-    [clearSelected, count, hideInject, menuProps],
+    [clearSelected, count, menuProps],
   );
   const { setContextual } = useContextualAppBar(contextualProps);
 

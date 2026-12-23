@@ -13,7 +13,7 @@ export enum Method {
   Get = 'get',
   Post = 'post',
   Put = 'put',
-  Patch = 'PATCH', // Unlike the others, fetch does not convert this to upper case
+  Patch = 'patch',
   Delete = 'delete',
 }
 

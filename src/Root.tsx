@@ -12,7 +12,6 @@ import registerSeries from 'plugins/series';
 import registerConfig from 'plugins/config';
 import registerPendingList from 'plugins/lists/pending';
 import registerMovieList from 'plugins/lists/movies';
-import registerSeriesList from 'plugins/lists/series';
 import registerEntryList from 'plugins/lists/entry';
 import registerOperations from 'core/operations';
 import { AuthContainer } from 'core/auth/hooks';
@@ -32,7 +31,6 @@ registerSeries();
 registerPendingList();
 registerEntryList();
 registerMovieList();
-registerSeriesList();
 
 const globals = css`
   html {

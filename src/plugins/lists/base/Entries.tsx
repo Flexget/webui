@@ -11,9 +11,7 @@ import EntryListHeader from './EntryListHeader';
 import { Options } from './types';
 import { ListContainer, useGetLists, actions } from './hooks/list';
 import { EntryContainer } from './hooks/entry';
-import { usePluginContainer } from './hooks/api';
 import AddFab from './AddFab';
-import AddEntryBar from './AddEntryBar';
 import AddListDialog from './AddFab/AddListDialog';
 import TabList from './TabList';
 import RemoveListDialog from './RemoveListDialog';
@@ -27,7 +25,6 @@ const Entries: FC = () => {
   });
 
   const [{ lists, listId }, dispatch] = useContainer(ListContainer);
-  const { inlineAdd = false } = usePluginContainer();
 
   const handleChange = useCallback(
     (_: React.SyntheticEvent, selected: number) => {
@@ -63,13 +60,11 @@ const Entries: FC = () => {
 
   return (
     <EntryContainer.Provider>
-      {/* The key drops what was typed, and a possible error, when changing the list */}
-      {inlineAdd && <AddEntryBar key={listId} />}
       <Formik initialValues={options} onSubmit={setOptions}>
         <EntryListHeader options={options} />
       </Formik>
       <EntryList options={options} />
-      {!inlineAdd && <AddFab />}
+      <AddFab />
       <AddListDialog open={addListIsOpen} onClose={addListClose} />
       <RemoveListDialog open={removeIsOpen} onClose={removeClose} />
     </EntryContainer.Provider>

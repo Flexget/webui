@@ -9,7 +9,6 @@ import { ListContainer } from './hooks/list';
 import { PendingListContainer } from '../pending/hooks';
 import { EntryListContainer } from '../entry/hooks';
 import { MovieListContainer } from '../movies/hooks';
-import { SeriesListContainer } from '../series/hooks';
 
 describe('plugins/lists/base/entries', () => {
   describe.each`
@@ -17,8 +16,7 @@ describe('plugins/lists/base/entries', () => {
     ${'pending'} | ${'pending_list'} | ${'entries'} | ${PendingListContainer.Provider}
     ${'entry'}   | ${'entry_list'}   | ${'entries'} | ${EntryListContainer.Provider}
     ${'movie'}   | ${'movie_list'}   | ${'movies'}  | ${MovieListContainer.Provider}
-    ${'series'}  | ${'series_list'}  | ${'series'}  | ${SeriesListContainer.Provider}
-  `('$name', ({ name, prefix, Provider, itemPrefix }) => {
+  `('$name', ({ prefix, Provider, itemPrefix }) => {
     const TestEntries: FC = () => {
       return (
         <TaskContainer.Provider>
@@ -88,21 +86,73 @@ describe('plugins/lists/base/entries', () => {
       });
     });
 
-    describe('adding', () => {
-      if (name === 'series') {
-        it('should have the fields on the page instead of the fab', async () => {
-          renderWithWrapper(<TestEntries />);
-          await waitFor(() => expect(screen.getByLabelText('Series Name')).toBeEnabled());
-          expect(screen.queryByLabelText('Add')).not.toBeInTheDocument();
-        });
-        return;
-      }
-
+    describe('AddFab', () => {
       it('should open add entry dialog when pressing the fab', async () => {
         const { getByLabelText, findByRole } = renderWithWrapper(<TestEntries />);
         fireEvent.click(getByLabelText('Add'));
         const dialog = await findByRole('dialog');
         expect(dialog).toHaveTextContent('Add New Entry');
+      });
+    });
+
+    describe('removing', () => {
+      const mockEntries = (idsByList: Record<number, number[]>) =>
+        fetchMock.get(
+          `glob:/api/${prefix}/*/${itemPrefix}?*`,
+          (url: string) => {
+            const ids = idsByList[Number(url.split('/')[3])];
+            return {
+              body: ids.map(id => {
+                const entry = { title: `Entry ${id}`, original_url: '', quality: '' };
+                return { ...entry, id, added_on: '', entry, movies_list_ids: [] };
+              }),
+              headers: { 'total-count': `${ids.length}` },
+            };
+          },
+          { overwriteRoutes: true },
+        );
+      const confirmRemove = async () => {
+        const dialog = within(await screen.findByRole('dialog'));
+        fireEvent.click(dialog.getByRole('button', { name: 'Remove' }));
+      };
+
+      // The cards are toggled when pressed
+      const cards = () => screen.queryAllByRole('button', { pressed: false });
+
+      it('should lower the total by the number of removed entries', async () => {
+        mockEntries({ 1: [1, 2, 3] });
+        fetchMock.delete(`/api/${prefix}/1/${itemPrefix}/batch`, 204);
+        renderWithWrapper(<TestEntries />);
+
+        await waitFor(() => expect(cards()).toHaveLength(3));
+        cards()
+          .slice(1)
+          .forEach(card => fireEvent.click(card));
+        fireEvent.click(await screen.findByLabelText('view more'));
+        fireEvent.click(await screen.findByRole('menuitem', { name: /Remove All/ }));
+        await confirmRemove();
+
+        expect(await screen.findByText('1–1 of 1')).toBeInTheDocument();
+        // Hidden from the roles until the dialog has closed
+        await waitFor(() => expect(cards()).toHaveLength(1));
+      });
+
+      it('should select a remaining list, and clear the entries after the last one', async () => {
+        mockEntries({ 1: [1], 2: [2, 3] });
+        fetchMock.delete(`glob:/api/${prefix}/*`, {});
+        renderWithWrapper(<TestEntries />);
+        await waitFor(() => expect(cards()).toHaveLength(1));
+
+        fireEvent.click(screen.getByLabelText('Remove List'));
+        await confirmRemove();
+        await waitFor(() => expect(cards()).toHaveLength(2));
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+        expect(screen.getByRole('tab')).toHaveTextContent('List 2');
+        expect(screen.getByRole('tab')).toHaveAttribute('aria-selected', 'true');
+
+        fireEvent.click(screen.getByLabelText('Remove List'));
+        await confirmRemove();
+        await waitFor(() => expect(cards()).toHaveLength(0));
       });
     });
 

@@ -17,6 +17,7 @@ interface Props {
   open?: boolean;
   onClose: () => void;
   name: string;
+  description?: string;
 }
 
 const errorStyle = (theme: Theme) => css`
@@ -30,6 +31,7 @@ const RemoveDialog: FC<Props> = ({
   request,
   state: { error, loading },
   name,
+  description = `Are you sure you would like to remove this ${name}?`,
 }) => {
   const handleSubmit = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
@@ -47,7 +49,7 @@ const RemoveDialog: FC<Props> = ({
         <DialogTitle>Remove {name}</DialogTitle>
         <DialogContent>
           {error && <DialogContentText css={errorStyle}>{error.message}</DialogContentText>}
-          <DialogContentText>Are you sure you would like to remove this {name}?</DialogContentText>
+          <DialogContentText>{description}</DialogContentText>
         </DialogContent>
         <DialogActions>
           <Button onClick={onClose} type="button">

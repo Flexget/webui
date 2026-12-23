@@ -3,7 +3,6 @@ import { RequestState, APIRequest } from 'core/api';
 import { ContainerProviderProps } from 'unstated-next';
 import { OverflowMenuProps } from 'core/layout/AppBar/OverflowMenu';
 import { Option } from 'common/inputs/SelectField';
-import { Props as TextFieldProps } from 'common/inputs/formik/TextField';
 import { List, Entry } from '../types';
 
 interface ListAPI {
@@ -37,15 +36,16 @@ interface EntryFields {
   label: string;
   name: string;
   type?: string;
-  Field?: ComponentType<TextFieldProps>;
+}
+
+/** Enough for the tabs and dialogs of lists, when the page has its own way to show the entries */
+interface ListsState {
+  api: Pick<API, 'list'>;
 }
 
 interface ListState<T extends Entry> {
   api: API;
   card?: Card<T>;
-  hideInject?: boolean;
-  /** Add entries directly at the top of the page, instead of with a button that opens a dialog */
-  inlineAdd?: boolean;
   useMenuProps?: () => OverflowMenuProps[];
   sortByOptions: Option[];
   addEntryProps: EntryFields[];
@@ -62,7 +62,7 @@ export const usePluginContainer = <T extends Entry>() => {
 };
 
 export function createPluginContainer<T extends Entry, State = void>(
-  useHook: (initialState?: State) => ListState<T>,
+  useHook: (initialState?: State) => ListState<T> | ListsState,
 ) {
   function Provider({ initialState, children }: ContainerProviderProps<State>) {
     const value = useHook(initialState);
