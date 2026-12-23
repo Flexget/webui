@@ -231,6 +231,54 @@ describe('plugins/lists/series', () => {
     });
   });
 
+  describe('begin', () => {
+    const url = '/api/series_list/1/series/1';
+
+    const edit = async (begin: string | null, value: string) => {
+      fetchMock.get(
+        'glob:/api/series_list/1/series?*',
+        { body: [{ ...makeSeries(1, 'Castle', 2009), begin }], headers: { 'total-count': '1' } },
+        { overwriteRoutes: true },
+      );
+      renderWithWrapper(<TestSeriesList />);
+      const name = begin ? `Begin: ${begin}` : 'Set begin';
+      fireEvent.click(await screen.findByRole('button', { name }));
+      const field = await screen.findByLabelText('Begin');
+      expect(field).toHaveValue(begin ?? '');
+      fireEvent.change(field, { target: { value } });
+      fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+      await waitFor(() => expect(fetchMock.called(url, { method: 'PATCH' })).toBeTrue());
+      return JSON.parse(fetchMock.lastOptions(url)?.body as unknown as string);
+    };
+
+    it.each([
+      [null, ' s04e01 ', 's04e01', 'S04E01', 'Begin: S04E01'],
+      ['S04E01', '', null, null, 'Set begin'],
+    ])('should change %s to "%s"', async (begin, value, sent, stored, label) => {
+      fetchMock.patch(url, { ...makeSeries(1, 'Castle', 2009), begin: stored });
+
+      expect(await edit(begin, value)).toEqual({ begin: sent });
+      expect(await screen.findByRole('button', { name: label })).toBeInTheDocument();
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      expect(screen.getByText('Castle (2009)')).toBeInTheDocument();
+    });
+
+    it('should stay open and explain an invalid value', async () => {
+      fetchMock.patch(url, { status: 422, body: { message: 'validation error' } });
+
+      await edit(null, 'bla');
+      expect(await screen.findByText(/^Not valid. Use S04E01/)).toBeInTheDocument();
+      expect(screen.getByLabelText('Begin')).toHaveValue('bla');
+    });
+
+    it('should not be offered when the daemon does not support it', async () => {
+      renderWithWrapper(<TestSeriesList />);
+
+      expect(await screen.findByText('Castle (2009)')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Set begin' })).not.toBeInTheDocument();
+    });
+  });
+
   describe('removing', () => {
     const confirmRemove = async () => {
       const dialog = within(await screen.findByRole('dialog'));

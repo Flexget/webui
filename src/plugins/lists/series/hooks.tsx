@@ -1,11 +1,15 @@
 import { useMemo, useCallback, FC } from 'react';
 import { Typography } from '@mui/material';
+import { useContainer } from 'unstated-next';
 import { useFlexgetAPI, APIRequest, RequestState } from 'core/api';
 import { TVDBFields, TVMazeFields, TraktFields } from 'core/entry/fields/series';
 import { Method } from 'utils/fetch';
 import { AddSeriesValues, SortBy, SeriesListItem } from './types';
 import SeriesNameField from './SeriesNameField';
+import Begin from './Begin';
 import { createPluginContainer } from '../base/hooks/api';
+import { EntryContainer, actions } from '../base/hooks/entry';
+import { ListContainer } from '../base/hooks/list';
 
 const seriesToEntry = (series: SeriesListItem): SeriesListItem => {
   const { tvdbId, tvmazeId, traktShowId } = series.seriesIdentifiers ?? {};
@@ -79,18 +83,43 @@ const useAddSeries = (listId?: number): [RequestState, APIRequest<SeriesListItem
   return [state, addSeries];
 };
 
-// The card heading comes from the online lookup, this is what the list actually holds
-const StoredTitle: FC<{ entry: SeriesListItem }> = ({ entry }) => (
-  <Typography variant="body2" color="textSecondary" component="span">
-    {entry.entry.title}
-  </Typography>
+export const useSetBegin = (seriesId: number) => {
+  const [{ listId }] = useContainer(ListContainer);
+  const [, dispatch] = useContainer(EntryContainer);
+  const [state, request] = useSeriesAPI<SeriesListItem>(
+    `/series_list/${listId}/series/${seriesId}`,
+    Method.Patch,
+  );
+
+  const setBegin = useCallback(
+    async (begin: string | null) => {
+      const resp = await request({ begin });
+      if (resp.ok) {
+        dispatch(actions.updateEntry(resp.data));
+      }
+      return resp;
+    },
+    [dispatch, request],
+  );
+
+  return [state, setBegin] as const;
+};
+
+const ActionsLeft: FC<{ entry: SeriesListItem }> = ({ entry }) => (
+  <>
+    {/* The card heading comes from the online lookup, this is what the list actually holds */}
+    <Typography variant="body2" color="textSecondary" component="span" sx={{ mr: 1 }}>
+      {entry.entry.title}
+    </Typography>
+    <Begin entry={entry} />
+  </>
 );
 
 export const SeriesListContainer = createPluginContainer<SeriesListItem>(() => {
   return {
     hideInject: true,
     inlineAdd: true,
-    card: { ActionsLeft: StoredTitle },
+    card: { ActionsLeft },
     sortByOptions: useMemo(
       () => [
         {

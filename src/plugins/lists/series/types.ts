@@ -17,6 +17,7 @@ export interface SeriesIdentifiers {
 export interface SeriesListItem extends Entry {
   year: number | null;
   seriesIdentifiers: SeriesIdentifiers;
+  begin?: string | null;
 }
 
 export interface SeriesSuggestion {
