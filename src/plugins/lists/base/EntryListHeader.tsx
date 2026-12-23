@@ -77,7 +77,7 @@ const EntryListHeader: FC<Props> = ({ options: { page, perPage } }) => {
                 name="sortBy"
                 id="sortBy"
                 size="small"
-                InputProps={{ className: cssString(input) }}
+                slotProps={{ input: { className: cssString(input) } }}
                 options={sortByOptions}
               />
             </FormControl>
@@ -87,7 +87,7 @@ const EntryListHeader: FC<Props> = ({ options: { page, perPage } }) => {
                 name="order"
                 id="order"
                 size="small"
-                InputProps={{ className: cssString(input) }}
+                slotProps={{ input: { className: cssString(input) } }}
                 options={sortOrderOptions}
               />
             </FormControl>

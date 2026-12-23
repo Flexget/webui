@@ -12,10 +12,12 @@ const StatusBar: FC<Props> = ({ message = '', clearStatus }) => (
     open={!!message}
     autoHideDuration={6000}
     onClose={clearStatus}
-    ContentProps={{
-      'aria-describedby': 'message-id',
-    }}
     message={<span id="message-id">{message}</span>}
+    slotProps={{
+      content: {
+        'aria-describedby': 'message-id',
+      },
+    }}
   />
 );
 

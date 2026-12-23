@@ -2,7 +2,7 @@ import { FC } from 'react';
 import { gt } from 'semver';
 import { css } from '@emotion/react';
 import { IconButton, Theme } from '@mui/material';
-import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import HelpOutlineIcon from '@mui/icons-material/HelpOutlineOutlined';
 import Typography from '@mui/material/Typography';
 import { cleanFlexgetVersion } from 'utils/version';
 import { useVersion } from './hooks';

@@ -12,7 +12,14 @@ const Home = () => {
     <Suspense fallback={<LoadingSpinner />}>
       <Grid container spacing={3}>
         {cards.map(card => (
-          <Grid item key={card.path} xs={12} md={6} lg={4}>
+          <Grid
+            key={card.path}
+            size={{
+              xs: 12,
+              md: 6,
+              lg: 4,
+            }}
+          >
             <PluginCard card={card} />
           </Grid>
         ))}

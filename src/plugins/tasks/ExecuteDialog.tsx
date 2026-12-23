@@ -60,9 +60,7 @@ const ExecuteDialog: FC<Props> = ({ readyState, open, close, tasks }) => {
                 label: 'Task(s)',
                 placeholder: 'Select Tasks',
                 fullWidth: true,
-                InputLabelProps: {
-                  shrink: true,
-                },
+                slotProps: { inputLabel: { shrink: true } },
               }}
             />
             <FormControl css={control}>

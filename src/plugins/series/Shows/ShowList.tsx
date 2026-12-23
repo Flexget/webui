@@ -23,7 +23,14 @@ const ShowList: FC<Props> = ({ options }) => {
     <>
       <Grid container spacing={2}>
         {shows.map(show => (
-          <Grid item key={show.id} xs={12} md={6} lg={4}>
+          <Grid
+            key={show.id}
+            size={{
+              xs: 12,
+              md: 6,
+              lg: 4,
+            }}
+          >
             <ShowCard show={show} onRemoveClick={() => setShowId(showId)} />
           </Grid>
         ))}

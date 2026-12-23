@@ -29,7 +29,14 @@ const EpisodeList: FC<Props> = ({ show, options }) => {
     <>
       <Grid container spacing={2}>
         {episodes.map(episode => (
-          <Grid item key={episode.id} xs={12} md={6} lg={4}>
+          <Grid
+            key={episode.id}
+            size={{
+              xs: 12,
+              md: 6,
+              lg: 4,
+            }}
+          >
             <ReleaseContainer.Provider>
               <EpisodeCard
                 show={show}

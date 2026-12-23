@@ -87,9 +87,7 @@ const filterField = (theme: Theme) => css`
 
 const SectionItems: FC<Props> = ({ section }) => {
   const { item } = useParams<{ item?: string }>();
-  useInjectPageTitle(
-    item ? `Config Editor - ${section} › ${item}` : `Config Editor - ${section}`,
-  );
+  useInjectPageTitle(item ? `Config Editor - ${section} › ${item}` : `Config Editor - ${section}`);
   useBackIcon('..');
 
   const navigate = useNavigate();
@@ -146,12 +144,14 @@ const SectionItems: FC<Props> = ({ section }) => {
           placeholder={`Filter ${section}`}
           value={filter}
           onChange={e => setFilter(e.target.value)}
-          InputProps={{
-            startAdornment: (
-              <InputAdornment position="start">
-                <Search fontSize="small" />
-              </InputAdornment>
-            ),
+          slotProps={{
+            input: {
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Search fontSize="small" />
+                </InputAdornment>
+              ),
+            },
           }}
         />
         <List>

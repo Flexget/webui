@@ -65,7 +65,14 @@ const EntryList: FC<Props> = ({ options }) => {
     <>
       <Grid container spacing={2}>
         {entries.map(entry => (
-          <Grid item key={entry.id} xs={12} md={6} lg={4}>
+          <Grid
+            key={entry.id}
+            size={{
+              xs: 12,
+              md: 6,
+              lg: 4,
+            }}
+          >
             <EntryCard
               entry={entry}
               onInjectClick={() =>
