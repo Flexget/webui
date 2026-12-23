@@ -1,29 +1,29 @@
-import { FC, ReactNode } from 'react';
+import { FC, ReactNode, useState } from 'react';
 import { useHref } from 'react-router-dom';
-import { useContainer } from 'unstated-next';
 import { css } from '@emotion/react';
 import {
+  Button,
   Card,
   CardActionArea,
   CardActions,
   CardContent,
+  Checkbox,
   Collapse,
-  IconButton,
-  Tooltip,
+  FormControlLabel,
   Theme,
   Typography,
 } from '@mui/material';
-import { Delete, PlaylistRemove } from '@mui/icons-material';
+import { Delete } from '@mui/icons-material';
 import Entry from 'core/entry/cards';
 import ExpandButton from 'common/ExpandButton';
 import { Link } from 'common/styles';
-import { ListContainer } from 'plugins/lists/base/hooks/list';
 import { useOverlayState } from 'utils/hooks';
 import RemoveDialog from '../RemoveDialog';
 import { useRemoveShow } from '../hooks/shows';
 import { Show } from '../types';
 import { showToEntry } from '../utils';
 import Begin from './Begin';
+import Lists from './Lists';
 
 interface Props {
   show: Show;
@@ -58,6 +58,10 @@ const cardActions = (theme: Theme) => css`
   justify-content: space-between;
 `;
 
+const deleteButton = (theme: Theme) => css`
+  margin-top: ${theme.spacing(1)};
+`;
+
 const Detail: FC<{ label: string; children: ReactNode }> = ({ label, children }) => (
   <Typography variant="body2" color="textSecondary">
     <Typography variant="body2" css={heading} color="textPrimary" component="span">
@@ -67,36 +71,38 @@ const Detail: FC<{ label: string; children: ReactNode }> = ({ label, children })
   </Typography>
 );
 
-const RemoveButton: FC<Props> = ({ show }) => {
-  const [{ lists, listId }] = useContainer(ListContainer);
+const DeleteButton: FC<Props> = ({ show }) => {
   const [isOpen, { open, close }] = useOverlayState();
-  const [state, request] = useRemoveShow(show.id, listId);
+  const [forget, setForget] = useState(false);
+  const [state, request] = useRemoveShow(show.id, forget);
 
-  const list = lists.find(({ id }) => id === listId);
-  const label = list ? 'Remove from list' : 'Delete with history';
+  const handleOpen = () => {
+    setForget(false);
+    open();
+  };
+
   const lostLists = show.lists.length
-    ? ` and removes it from: ${show.lists.map(({ name }) => name).join(', ')}`
+    ? ` and removes it from list(s): ${show.lists.map(({ name }) => name).join(', ')}`
     : '';
 
   return (
     <>
-      <Tooltip title={label} placement="top">
-        <IconButton aria-label={label} onClick={open}>
-          {list ? <PlaylistRemove /> : <Delete />}
-        </IconButton>
-      </Tooltip>
+      <Button size="small" startIcon={<Delete />} onClick={handleOpen} css={deleteButton}>
+        Delete with history
+      </Button>
       <RemoveDialog
         open={isOpen}
         onClose={close}
         request={request}
         state={state}
-        name={list ? `${show.name} from ${list.name}` : show.name}
-        description={
-          list
-            ? 'The download history of the series is kept.'
-            : `This deletes the download history of the series${lostLists}. The series will be back if a task still follows it.`
-        }
-      />
+        name={show.name}
+        description={`This deletes the download history of the series${lostLists}. The series will be back if a task still follows it.`}
+      >
+        <FormControlLabel
+          label="Also forget the downloads, so that they can be downloaded again"
+          control={<Checkbox checked={forget} onChange={(_, checked) => setForget(checked)} />}
+        />
+      </RemoveDialog>
     </>
   );
 };
@@ -116,16 +122,16 @@ const ShowCard: FC<Props> = ({ show }) => {
         </Entry>
       </CardActionArea>
       <CardActions css={cardActions}>
-        <Begin show={show} />
         <span>
-          <RemoveButton show={show} />
-          <ExpandButton
-            open={expanded}
-            onClick={toggle}
-            aria-label="Show more"
-            aria-expanded={expanded}
-          />
+          <Begin show={show} />
+          <Lists show={show} />
         </span>
+        <ExpandButton
+          open={expanded}
+          onClick={toggle}
+          aria-label="Show more"
+          aria-expanded={expanded}
+        />
       </CardActions>
       <Collapse in={expanded} timeout="auto" mountOnEnter unmountOnExit>
         <CardContent>
@@ -137,6 +143,7 @@ const ShowCard: FC<Props> = ({ show }) => {
           {!!show.lists.length && (
             <Detail label="On lists">{show.lists.map(({ name }) => name).join(', ')}</Detail>
           )}
+          <DeleteButton show={show} />
         </CardContent>
       </Collapse>
     </Card>

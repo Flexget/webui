@@ -438,33 +438,83 @@ describe('plugins/series/shows', () => {
     });
   });
 
+  describe('lists', () => {
+    const openLists = async () => {
+      fireEvent.click((await screen.findAllByRole('button', { name: 'Lists' }))[0]);
+      return screen.findByRole('checkbox', { name: 'List 1' });
+    };
+    const close = () => fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+    it('should add to a list', async () => {
+      const url = '/api/series_list/2/series';
+      fetchMock.post(url, { status: 201, body: makeShow(1, 'Castle (2009)') });
+      renderWithWrapper(<TestShows />);
+
+      expect(await openLists()).toBeChecked();
+      const other = screen.getByRole('checkbox', { name: 'List 2' });
+      expect(other).not.toBeChecked();
+      fireEvent.click(other);
+      await waitFor(() => expect(other).toBeChecked());
+      expect(JSON.parse(fetchMock.lastOptions(url)?.body as unknown as string)).toEqual({
+        series_id: 1,
+      });
+    });
+
+    it('should keep the series on the page of the list until closing', async () => {
+      fetchMock.delete('/api/series_list/1/series/1', {});
+      renderWithWrapper(<TestShows />);
+      await selectTab('List 1');
+      await waitFor(() => expect(headings()).toEqual(['Castle (2009)']));
+
+      const checkbox = await openLists();
+      fireEvent.click(checkbox);
+      await waitFor(() => expect(checkbox).not.toBeChecked());
+      expect(
+        screen.getByRole('heading', { name: 'Castle (2009)', hidden: true }),
+      ).toBeInTheDocument();
+      close();
+      await waitFor(() => expect(headings()).toEqual([]));
+    });
+
+    it('should show why the list could not be changed', async () => {
+      fetchMock.delete('/api/series_list/1/series/1', { status: 404, body: { message: 'gone' } });
+      renderWithWrapper(<TestShows />);
+
+      const checkbox = await openLists();
+      fireEvent.click(checkbox);
+      expect(await screen.findByText('gone')).toBeInTheDocument();
+      expect(checkbox).toBeChecked();
+      close();
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      expect(headings()).toEqual(['Castle (2009)', 'Lost']);
+    });
+  });
+
   describe('removing', () => {
     const confirmRemove = async () => {
       const dialog = within(await screen.findByRole('dialog'));
       fireEvent.click(dialog.getByRole('button', { name: 'Remove' }));
     };
 
-    it('should delete the series when showing all of them', async () => {
-      fetchMock.delete('/api/series/1', {});
+    it.each([
+      ['/api/series/1', false],
+      ['/api/series/1?forget=true', true],
+    ])('should delete the series with %s', async (url, forget) => {
+      fetchMock.delete(url, {});
       renderWithWrapper(<TestShows />);
-
-      fireEvent.click((await screen.findAllByLabelText('Delete with history'))[0]);
-      expect(await screen.findByText(/removes it from: List 1\./)).toBeInTheDocument();
-      await confirmRemove();
-      await waitFor(() => expect(headings()).toEqual(['Lost']));
-      expect(screen.getByText('1–1 of 1')).toBeInTheDocument();
-    });
-
-    it('should only remove from the list when showing one', async () => {
-      fetchMock.delete('/api/series_list/1/series/1', {});
-      renderWithWrapper(<TestShows />);
+      // It means the same when showing a list
       await selectTab('List 1');
+      await waitFor(() => expect(headings()).toEqual(['Castle (2009)']));
 
-      fireEvent.click(await screen.findByLabelText('Remove from list'));
-      expect(await screen.findByText(/history of the series is kept/)).toBeInTheDocument();
+      fireEvent.click(screen.getByLabelText('Show more'));
+      fireEvent.click(screen.getByRole('button', { name: 'Delete with history' }));
+      expect(await screen.findByText(/removes it from list\(s\): List 1\./)).toBeInTheDocument();
+      if (forget) {
+        fireEvent.click(screen.getByRole('checkbox', { name: /^Also forget/ }));
+      }
       await confirmRemove();
       await waitFor(() => expect(headings()).toEqual([]));
-      expect(fetchMock.called('/api/series/1')).toBeFalse();
+      expect(fetchMock.calls(url, { method: 'DELETE' })).toHaveLength(1);
     });
 
     it('should show all of the series after removing the last list', async () => {

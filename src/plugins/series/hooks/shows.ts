@@ -10,6 +10,7 @@ export enum Constants {
   GET_SHOWS = '@flexget/series/GET_SHOWS',
   ADD_SHOW = '@flexget/series/ADD_SHOW',
   UPDATE_SHOW = '@flexget/series/UPDATE_SHOW',
+  SET_ON_LIST = '@flexget/series/SET_ON_LIST',
   REMOVE_SHOW = '@flexget/series/REMOVE_SHOW',
 }
 
@@ -18,6 +19,8 @@ export const actions = {
     action(Constants.GET_SHOWS, { shows, totalCount }),
   addShow: (show: Show) => action(Constants.ADD_SHOW, show),
   updateShow: (show: Pick<Show, 'id'> & Partial<Show>) => action(Constants.UPDATE_SHOW, show),
+  setOnList: (id: number, list: Show['lists'][number], isOnList: boolean) =>
+    action(Constants.SET_ON_LIST, { id, list, isOnList }),
   removeShow: (id: number) => action(Constants.REMOVE_SHOW, id),
 };
 
@@ -50,6 +53,19 @@ const showReducer: Reducer<State, Actions> = (state, act) => {
           show.id === act.payload.id ? { ...show, ...act.payload } : show,
         ),
       };
+    case Constants.SET_ON_LIST: {
+      const { id, list, isOnList } = act.payload;
+      return {
+        ...state,
+        shows: state.shows.map(show => {
+          if (show.id !== id) {
+            return show;
+          }
+          const others = show.lists.filter(item => item.id !== list.id);
+          return { ...show, lists: isOnList ? [...others, list] : others };
+        }),
+      };
+    }
     case Constants.REMOVE_SHOW:
       return {
         ...state,
@@ -130,11 +146,30 @@ export const useSetBegin = (showId: number) => {
   return [state, setBegin] as const;
 };
 
-/** Remove a show from a list, or without one, from the database with all of its history */
-export const useRemoveShow = (showId: number, listId?: number) => {
+export const useSetOnList = (showId: number, list: Show['lists'][number]) => {
+  const [, dispatch] = useContainer(ShowContainer);
+  const url = `/series_list/${list.id}/series`;
+  const [addState, add] = useFlexgetAPI(url, Method.Post);
+  const [removeState, remove] = useFlexgetAPI(`${url}/${showId}`, Method.Delete);
+  // The error of the latest request, both of them are never shown
+  const [isAdding, setIsAdding] = useState(false);
+
+  const setOnList = async (isOnList: boolean) => {
+    setIsAdding(isOnList);
+    const resp = await (isOnList ? add({ seriesId: showId }) : remove());
+    if (resp.ok) {
+      dispatch(actions.setOnList(showId, list, isOnList));
+    }
+  };
+
+  return [isAdding ? addState : removeState, setOnList] as const;
+};
+
+/** Remove a show from the database, optionally making its releases available for download again */
+export const useRemoveShow = (showId: number, forget = false) => {
   const [, dispatch] = useContainer(ShowContainer);
   const [state, request] = useFlexgetAPI(
-    listId ? `/series_list/${listId}/series/${showId}` : `/series/${showId}`,
+    `/series/${showId}${forget ? '?forget=true' : ''}`,
     Method.Delete,
   );
 
