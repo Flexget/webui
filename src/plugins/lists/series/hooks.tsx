@@ -1,0 +1,135 @@
+import { useMemo, useCallback, FC } from 'react';
+import { Typography } from '@mui/material';
+import { useFlexgetAPI, APIRequest, RequestState } from 'core/api';
+import { TVDBFields, TVMazeFields, TraktFields } from 'core/entry/fields/series';
+import { Method } from 'utils/fetch';
+import { SortBy, SeriesListItem } from './types';
+import { createPluginContainer } from '../base/hooks/api';
+
+const seriesToEntry = (series: SeriesListItem): SeriesListItem => {
+  const { tvdbId, tvmazeId, traktShowId } = series.seriesIdentifiers ?? {};
+
+  return {
+    ...series,
+    entry: {
+      title: series.year ? `${series.title} (${series.year})` : series.title,
+      originalUrl: '',
+      quality: '',
+      seriesName: series.title,
+      seriesYear: series.year ?? undefined,
+      // The card's lookups know these identifiers by different names than the API
+      [TVDBFields.ID]: tvdbId,
+      [TVMazeFields.ID]: tvmazeId,
+      [TraktFields.ID]: traktShowId,
+    },
+  };
+};
+
+function useSeriesAPI<T extends SeriesListItem>(
+  url: string,
+  method?: Method,
+): [RequestState, APIRequest<T>];
+function useSeriesAPI<T extends SeriesListItem[]>(
+  url: string,
+  method?: Method,
+): [RequestState, APIRequest<T>];
+function useSeriesAPI(url: string, method?: Method) {
+  const [state, makeRequest] = useFlexgetAPI<SeriesListItem | SeriesListItem[]>(url, method);
+
+  const request = useCallback(
+    async (...args: Parameters<typeof makeRequest>) => {
+      const resp = await makeRequest(...args);
+
+      if (resp.ok) {
+        resp.data = Array.isArray(resp.data)
+          ? resp.data.map(seriesToEntry)
+          : seriesToEntry(resp.data);
+      }
+      return resp;
+    },
+    [makeRequest],
+  );
+
+  return [state, request];
+}
+
+const useAddSeries = (listId?: number): [RequestState, APIRequest<SeriesListItem>] => {
+  const [state, request] = useSeriesAPI<SeriesListItem>(
+    `/series_list/${listId}/series`,
+    Method.Post,
+  );
+
+  // The API rejects empty values, so fields left blank have to be omitted
+  const addSeries = useCallback(
+    (body: unknown) =>
+      request(Object.fromEntries(Object.entries(body ?? {}).filter(([, value]) => value !== ''))),
+    [request],
+  );
+
+  return [state, addSeries];
+};
+
+// The card heading comes from the online lookup, this is what the list actually holds
+const StoredTitle: FC<{ entry: SeriesListItem }> = ({ entry }) => (
+  <Typography variant="body2" color="textSecondary" component="span">
+    {entry.entry.title}
+  </Typography>
+);
+
+export const SeriesListContainer = createPluginContainer<SeriesListItem>(() => {
+  return {
+    hideInject: true,
+    card: { ActionsLeft: StoredTitle },
+    sortByOptions: useMemo(
+      () => [
+        {
+          value: SortBy.Added,
+          label: 'Date Added',
+        },
+        {
+          value: SortBy.Title,
+          label: 'Title',
+        },
+        {
+          value: SortBy.Year,
+          label: 'Year',
+        },
+        {
+          value: SortBy.ID,
+          label: 'ID',
+        },
+      ],
+      [],
+    ),
+    addEntryProps: useMemo(
+      () => [
+        {
+          label: 'Series Name',
+          name: 'seriesName',
+        },
+        {
+          label: 'Series Year',
+          name: 'seriesYear',
+          type: 'number',
+        },
+      ],
+      [],
+    ),
+    api: {
+      list: {
+        useGet: () => useFlexgetAPI('/series_list'),
+        useAdd: () => useFlexgetAPI('/series_list', Method.Post),
+        useRemove: (listId?: number) => useFlexgetAPI(`/series_list/${listId}`, Method.Delete),
+      },
+      entry: {
+        useGet: (listId: number | undefined, query: string) =>
+          useSeriesAPI<SeriesListItem[]>(`/series_list/${listId}/series?${query}`),
+        useAdd: useAddSeries,
+        useRemove: (listId: number | undefined, entryId: number | undefined) =>
+          useFlexgetAPI(`/series_list/${listId}/series/${entryId}`, Method.Delete),
+        useRemoveBulk: (listId: number | undefined) =>
+          useFlexgetAPI(`/series_list/${listId}/series/batch`, Method.Delete),
+      },
+    },
+  };
+});

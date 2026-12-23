@@ -7,6 +7,7 @@ import fetchMock from 'fetch-mock';
 import { PendingListContainer } from 'plugins/lists/pending/hooks';
 import { EntryListContainer } from 'plugins/lists/entry/hooks';
 import { MovieListContainer } from 'plugins/lists/movies/hooks';
+import { SeriesListContainer } from 'plugins/lists/series/hooks';
 import RemoveEntryDialog from './RemoveEntryDialog';
 import { ListContainer, actions } from '../hooks/list';
 import { EntryContainer } from '../hooks/entry';
@@ -28,6 +29,7 @@ describe('plugins/lists/base/EntryList/RemoveEntryDialog', () => {
     ${'pending'} | ${'pending_list'} | ${'entries'} | ${PendingListContainer.Provider}
     ${'entry'}   | ${'entry_list'}   | ${'entries'} | ${EntryListContainer.Provider}
     ${'movie'}   | ${'movie_list'}   | ${'movies'}  | ${MovieListContainer.Provider}
+    ${'series'}  | ${'series_list'}  | ${'series'}  | ${SeriesListContainer.Provider}
   `('$name', ({ prefix, Provider, itemPrefix }) => {
     const wrapper: FC<{ children?: React.ReactNode }> = ({ children }) => (
       <BaseProviders>

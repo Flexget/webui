@@ -9,6 +9,7 @@ import { ListContainer } from './hooks/list';
 import { PendingListContainer } from '../pending/hooks';
 import { EntryListContainer } from '../entry/hooks';
 import { MovieListContainer } from '../movies/hooks';
+import { SeriesListContainer } from '../series/hooks';
 
 describe('plugins/lists/base/entries', () => {
   describe.each`
@@ -16,6 +17,7 @@ describe('plugins/lists/base/entries', () => {
     ${'pending'} | ${'pending_list'} | ${'entries'} | ${PendingListContainer.Provider}
     ${'entry'}   | ${'entry_list'}   | ${'entries'} | ${EntryListContainer.Provider}
     ${'movie'}   | ${'movie_list'}   | ${'movies'}  | ${MovieListContainer.Provider}
+    ${'series'}  | ${'series_list'}  | ${'series'}  | ${SeriesListContainer.Provider}
   `('$name', ({ prefix, Provider, itemPrefix }) => {
     const TestEntries: FC = () => {
       return (

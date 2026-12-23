@@ -8,6 +8,7 @@ import { ListContainer, actions } from './hooks/list';
 import { PendingListContainer } from '../pending/hooks';
 import { EntryListContainer } from '../entry/hooks';
 import { MovieListContainer } from '../movies/hooks';
+import { SeriesListContainer } from '../series/hooks';
 
 const TestRemoveListDialog: typeof RemoveListDialog = props => {
   const [, dispatch] = useContainer(ListContainer);
@@ -25,6 +26,7 @@ describe('plugins/lists/base/EntryListHeader/RemoveListDialog', () => {
     ${'pending'} | ${'pending_list'} | ${PendingListContainer.Provider}
     ${'entry'}   | ${'entry_list'}   | ${EntryListContainer.Provider}
     ${'movie'}   | ${'movie_list'}   | ${MovieListContainer.Provider}
+    ${'series'}  | ${'series_list'}  | ${SeriesListContainer.Provider}
   `('$name', ({ prefix, Provider }) => {
     const wrapper: FC<{ children?: React.ReactNode }> = ({ children }) => (
       <BaseProviders>

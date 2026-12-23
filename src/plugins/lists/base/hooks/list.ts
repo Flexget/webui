@@ -37,12 +37,13 @@ const listReducer: Reducer<State, Actions> = (state, act) => {
         lists: [...state.lists, act.payload],
         listId: act.payload.id,
       };
-    case Constants.REMOVE_LIST:
+    case Constants.REMOVE_LIST: {
+      const lists = state.lists.filter(item => item.id !== act.payload);
       return {
-        lists: state.lists.filter(item => item.id !== act.payload),
-        listId:
-          state.listId === act.payload ? state.lists.length && state.lists[0].id : state.listId,
+        lists,
+        listId: state.listId === act.payload ? lists.length && lists[0].id : state.listId,
       };
+    }
     case Constants.SELECT_LIST:
       return {
         ...state,

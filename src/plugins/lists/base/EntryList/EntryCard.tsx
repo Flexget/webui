@@ -71,7 +71,7 @@ const circleIconVisible = css`
 
 const EntryCard: FC<Props> = ({ entry, onInjectClick, onRemoveClick }) => {
   const [selectedIds, { selectEntry, unselectEntry }] = useEntryBulkSelect();
-  const { card = {} } = usePluginContainer();
+  const { card = {}, hideInject = false } = usePluginContainer();
   const { Actions, ActionsLeft } = card;
 
   const selected = selectedIds.has(entry.id);
@@ -107,11 +107,13 @@ const EntryCard: FC<Props> = ({ entry, onInjectClick, onRemoveClick }) => {
               <Delete />
             </IconButton>
           </Tooltip>
-          <Tooltip title="Inject" placement="top">
-            <IconButton aria-label="inject" onClick={onInjectClick}>
-              <Repeat />
-            </IconButton>
-          </Tooltip>
+          {!hideInject && (
+            <Tooltip title="Inject" placement="top">
+              <IconButton aria-label="inject" onClick={onInjectClick}>
+                <Repeat />
+              </IconButton>
+            </Tooltip>
+          )}
         </span>
       </CardActions>
     </Card>

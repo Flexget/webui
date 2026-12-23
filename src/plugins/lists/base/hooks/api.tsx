@@ -41,6 +41,7 @@ interface EntryFields {
 interface ListState<T extends Entry> {
   api: API;
   card?: Card<T>;
+  hideInject?: boolean;
   useMenuProps?: () => OverflowMenuProps[];
   sortByOptions: Option[];
   addEntryProps: EntryFields[];
