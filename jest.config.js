@@ -24,12 +24,17 @@ module.exports = {
   },
   transform: {
     // .js only for @faker-js/faker v10, which is ESM-only (see transformIgnorePatterns)
-    '^.+\\.[jt]sx?$': ['ts-jest', { tsconfig: 'tsconfig.jest.json', diagnostics: { warnOnly: true } }],
+    '^.+\\.[jt]sx?$': [
+      'ts-jest',
+      { tsconfig: 'tsconfig.jest.json', diagnostics: { warnOnly: true } },
+    ],
   },
   transformIgnorePatterns: ['/node_modules/(?!@faker-js/)'],
   moduleFileExtensions: ['js', 'jsx', 'ts', 'tsx'],
   moduleDirectories: ['node_modules', 'src'],
   moduleNameMapper: {
+    // jsdom selects YAML's browser ESM export; Jest needs its CommonJS entry.
+    '^yaml$': require.resolve('yaml'),
     '\\.css$': 'identity-obj-proxy',
     '\\.(gif|ttf|eot|svg|png)$': '<rootDir>/src/__mocks__/fileMock.ts',
     '^@monaco-editor/react$': '<rootDir>/src/__mocks__/monacoEditor.tsx',
