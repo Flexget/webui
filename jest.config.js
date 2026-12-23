@@ -1,3 +1,5 @@
+const cfg = require('./package.json');
+
 module.exports = {
   collectCoverageFrom: [
     'src/**/*.{ts,tsx}',
@@ -20,7 +22,7 @@ module.exports = {
   },
   globals: {
     __DEV__: false,
-    __VERSION__: '2.0.28',
+    __VERSION__: cfg.version,
   },
   transform: {
     // .js only for @faker-js/faker v10, which is ESM-only (see transformIgnorePatterns)
