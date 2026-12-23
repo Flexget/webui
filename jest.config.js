@@ -35,6 +35,8 @@ module.exports = {
     '^@monaco-editor/react$': '<rootDir>/src/__mocks__/monacoEditor.tsx',
     '^monaco-editor(/.*)?$': '<rootDir>/src/__mocks__/monaco-editor.ts',
     '^monaco-yaml$': '<rootDir>/src/__mocks__/monacoYaml.ts',
+    // not reachable through the package's `exports`
+    '^monaco-themes/themes/(.*)$': '<rootDir>/node_modules/monaco-themes/themes/$1',
   },
   snapshotSerializers: ['@emotion/jest/serializer'],
   setupFiles: ['<rootDir>/src/utils/tests/setupFiles.ts'],

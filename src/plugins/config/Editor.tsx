@@ -4,6 +4,7 @@ import { useTheme, PaletteMode } from '@mui/material';
 import { css } from '@emotion/react';
 import MonacoEditor, { loader, useMonaco } from '@monaco-editor/react';
 import * as monaco from 'monaco-editor/esm/vs/editor/editor.api';
+import { createWebWorker } from 'monaco-editor/esm/vs/internal/common/workers';
 import { configureMonacoYaml } from 'monaco-yaml';
 import lightEditorTheme from 'monaco-themes/themes/Tomorrow.json';
 import darkEditorTheme from 'monaco-themes/themes/Oceanic Next.json';
@@ -57,7 +58,14 @@ const Editor: FC<Props> = ({ name, schemas }) => {
 
   useEffect(() => {
     if (!monacoInstance) return;
-    const { dispose } = configureMonacoYaml(monacoInstance, {
+    // monaco-yaml still calls createWebWorker with a label, but current
+    // monaco.editor.createWebWorker only takes a ready-made worker. This is
+    // monaco's own helper that turns a label into one.
+    const yamlMonaco = {
+      ...monacoInstance,
+      editor: { ...monacoInstance.editor, createWebWorker },
+    };
+    const { dispose } = configureMonacoYaml(yamlMonaco, {
       validate: true,
       schemas: schemas?.filter((s): s is Required<typeof s> => !!s.fileMatch),
       enableSchemaRequest: true,

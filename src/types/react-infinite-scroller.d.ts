@@ -16,6 +16,8 @@ declare module 'react-infinite-scroller' {
   export default class InfiniteScroll extends React.Component<InfiniteScrollProps> {
     pageLoaded: number;
 
+    scrollComponent: HTMLElement | null;
+
     getParentElement(elem?: HTMLElement | null): HTMLElement | undefined | null;
   }
 }

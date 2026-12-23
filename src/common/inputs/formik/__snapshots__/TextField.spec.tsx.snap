@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`common/TextField renders correctly 1`] = `
 .emotion-0 {
@@ -204,42 +204,36 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-2:focus::-ms-input-p
   transition: width 150ms cubic-bezier(0.0, 0, 0.2, 1) 0ms;
 }
 
-<div
-  className="MuiFormControl-root MuiTextField-root emotion-0"
->
+<div>
   <div
-    className="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl emotion-1"
-    onClick={[Function]}
+    class="MuiFormControl-root MuiTextField-root emotion-0"
   >
-    <input
-      aria-invalid={false}
-      autoFocus={false}
-      className="MuiInputBase-input MuiOutlinedInput-input emotion-2"
-      disabled={false}
-      id=":r1:"
-      name="field"
-      onAnimationStart={[Function]}
-      onBlur={[Function]}
-      onChange={[Function]}
-      onFocus={[Function]}
-      required={false}
-      type="text"
-      value=""
-    />
-    <fieldset
-      aria-hidden={true}
-      className="MuiOutlinedInput-notchedOutline emotion-3"
+    <div
+      class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl emotion-1"
     >
-      <legend
-        className="emotion-4"
+      <input
+        aria-invalid="false"
+        class="MuiInputBase-input MuiOutlinedInput-input emotion-2"
+        id="_r_1_"
+        name="field"
+        type="text"
+        value=""
+      />
+      <fieldset
+        aria-hidden="true"
+        class="MuiOutlinedInput-notchedOutline emotion-3"
       >
-        <span
-          className="notranslate"
+        <legend
+          class="emotion-4"
         >
-          ​
-        </span>
-      </legend>
-    </fieldset>
+          <span
+            class="notranslate"
+          >
+            ​
+          </span>
+        </legend>
+      </fieldset>
+    </div>
   </div>
 </div>
 `;

@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`pages/splash renders correctly 1`] = `
 @keyframes animation-0 {
@@ -163,27 +163,29 @@ exports[`pages/splash renders correctly 1`] = `
 }
 
 <div>
-  <div
-    className="emotion-0"
-  />
-  <div
-    className="emotion-1"
-  >
+  <div>
     <div
-      className="emotion-2"
+      class="emotion-0"
     />
     <div
-      className="emotion-3"
-    />
-    <div
-      className="emotion-4"
-    />
-    <div
-      className="emotion-5"
-    />
-    <div
-      className="emotion-6"
-    />
+      class="emotion-1"
+    >
+      <div
+        class="emotion-2"
+      />
+      <div
+        class="emotion-3"
+      />
+      <div
+        class="emotion-4"
+      />
+      <div
+        class="emotion-5"
+      />
+      <div
+        class="emotion-6"
+      />
+    </div>
   </div>
 </div>
 `;

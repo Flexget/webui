@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, ComponentType } from 'react';
+import { useState, useEffect, useCallback, ComponentType, ReactElement } from 'react';
 import { createContainer, useContainer } from 'unstated-next';
 import { OverflowMenuProps } from './OverflowMenu';
 
@@ -12,7 +12,7 @@ export interface ContextualProps {
   menuItems?: OverflowMenuProps[];
   title?: string;
   onClose?: () => void;
-  content?: JSX.Element;
+  content?: ReactElement;
   icon?: AppBarIcon;
 }
 
@@ -20,7 +20,7 @@ const defaultTitle = 'Flexget Manager';
 
 export const AppBarContainer = createContainer(() => {
   const [title, setTitle] = useState(defaultTitle);
-  const [content, setContent] = useState<JSX.Element>();
+  const [content, setContent] = useState<ReactElement>();
   const [menuProps, setMenuProps] = useState<OverflowMenuProps[]>();
   const [contextualProps, setContextualProps] = useState<ContextualProps>();
   const [contextualMode, setContextual] = useState(false);
@@ -41,7 +41,7 @@ export const useInjectPageTitle = (title: string) => {
   }, [setTitle, title]);
 };
 
-export const useInjectContent = (content: JSX.Element) => {
+export const useInjectContent = (content: ReactElement) => {
   const [, { setContent }] = useContainer(AppBarContainer);
 
   useEffect(() => {

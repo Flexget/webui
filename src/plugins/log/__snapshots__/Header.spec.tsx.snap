@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`plugins/log/Header renders correctly 1`] = `
 .emotion-0 {
@@ -449,120 +449,115 @@ label[data-shrink=false]+.MuiInputBase-formControl .emotion-9:focus::-ms-input-p
   font-size: 2.4rem;
 }
 
-<div
-  className="emotion-0"
->
-  <div>
-    <h6
-      className="MuiTypography-root MuiTypography-h6 emotion-1"
-    >
-      Server Log
-    </h6>
-    <h6
-      className="MuiTypography-root MuiTypography-subtitle1 emotion-2"
-    >
-      Streaming
-    </h6>
-  </div>
+.emotion-15 {
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: inherit;
+}
+
+<div>
   <div
-    className="emotion-3"
-  />
-  <div
-    className="emotion-4"
+    class="emotion-0"
   >
-    <svg
-      aria-hidden={true}
-      className="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-5"
-      data-testid="FilterListIcon"
-      focusable="false"
-      viewBox="0 0 24 24"
-    >
-      <path
-        d="M10 18h4v-2h-4zM3 6v2h18V6zm3 7h12v-2H6z"
-      />
-    </svg>
-    <div
-      className="MuiFormControl-root MuiTextField-root emotion-6"
-    >
-      <label
-        className="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined emotion-7"
-        data-shrink={false}
-        htmlFor="query"
-        id="query-label"
+    <div>
+      <h6
+        class="MuiTypography-root MuiTypography-h6 emotion-1"
       >
-        Filter
-      </label>
-      <div
-        className="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall emotion-8"
-        onClick={[Function]}
+        Server Log
+      </h6>
+      <h6
+        class="MuiTypography-root MuiTypography-subtitle1 emotion-2"
       >
-        <input
-          aria-describedby="query-helper-text"
-          aria-invalid={false}
-          autoFocus={false}
-          className="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall emotion-9"
-          disabled={false}
-          id="query"
-          name="query"
-          onAnimationStart={[Function]}
-          onBlur={[Function]}
-          onChange={[Function]}
-          onFocus={[Function]}
-          required={false}
-          type="text"
-          value=""
-        />
-        <fieldset
-          aria-hidden={true}
-          className="MuiOutlinedInput-notchedOutline emotion-10"
-        >
-          <legend
-            className="emotion-11"
-          >
-            <span>
-              Filter
-            </span>
-          </legend>
-        </fieldset>
-      </div>
-      <p
-        className="MuiFormHelperText-root MuiFormHelperText-sizeSmall MuiFormHelperText-contained emotion-12"
-        id="query-helper-text"
-      >
-        Supports operators and, or, (), and "str"
-      </p>
+        Streaming
+      </h6>
     </div>
-    <button
-      className="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium emotion-13"
-      disabled={false}
-      onBlur={[Function]}
-      onClick={[Function]}
-      onContextMenu={[Function]}
-      onDragLeave={[Function]}
-      onFocus={[Function]}
-      onKeyDown={[Function]}
-      onKeyUp={[Function]}
-      onMouseDown={[Function]}
-      onMouseLeave={[Function]}
-      onMouseUp={[Function]}
-      onTouchEnd={[Function]}
-      onTouchMove={[Function]}
-      onTouchStart={[Function]}
-      tabIndex={0}
-      type="button"
+    <div
+      class="emotion-3"
+    />
+    <div
+      class="emotion-4"
     >
       <svg
-        aria-hidden={true}
-        className="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-14"
-        data-testid="MoreVertIcon"
+        aria-hidden="true"
+        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-5"
+        data-testid="FilterListIcon"
         focusable="false"
         viewBox="0 0 24 24"
       >
         <path
-          d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
+          d="M10 18h4v-2h-4zM3 6v2h18V6zm3 7h12v-2H6z"
         />
       </svg>
-    </button>
+      <div
+        class="MuiFormControl-root MuiTextField-root emotion-6"
+      >
+        <label
+          class="MuiFormLabel-root MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined MuiFormLabel-colorPrimary MuiInputLabel-root MuiInputLabel-formControl MuiInputLabel-animated MuiInputLabel-sizeSmall MuiInputLabel-outlined emotion-7"
+          data-shrink="false"
+          for="query"
+          id="query-label"
+        >
+          Filter
+        </label>
+        <div
+          class="MuiInputBase-root MuiOutlinedInput-root MuiInputBase-colorPrimary MuiInputBase-formControl MuiInputBase-sizeSmall emotion-8"
+        >
+          <input
+            aria-describedby="query-helper-text"
+            aria-invalid="false"
+            class="MuiInputBase-input MuiOutlinedInput-input MuiInputBase-inputSizeSmall emotion-9"
+            id="query"
+            name="query"
+            type="text"
+            value=""
+          />
+          <fieldset
+            aria-hidden="true"
+            class="MuiOutlinedInput-notchedOutline emotion-10"
+          >
+            <legend
+              class="emotion-11"
+            >
+              <span>
+                Filter
+              </span>
+            </legend>
+          </fieldset>
+        </div>
+        <p
+          class="MuiFormHelperText-root MuiFormHelperText-sizeSmall MuiFormHelperText-contained emotion-12"
+          id="query-helper-text"
+        >
+          Supports operators and, or, (), and "str"
+        </p>
+      </div>
+      <button
+        class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium emotion-13"
+        tabindex="0"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-14"
+          data-testid="MoreVertIcon"
+          focusable="false"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2m0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2m0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2"
+          />
+        </svg>
+        <span
+          class="MuiTouchRipple-root emotion-15"
+        />
+      </button>
+    </div>
   </div>
 </div>
 `;

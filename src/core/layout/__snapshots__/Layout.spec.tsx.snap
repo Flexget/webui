@@ -1,4 +1,4 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`common/layout renders correctly 1`] = `
 .emotion-0 {
@@ -378,262 +378,201 @@ exports[`common/layout renders correctly 1`] = `
   }
 }
 
-<div
-  className="emotion-0"
->
-  <aside
-    className="emotion-1"
+<div>
+  <div
+    class="emotion-0"
   >
-    <div
-      className="MuiDrawer-root MuiDrawer-docked emotion-2"
+    <aside
+      class="emotion-1"
     >
       <div
-        className="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 MuiDrawer-paper MuiDrawer-paperAnchorLeft MuiDrawer-paperAnchorDockedLeft emotion-3"
+        class="MuiDrawer-root MuiDrawer-docked emotion-2"
       >
         <div
-          className="emotion-4"
+          class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation0 MuiDrawer-paper MuiDrawer-paperAnchorLeft MuiDrawer-paperAnchorDockedLeft emotion-3"
         >
-          <a
-            data-discover="true"
-            href="/"
-            onClick={[Function]}
+          <div
+            class="emotion-4"
           >
-            <div
-              className="emotion-5"
-            />
-          </a>
-          <button
-            aria-label="Manage"
-            aria-labelledby={null}
-            className="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-sizeMedium emotion-6"
-            data-mui-internal-clone-element={true}
-            disabled={false}
-            onBlur={[Function]}
-            onClick={[Function]}
-            onContextMenu={[Function]}
-            onDragLeave={[Function]}
-            onFocus={[Function]}
-            onKeyDown={[Function]}
-            onKeyUp={[Function]}
-            onMouseDown={[Function]}
-            onMouseLeave={[Function]}
-            onMouseOver={[Function]}
-            onMouseUp={[Function]}
-            onTouchEnd={[Function]}
-            onTouchMove={[Function]}
-            onTouchStart={[Function]}
-            tabIndex={0}
-            type="button"
-          >
-            <svg
-              aria-hidden={true}
-              className="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-7"
-              data-testid="SettingsIcon"
-              focusable="false"
-              viewBox="0 0 24 24"
+            <a
+              data-discover="true"
+              href="/"
             >
-              <path
-                d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6"
+              <div
+                class="emotion-5"
               />
-            </svg>
-            <span
-              className="MuiTouchRipple-root emotion-8"
-            />
-          </button>
-        </div>
-        <div
-          className="emotion-9"
-        >
-          <nav
-            className="MuiList-root MuiList-padding emotion-10"
-          />
-          <div>
-            <hr
-              className="MuiDivider-root MuiDivider-fullWidth emotion-11"
-            />
-            <div
-              className="emotion-12"
+            </a>
+            <button
+              aria-label="Manage"
+              class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-sizeMedium emotion-6"
+              data-mui-internal-clone-element="true"
+              tabindex="0"
+              type="button"
             >
-              <p
-                className="MuiTypography-root MuiTypography-body1 emotion-13"
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-7"
+                data-testid="SettingsIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
               >
-                Version Info
-              </p>
-              <p
-                className="MuiTypography-root MuiTypography-body1 emotion-13"
+                <path
+                  d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6"
+                />
+              </svg>
+              <span
+                class="MuiTouchRipple-root emotion-8"
+              />
+            </button>
+          </div>
+          <div
+            class="emotion-9"
+          >
+            <nav
+              class="MuiList-root MuiList-padding emotion-10"
+            />
+            <div>
+              <hr
+                class="MuiDivider-root MuiDivider-fullWidth emotion-11"
+              />
+              <div
+                class="emotion-12"
               >
-                Flexget: 2.10.60 
-              </p>
-              <p
-                className="MuiTypography-root MuiTypography-body1 emotion-13"
-              >
-                Web UI: 2.0.28
-              </p>
-              <p
-                className="MuiTypography-root MuiTypography-body1 emotion-13"
-              >
-                API: 1.1.2
-              </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 emotion-13"
+                >
+                  Version Info
+                </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 emotion-13"
+                >
+                  Flexget: 2.10.60 
+                </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 emotion-13"
+                >
+                  Web UI: 2.0.28
+                </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 emotion-13"
+                >
+                  API: 1.1.2
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </aside>
-  <header
-    className="emotion-17"
-  >
+    </aside>
     <header
-      className="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorInherit MuiAppBar-positionStatic emotion-18"
+      class="emotion-17"
     >
-      <div
-        className="MuiToolbar-root MuiToolbar-gutters MuiToolbar-regular emotion-19"
+      <header
+        class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorInherit MuiAppBar-positionStatic emotion-18"
       >
-        <button
-          aria-label="toggle sidebar"
-          className="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-sizeMedium emotion-6"
-          disabled={false}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onContextMenu={[Function]}
-          onDragLeave={[Function]}
-          onFocus={[Function]}
-          onKeyDown={[Function]}
-          onKeyUp={[Function]}
-          onMouseDown={[Function]}
-          onMouseLeave={[Function]}
-          onMouseUp={[Function]}
-          onTouchEnd={[Function]}
-          onTouchMove={[Function]}
-          onTouchStart={[Function]}
-          tabIndex={0}
-          type="button"
-        >
-          <span
-            className="MuiSpeedDialIcon-root emotion-21"
-          >
-            <svg
-              aria-hidden={true}
-              className="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSpeedDialIcon-openIcon emotion-7"
-              data-testid="ClearIcon"
-              focusable="false"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
-              />
-            </svg>
-            <svg
-              aria-hidden={true}
-              className="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSpeedDialIcon-icon emotion-7"
-              data-testid="MenuIcon"
-              focusable="false"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"
-              />
-            </svg>
-          </span>
-          <span
-            className="MuiTouchRipple-root emotion-8"
-          />
-        </button>
-        <h6
-          className="MuiTypography-root MuiTypography-h6 MuiTypography-noWrap emotion-25"
-        >
-          Flexget Manager
-        </h6>
         <div
-          className="emotion-26"
-        />
-        <button
-          aria-label="toggle mode"
-          aria-labelledby={null}
-          className="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-sizeMedium emotion-6"
-          data-mui-internal-clone-element={true}
-          disabled={false}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onContextMenu={[Function]}
-          onDragLeave={[Function]}
-          onFocus={[Function]}
-          onKeyDown={[Function]}
-          onKeyUp={[Function]}
-          onMouseDown={[Function]}
-          onMouseLeave={[Function]}
-          onMouseOver={[Function]}
-          onMouseUp={[Function]}
-          onTouchEnd={[Function]}
-          onTouchMove={[Function]}
-          onTouchStart={[Function]}
-          tabIndex={0}
-          type="button"
+          class="MuiToolbar-root MuiToolbar-gutters MuiToolbar-regular emotion-19"
         >
-          <svg
-            aria-hidden={true}
-            className="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-7"
-            data-testid="EmojiObjectsIcon"
-            focusable="false"
-            viewBox="0 0 24 24"
+          <button
+            aria-label="toggle sidebar"
+            class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-sizeMedium emotion-6"
+            tabindex="0"
+            type="button"
           >
-            <path
-              d="M12 3c-.46 0-.93.04-1.4.14-2.76.53-4.96 2.76-5.48 5.52-.48 2.61.48 5.01 2.22 6.56.43.38.66.91.66 1.47V19c0 1.1.9 2 2 2h.28c.35.6.98 1 1.72 1s1.38-.4 1.72-1H14c1.1 0 2-.9 2-2v-2.31c0-.55.22-1.09.64-1.46C18.09 13.95 19 12.08 19 10c0-3.87-3.13-7-7-7m2 16h-4v-1h4zm0-2h-4v-1h4zm-1.5-5.59V14h-1v-2.59L9.67 9.59l.71-.71L12 10.5l1.62-1.62.71.71z"
+            <span
+              class="MuiSpeedDialIcon-root emotion-21"
+            >
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSpeedDialIcon-openIcon emotion-7"
+                data-testid="ClearIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+                />
+              </svg>
+              <svg
+                aria-hidden="true"
+                class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiSpeedDialIcon-icon emotion-7"
+                data-testid="MenuIcon"
+                focusable="false"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M3 18h18v-2H3zm0-5h18v-2H3zm0-7v2h18V6z"
+                />
+              </svg>
+            </span>
+            <span
+              class="MuiTouchRipple-root emotion-8"
             />
-          </svg>
-          <span
-            className="MuiTouchRipple-root emotion-8"
-          />
-        </button>
-        <button
-          aria-label="more info"
-          aria-labelledby={null}
-          className="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-sizeMedium emotion-6"
-          data-mui-internal-clone-element={true}
-          disabled={false}
-          onBlur={[Function]}
-          onClick={[Function]}
-          onContextMenu={[Function]}
-          onDragLeave={[Function]}
-          onFocus={[Function]}
-          onKeyDown={[Function]}
-          onKeyUp={[Function]}
-          onMouseDown={[Function]}
-          onMouseLeave={[Function]}
-          onMouseOver={[Function]}
-          onMouseUp={[Function]}
-          onTouchEnd={[Function]}
-          onTouchMove={[Function]}
-          onTouchStart={[Function]}
-          tabIndex={0}
-          type="button"
-        >
-          <svg
-            aria-hidden={true}
-            className="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-7"
-            data-testid="HelpIcon"
-            focusable="false"
-            viewBox="0 0 24 24"
+          </button>
+          <h6
+            class="MuiTypography-root MuiTypography-h6 MuiTypography-noWrap emotion-25"
           >
-            <path
-              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 17h-2v-2h2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25"
-            />
-          </svg>
-          <span
-            className="MuiTouchRipple-root emotion-8"
+            Flexget Manager
+          </h6>
+          <div
+            class="emotion-26"
           />
-        </button>
-      </div>
+          <button
+            aria-label="toggle mode"
+            class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-sizeMedium emotion-6"
+            data-mui-internal-clone-element="true"
+            tabindex="0"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-7"
+              data-testid="EmojiObjectsIcon"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 3c-.46 0-.93.04-1.4.14-2.76.53-4.96 2.76-5.48 5.52-.48 2.61.48 5.01 2.22 6.56.43.38.66.91.66 1.47V19c0 1.1.9 2 2 2h.28c.35.6.98 1 1.72 1s1.38-.4 1.72-1H14c1.1 0 2-.9 2-2v-2.31c0-.55.22-1.09.64-1.46C18.09 13.95 19 12.08 19 10c0-3.87-3.13-7-7-7m2 16h-4v-1h4zm0-2h-4v-1h4zm-1.5-5.59V14h-1v-2.59L9.67 9.59l.71-.71L12 10.5l1.62-1.62.71.71z"
+              />
+            </svg>
+            <span
+              class="MuiTouchRipple-root emotion-8"
+            />
+          </button>
+          <button
+            aria-label="more info"
+            class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-sizeMedium emotion-6"
+            data-mui-internal-clone-element="true"
+            tabindex="0"
+            type="button"
+          >
+            <svg
+              aria-hidden="true"
+              class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium emotion-7"
+              data-testid="HelpIcon"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m1 17h-2v-2h2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25"
+              />
+            </svg>
+            <span
+              class="MuiTouchRipple-root emotion-8"
+            />
+          </button>
+        </div>
+      </header>
     </header>
-  </header>
-  <main
-    className="emotion-33"
-  >
-    <section
-      className="emotion-34"
+    <main
+      class="emotion-33"
     >
-      <div />
-    </section>
-  </main>
+      <section
+        class="emotion-34"
+      >
+        <div />
+      </section>
+    </main>
+  </div>
 </div>
 `;
