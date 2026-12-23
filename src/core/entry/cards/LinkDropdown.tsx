@@ -15,6 +15,8 @@ const LinkDropdown: FC<Props> = ({ options }) => {
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement>();
 
   const handleClick = useCallback((event: React.MouseEvent<HTMLButtonElement>) => {
+    // The card can be a link: without both of these the browser follows it, reloading the app
+    event.preventDefault();
     event.stopPropagation();
     setAnchorEl(event.currentTarget);
   }, []);
@@ -28,7 +30,7 @@ const LinkDropdown: FC<Props> = ({ options }) => {
       <IconButton edge="end" onClick={handleClick}>
         <MoreVert />
       </IconButton>
-      <Menu anchorEl={anchorEl} open={!!anchorEl} onClose={handleClose}>
+      <Menu anchorEl={anchorEl} open={!!anchorEl} onClose={handleClose} onClick={handleMenuClick}>
         {options.map(
           ({ label, url }) =>
             !!url && (
@@ -38,7 +40,6 @@ const LinkDropdown: FC<Props> = ({ options }) => {
                 href={url}
                 target="_blank"
                 rel="noreferrer noopener"
-                onClick={handleMenuClick}
               >
                 {label}
               </MenuItem>
