@@ -26,7 +26,9 @@ const phaseDescriptions = {
 };
 
 const getDescription = (phase?: string) =>
-  phase && phase in phaseDescriptions ? phaseDescriptions[phase] : 'Processing';
+  phase && phase in phaseDescriptions
+    ? phaseDescriptions[phase as keyof typeof phaseDescriptions]
+    : 'Processing';
 
 const executeWrapper = (theme: Theme) => css`
   display: flex;

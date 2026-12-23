@@ -2,11 +2,21 @@
   "compilerOptions": {
     "pretty": true,
     "outDir": "./dist/",
+    "rootDir": "./src",
     "strictNullChecks": true,
     "target": "esnext",
     "module": "esnext",
-    "baseUrl": "./src",
-    "moduleResolution": "node",
+    "paths": {
+      "monaco-editor/esm/*": [
+        "./node_modules/monaco-editor/esm/*"
+      ],
+      "monaco-themes/themes/*": [
+        "./node_modules/monaco-themes/themes/*"
+      ],
+      "*": [
+        "./src/*"
+      ]
+    },
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "jsx": "react-jsx",

@@ -10,7 +10,7 @@ type Props<Multiple extends boolean | undefined = undefined, T = any> = Omit<
   InputProps: TextFieldProps;
 };
 
-const Autocomplete = ({ name, InputProps, multiple, ...props }: Props<typeof multiple>) => {
+const Autocomplete = ({ name, InputProps, multiple, ...props }: Props<boolean | undefined>) => {
   const [field, { touched, error }, { setValue }] = useField(name);
 
   const handleChange = useCallback((_: React.SyntheticEvent, value: unknown) => setValue(value), [setValue]);

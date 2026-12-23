@@ -43,12 +43,12 @@ export const EntryListContainer = createPluginContainer(() => {
         useRemove: (listId?: number) => useFlexgetAPI(`/entry_list/${listId}`, Method.Delete),
       },
       entry: {
-        useGet: (listId: number, query: string) =>
+        useGet: (listId: number | undefined, query: string) =>
           useFlexgetAPI(`/entry_list/${listId}/entries?${query}`),
         useAdd: (listId?: number) => useFlexgetAPI(`/entry_list/${listId}/entries`, Method.Post),
-        useRemove: (listId: number, entryId: number) =>
+        useRemove: (listId: number | undefined, entryId: number | undefined) =>
           useFlexgetAPI(`/entry_list/${listId}/entries/${entryId}`, Method.Delete),
-        useRemoveBulk: (listId: number) =>
+        useRemoveBulk: (listId: number | undefined) =>
           useFlexgetAPI(`/entry_list/${listId}/entries/batch`, Method.Delete),
       },
     },

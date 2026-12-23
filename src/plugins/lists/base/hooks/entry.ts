@@ -72,7 +72,7 @@ const entryReducer: Reducer<State, Actions> = (state, act) => {
         }),
       };
     case Constants.UPDATE_ENTRIES: {
-      const entryMap = act.payload.reduce(
+      const entryMap = act.payload.reduce<Record<number, Entry>>(
         (obj, entry) => ({
           ...obj,
           [entry.id]: entry,
