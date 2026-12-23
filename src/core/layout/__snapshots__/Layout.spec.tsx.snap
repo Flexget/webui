@@ -444,7 +444,7 @@ exports[`common/layout renders correctly 1`] = `
                 <p
                   class="MuiTypography-root MuiTypography-body1 emotion-12"
                 >
-                  Web UI: 2.0.28
+                  Web UI: 2.0.30.dev
                 </p>
                 <p
                   class="MuiTypography-root MuiTypography-body1 emotion-12"
