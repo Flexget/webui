@@ -3,7 +3,8 @@ import { Typography } from '@mui/material';
 import { useFlexgetAPI, APIRequest, RequestState } from 'core/api';
 import { TVDBFields, TVMazeFields, TraktFields } from 'core/entry/fields/series';
 import { Method } from 'utils/fetch';
-import { SortBy, SeriesListItem } from './types';
+import { AddSeriesValues, SortBy, SeriesListItem } from './types';
+import SeriesNameField from './SeriesNameField';
 import { createPluginContainer } from '../base/hooks/api';
 
 const seriesToEntry = (series: SeriesListItem): SeriesListItem => {
@@ -59,10 +60,19 @@ const useAddSeries = (listId?: number): [RequestState, APIRequest<SeriesListItem
     Method.Post,
   );
 
-  // The API rejects empty values, so fields left blank have to be omitted
   const addSeries = useCallback(
-    (body: unknown) =>
-      request(Object.fromEntries(Object.entries(body ?? {}).filter(([, value]) => value !== ''))),
+    (body: unknown) => {
+      const { seriesName, seriesYear, picked } = body as AddSeriesValues;
+      // The picked series is not what is being added, if its name or year was edited afterwards
+      const isPicked = picked?.title === seriesName && (!picked.year || picked.year === seriesYear);
+
+      return request({
+        seriesName,
+        // The API rejects empty values, so fields left blank have to be omitted
+        ...(seriesYear !== '' && { seriesYear }),
+        ...(isPicked && { seriesIdentifiers: picked.seriesIdentifiers }),
+      });
+    },
     [request],
   );
 
@@ -106,6 +116,7 @@ export const SeriesListContainer = createPluginContainer<SeriesListItem>(() => {
         {
           label: 'Series Name',
           name: 'seriesName',
+          Field: SeriesNameField,
         },
         {
           label: 'Series Year',

@@ -3,6 +3,7 @@ import { RequestState, APIRequest } from 'core/api';
 import { ContainerProviderProps } from 'unstated-next';
 import { OverflowMenuProps } from 'core/layout/AppBar/OverflowMenu';
 import { Option } from 'common/inputs/SelectField';
+import { Props as TextFieldProps } from 'common/inputs/formik/TextField';
 import { List, Entry } from '../types';
 
 interface ListAPI {
@@ -36,6 +37,7 @@ interface EntryFields {
   label: string;
   name: string;
   type?: string;
+  Field?: ComponentType<TextFieldProps>;
 }
 
 interface ListState<T extends Entry> {

@@ -44,6 +44,7 @@ describe('plugins/lists/series', () => {
       .get('glob:/api/tvdb/series/*', 404)
       .get('glob:/api/trakt/series/?*', 404)
       .get('glob:/api/tvmaze/series/*', 404)
+      .get('glob:/api/series_list/lookup/?*', [])
       .get('/api/tasks', [])
       .catch();
   });
@@ -116,6 +117,79 @@ describe('plugins/lists/series', () => {
 
       await add('Lost');
       expect(await screen.findByText('series already exists')).toBeInTheDocument();
+    });
+  });
+
+  describe('suggestions', () => {
+    const url = '/api/series_list/1/series';
+    const lookup = 'glob:/api/series_list/lookup/?*';
+    const suggestions = [
+      ['Castle', 2009, { trakt_show_id: 1410, tvdb_id: 83462 }],
+      ['Castle', 2003, { trakt_show_id: 2, tvdb_id: 82607 }],
+    ].map(([title, year, ids]) => ({
+      provider: 'trakt',
+      title,
+      year,
+      series_identifiers: ids,
+    }));
+
+    const openDialog = async () => {
+      fetchMock.post(url, { status: 201, body: makeSeries(4, 'Castle', 2003) });
+      renderWithWrapper(<TestSeriesList />);
+      await screen.findByText('Castle (2009)');
+      fireEvent.click(screen.getByLabelText('Add'));
+      const dialog = within(await screen.findByRole('dialog'));
+      const name = dialog.getByRole('combobox', { name: 'Series Name' });
+      fireEvent.change(name, { target: { value: 'castl' } });
+      return { dialog, name };
+    };
+
+    const pick = async () => {
+      fetchMock.get(lookup, suggestions, { overwriteRoutes: true });
+      const result = await openDialog();
+      fireEvent.click(await screen.findByRole('option', { name: /Castle \(2003\)/ }));
+      return result;
+    };
+
+    const submit = async (dialog: Awaited<ReturnType<typeof openDialog>>['dialog']) => {
+      fireEvent.click(dialog.getByRole('button', { name: 'Add' }));
+      await waitFor(() => expect(fetchMock.called(url)).toBeTrue());
+      return JSON.parse(fetchMock.lastOptions(url)?.body as unknown as string);
+    };
+
+    it('should fill in the picked series and send its identifiers', async () => {
+      const { dialog, name } = await pick();
+
+      expect(name).toHaveValue('Castle');
+      expect(dialog.getByLabelText('Series Year')).toHaveValue(2003);
+      expect(fetchMock.lastUrl(lookup)).toEndWith('?query=castl');
+      expect(await submit(dialog)).toEqual({
+        series_name: 'Castle',
+        series_year: 2003,
+        series_identifiers: { trakt_show_id: 2, tvdb_id: 82607 },
+      });
+      // Neither picking nor resetting the form after adding looks up the picked name
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      expect(fetchMock.calls(lookup)).toHaveLength(1);
+    });
+
+    it.each([
+      ['Series Name', 'Castles', { series_name: 'Castles', series_year: 2003 }],
+      ['Series Year', '2009', { series_name: 'Castle', series_year: 2009 }],
+    ])('should not send the identifiers after editing %s', async (label, value, expected) => {
+      const { dialog } = await pick();
+      const role = label === 'Series Name' ? 'combobox' : 'spinbutton';
+      fireEvent.change(dialog.getByRole(role, { name: label }), { target: { value } });
+
+      expect(await submit(dialog)).toEqual(expected);
+    });
+
+    it('should allow adding by name when the lookup fails', async () => {
+      fetchMock.get(lookup, 404, { overwriteRoutes: true });
+      const { dialog } = await openDialog();
+      await waitFor(() => expect(fetchMock.called(lookup)).toBeTrue());
+
+      expect(await submit(dialog)).toEqual({ series_name: 'castl' });
     });
   });
 

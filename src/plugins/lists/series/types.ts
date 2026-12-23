@@ -18,3 +18,16 @@ export interface SeriesListItem extends Entry {
   year: number | null;
   seriesIdentifiers: SeriesIdentifiers;
 }
+
+export interface SeriesSuggestion {
+  provider: string;
+  title: string;
+  year: number | null;
+  seriesIdentifiers: SeriesIdentifiers;
+}
+
+export interface AddSeriesValues {
+  seriesName: string;
+  seriesYear: number | '';
+  picked?: SeriesSuggestion;
+}

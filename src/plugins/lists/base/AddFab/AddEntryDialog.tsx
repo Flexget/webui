@@ -53,8 +53,8 @@ const AddEntryDialog: FC<Props> = ({ open = false, onClose }) => {
         <Form>
           <DialogContent css={dialogFields}>
             {error && <DialogContentText css={errorStyle}>{error.message}</DialogContentText>}
-            {addEntryProps.map(({ name, label, type }, index) => (
-              <TextField
+            {addEntryProps.map(({ name, label, type, Field = TextField }, index) => (
+              <Field
                 key={name}
                 id={name}
                 label={label}
