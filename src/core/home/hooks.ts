@@ -12,6 +12,7 @@ export const useGetHomeCards = () => {
           cardComponent
             ? [
                 {
+                  id: path,
                   path: component && path,
                   Component: cardComponent,
                   name: displayName,

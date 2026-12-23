@@ -13,7 +13,7 @@ const Home = () => {
       <Grid container spacing={3}>
         {cards.map(card => (
           <Grid
-            key={card.path}
+            key={card.id}
             size={{
               xs: 12,
               md: 6,
