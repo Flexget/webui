@@ -34,7 +34,7 @@ export const withIMDBFields = (e: RawMovieEntry) => ({
   [IMDBFields.Votes]: faker.number.int({ max: 100 }),
   [IMDBFields.Description]: faker.lorem.paragraph(),
   [IMDBFields.Url]: faker.internet.url(),
-  [IMDBFields.Runtime]: faker.number.int({ max: 150 }),
+  [IMDBFields.Runtime]: faker.number.int({ min: 1, max: 150 }),
   [IMDBFields.ID]: faker.word.sample(),
 });
 
@@ -46,7 +46,7 @@ export const withTraktFields = (e: RawMovieEntry) => ({
   [TraktFields.Description]: faker.lorem.paragraph(),
   [TraktFields.Url]: faker.internet.url(),
   [TraktFields.ID]: faker.word.sample(),
-  [TraktFields.Runtime]: faker.number.int({ max: 150 }),
+  [TraktFields.Runtime]: faker.number.int({ min: 1, max: 150 }),
 });
 
 export const withTMDBFields = (e: RawMovieEntry) => ({
@@ -54,7 +54,7 @@ export const withTMDBFields = (e: RawMovieEntry) => ({
   [TMDBFields.Genres]: faker.word.words().split(' '),
   [TMDBFields.Posters]: faker.image.url(),
   [TMDBFields.Backdrops]: faker.image.url(),
-  [TMDBFields.Runtime]: faker.number.int({ max: 150 }),
+  [TMDBFields.Runtime]: faker.number.int({ min: 1, max: 150 }),
   [TMDBFields.Rating]: faker.number.int({ max: 10 }),
   [TMDBFields.Votes]: faker.number.int({ max: 100 }),
   [TMDBFields.Url]: faker.internet.url(),
