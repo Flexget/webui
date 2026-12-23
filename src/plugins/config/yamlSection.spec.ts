@@ -130,6 +130,50 @@ ${section}:
     expect(YAML.parse(merged).tasks['other-task']).toEqual({ rss: 'http://example.com/other' });
   });
 
+  describe('comment above the next item', () => {
+    const next = '# Feed for B';
+    const configs = [
+      ['a comment', `tasks:\n  a:\n    rss: x\n    # own\n  ${next}\n  b:\n    rss: y\n`],
+      ['a blank line', `tasks:\n  a:\n    rss: x\n    # own\n\n  ${next}\n  b:\n    rss: y\n`],
+      [
+        'a commented out list item',
+        `tasks:\n  a:\n    regexp:\n      - x\n      # own\n\n  ${next}\n  b:\n    rss: y\n`,
+      ],
+    ];
+
+    it.each(configs)('stays with that item after %s', (_, config) => {
+      const path = ['tasks', 'a'];
+
+      expect(extractSection(config, path)).toContain('# own');
+      expect(extractSection(config, path)).not.toContain(next);
+      expect(mergeSection(config, path, extractSection(config, path))).toBe(config);
+      expect(mergeSection(config, path, 'rss: z\n')).toContain(`  ${next}\n  b:`);
+
+      const removed = removeSection(config, path);
+      expect(removed).toContain(`  ${next}\n  b:`);
+      expect(removed).not.toContain('# own');
+    });
+
+    it('stays with the next top level section', () => {
+      const config = `tasks:\n  a:\n    rss: x\n    # own\n\n${next}\ntemplates:\n  t: {}\n`;
+
+      expect(extractSection(config, ['tasks'])).not.toContain(next);
+      expect(removeSection(config, ['tasks', 'a'])).toContain(`${next}\ntemplates:`);
+    });
+
+    it('is kept at the end of the file', () => {
+      const config = `tasks:\n  a:\n    rss: x\n    # own\n  # end of tasks\n# end of file\n`;
+      const removed = removeSection(config, ['tasks', 'a']);
+
+      expect(removed).toContain('# end of tasks');
+      expect(removed).toContain('# end of file');
+    });
+  });
+
+  it('refuses to save a config with multiple documents', () => {
+    expect(() => removeSection('a: 1\n---\nb: 2\n', ['a'])).toThrow();
+  });
+
   it('adds a brand new item under an existing section', () => {
     const merged = mergeSection(fullYaml, ['tasks', 'new-task'], 'rss: http://example.com/new\n');
 
