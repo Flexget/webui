@@ -1,3 +1,4 @@
+const { fixupConfigRules, fixupPluginRules } = require('@eslint/compat');
 const tseslint = require('typescript-eslint');
 const react = require('eslint-plugin-react');
 const reactHooks = require('eslint-plugin-react-hooks');
@@ -17,8 +18,8 @@ module.exports = tseslint.config(
   ...tseslint.configs.recommended,
 
   // React (automatic JSX runtime via jsxImportSource: no React-in-scope rules)
-  react.configs.flat.recommended,
-  react.configs.flat['jsx-runtime'],
+  // fixup*: eslint-plugin-react and @emotion still use context APIs removed in ESLint 10
+  ...fixupConfigRules([react.configs.flat.recommended, react.configs.flat['jsx-runtime']]),
 
   // Prettier disables formatting rules that conflict with prettier
   prettier,
@@ -27,7 +28,7 @@ module.exports = tseslint.config(
     plugins: {
       import: importPlugin,
       'jsx-a11y': a11y,
-      '@emotion': emotion,
+      '@emotion': fixupPluginRules(emotion),
       'react-hooks': reactHooks,
     },
     languageOptions: {
