@@ -89,6 +89,7 @@ const StoredTitle: FC<{ entry: SeriesListItem }> = ({ entry }) => (
 export const SeriesListContainer = createPluginContainer<SeriesListItem>(() => {
   return {
     hideInject: true,
+    inlineAdd: true,
     card: { ActionsLeft: StoredTitle },
     sortByOptions: useMemo(
       () => [
@@ -119,7 +120,7 @@ export const SeriesListContainer = createPluginContainer<SeriesListItem>(() => {
           Field: SeriesNameField,
         },
         {
-          label: 'Series Year',
+          label: 'Year',
           name: 'seriesYear',
           type: 'number',
         },

@@ -87,13 +87,11 @@ describe('plugins/lists/series', () => {
     const add = async (name: string, year?: string) => {
       renderWithWrapper(<TestSeriesList />);
       await screen.findByText('Castle (2009)');
-      fireEvent.click(screen.getByLabelText('Add'));
-      const dialog = within(await screen.findByRole('dialog'));
-      fireEvent.change(dialog.getByLabelText('Series Name'), { target: { value: name } });
+      fireEvent.change(screen.getByLabelText('Series Name'), { target: { value: name } });
       if (year) {
-        fireEvent.change(dialog.getByLabelText('Series Year'), { target: { value: year } });
+        fireEvent.change(screen.getByLabelText('Year'), { target: { value: year } });
       }
-      fireEvent.click(dialog.getByRole('button', { name: 'Add' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Add' }));
       await waitFor(() => expect(fetchMock.called(url)).toBeTrue());
       return JSON.parse(fetchMock.lastOptions(url)?.body as unknown as string);
     };
@@ -117,6 +115,22 @@ describe('plugins/lists/series', () => {
 
       await add('Lost');
       expect(await screen.findByText('series already exists')).toBeInTheDocument();
+      expect(screen.getByLabelText('Series Name')).toHaveValue('Lost');
+
+      // It is not about the other list
+      fireEvent.click(screen.getByRole('tab', { name: 'List 2' }));
+      await waitFor(() =>
+        expect(screen.queryByText('series already exists')).not.toBeInTheDocument(),
+      );
+    });
+
+    it('should not allow adding without a name or a list', async () => {
+      fetchMock.get('/api/series_list', [], { overwriteRoutes: true });
+      renderWithWrapper(<TestSeriesList />);
+
+      expect(await screen.findByText(/There are no lists yet/)).toBeInTheDocument();
+      expect(screen.getByLabelText('Series Name')).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
     });
   });
 
@@ -133,63 +147,87 @@ describe('plugins/lists/series', () => {
       series_identifiers: ids,
     }));
 
-    const openDialog = async () => {
-      fetchMock.post(url, { status: 201, body: makeSeries(4, 'Castle', 2003) });
+    const typeName = async () => {
       renderWithWrapper(<TestSeriesList />);
       await screen.findByText('Castle (2009)');
-      fireEvent.click(screen.getByLabelText('Add'));
-      const dialog = within(await screen.findByRole('dialog'));
-      const name = dialog.getByRole('combobox', { name: 'Series Name' });
+      const name = screen.getByRole('combobox', { name: 'Series Name' });
       fireEvent.change(name, { target: { value: 'castl' } });
-      return { dialog, name };
+      return name;
     };
 
     const pick = async () => {
       fetchMock.get(lookup, suggestions, { overwriteRoutes: true });
-      const result = await openDialog();
+      const name = await typeName();
       fireEvent.click(await screen.findByRole('option', { name: /Castle \(2003\)/ }));
-      return result;
-    };
-
-    const submit = async (dialog: Awaited<ReturnType<typeof openDialog>>['dialog']) => {
-      fireEvent.click(dialog.getByRole('button', { name: 'Add' }));
       await waitFor(() => expect(fetchMock.called(url)).toBeTrue());
-      return JSON.parse(fetchMock.lastOptions(url)?.body as unknown as string);
+      return name;
     };
 
-    it('should fill in the picked series and send its identifiers', async () => {
-      const { dialog, name } = await pick();
+    const lastBody = () => JSON.parse(fetchMock.lastOptions(url)?.body as unknown as string);
 
-      expect(name).toHaveValue('Castle');
-      expect(dialog.getByLabelText('Series Year')).toHaveValue(2003);
-      expect(fetchMock.lastUrl(lookup)).toEndWith('?query=castl');
-      expect(await submit(dialog)).toEqual({
+    it('should add the picked series with its identifiers right away', async () => {
+      fetchMock.post(url, { status: 201, body: makeSeries(4, 'Castle', 2003) });
+      const name = await pick();
+
+      expect(lastBody()).toEqual({
         series_name: 'Castle',
         series_year: 2003,
         series_identifiers: { trakt_show_id: 2, tvdb_id: 82607 },
       });
-      // Neither picking nor resetting the form after adding looks up the picked name
-      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      expect(await screen.findByText('Castle (2003)')).toBeInTheDocument();
+      await waitFor(() => expect(name).toHaveValue(''));
+      expect(name).toHaveFocus();
+      expect(fetchMock.calls(url)).toHaveLength(1);
+      // The picked name itself is not looked up
       expect(fetchMock.calls(lookup)).toHaveLength(1);
+      expect(fetchMock.lastUrl(lookup)).toEndWith('?query=castl');
     });
 
     it.each([
       ['Series Name', 'Castles', { series_name: 'Castles', series_year: 2003 }],
-      ['Series Year', '2009', { series_name: 'Castle', series_year: 2009 }],
-    ])('should not send the identifiers after editing %s', async (label, value, expected) => {
-      const { dialog } = await pick();
-      const role = label === 'Series Name' ? 'combobox' : 'spinbutton';
-      fireEvent.change(dialog.getByRole(role, { name: label }), { target: { value } });
+      ['Year', '2009', { series_name: 'Castle', series_year: 2009 }],
+    ])(
+      'should not send the identifiers after a failure and editing %s',
+      async (label, value, expected) => {
+        fetchMock.post(url, { status: 409, body: { message: 'series already exists' } });
+        const name = await pick();
+        expect(await screen.findByText('series already exists')).toBeInTheDocument();
+        expect(name).toHaveValue('Castle');
+        expect(screen.getByRole('spinbutton', { name: 'Year' })).toHaveValue(2003);
 
-      expect(await submit(dialog)).toEqual(expected);
+        const role = label === 'Year' ? 'spinbutton' : 'combobox';
+        fireEvent.change(screen.getByRole(role, { name: label }), { target: { value } });
+        fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+
+        await waitFor(() => expect(fetchMock.calls(url)).toHaveLength(2));
+        expect(lastBody()).toEqual(expected);
+      },
+    );
+
+    it('should not show the previous suggestions while loading new ones', async () => {
+      fetchMock.get(lookup, suggestions, { overwriteRoutes: true });
+      const name = await typeName();
+      await screen.findByRole('option', { name: /Castle \(2003\)/ });
+
+      fetchMock.get(lookup, new Promise(() => {}), { overwriteRoutes: true });
+      fireEvent.change(name, { target: { value: 'severance' } });
+
+      // Right after typing, and when the lookup has started
+      expect(screen.queryByRole('option')).not.toBeInTheDocument();
+      await waitFor(() => expect(fetchMock.lastUrl(lookup)).toEndWith('?query=severance'));
+      expect(screen.getByText('Loading…')).toBeInTheDocument();
+      expect(screen.queryByRole('option')).not.toBeInTheDocument();
     });
 
     it('should allow adding by name when the lookup fails', async () => {
       fetchMock.get(lookup, 404, { overwriteRoutes: true });
-      const { dialog } = await openDialog();
+      fetchMock.post(url, { status: 201, body: makeSeries(4, 'castl', null) });
+      await typeName();
       await waitFor(() => expect(fetchMock.called(lookup)).toBeTrue());
+      fireEvent.click(screen.getByRole('button', { name: 'Add' }));
 
-      expect(await submit(dialog)).toEqual({ series_name: 'castl' });
+      await waitFor(() => expect(fetchMock.called(url)).toBeTrue());
+      expect(lastBody()).toEqual({ series_name: 'castl' });
     });
   });
 

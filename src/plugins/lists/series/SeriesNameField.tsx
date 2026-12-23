@@ -11,29 +11,39 @@ const LOOKUP_PATH = apiUrl('/series_list/lookup/');
 const toSuggestions = (suggestions: SeriesSuggestion[]) => suggestions;
 
 // Suggestions are optional: when the lookup fails, or the daemon does not have it, this is a plain text field
-const useSuggestions = (name: string, picked?: SeriesSuggestion) => {
-  const query = useDebounce(name.trim(), 300);
-  // The debounced query outlives the name when the form is reset
-  const isLongEnough = Math.min(name.trim().length, query.length) >= MIN_QUERY_LENGTH;
-  const enabled = isLongEnough && query !== picked?.title;
+const useSuggestions = (value: string, picked?: SeriesSuggestion) => {
+  const name = value.trim();
+  const query = useDebounce(name, 300);
+  const isSearchable = name.length >= MIN_QUERY_LENGTH && name !== picked?.title;
+  const isTyping = query !== name;
   const { entry, loading } = useCachedLookup<SeriesSuggestion[], SeriesSuggestion[]>(
     'series-list-lookup',
     LOOKUP_PATH,
     { query },
     toSuggestions,
-    enabled,
+    isSearchable && !isTyping,
   );
+  const isPending = isSearchable && (isTyping || loading);
 
-  return { options: enabled ? (entry ?? []) : [], loading };
+  // Never show suggestions for an earlier name, they would be easy to pick by accident
+  return { options: isSearchable && !isPending ? (entry ?? []) : [], loading: isPending };
 };
 
-const SeriesNameField: FC<TextFieldProps & { name: string }> = ({ id, name, ...props }) => {
-  const { values, setFieldValue } = useFormikContext<AddSeriesValues>();
+const SeriesNameField: FC<TextFieldProps & { name: string }> = ({
+  id,
+  name,
+  size,
+  disabled,
+  ...props
+}) => {
+  const { values, setFieldValue, setValues, submitForm } = useFormikContext<AddSeriesValues>();
   const { options, loading } = useSuggestions(values.seriesName, values.picked);
 
   return (
     <Autocomplete<SeriesSuggestion, false, false, true>
       id={id}
+      size={size}
+      disabled={disabled}
       freeSolo
       options={options}
       loading={loading}
@@ -43,10 +53,15 @@ const SeriesNameField: FC<TextFieldProps & { name: string }> = ({ id, name, ...p
       value={null}
       inputValue={values.seriesName}
       onInputChange={(_, value) => setFieldValue(name, value)}
-      onChange={(_, option) => {
+      onChange={async (_, option) => {
         if (option && typeof option !== 'string') {
-          setFieldValue('seriesYear', option.year ?? '');
-          setFieldValue('picked', option);
+          // Fill in the fields as well, they are left for editing if adding fails
+          await setValues({
+            seriesName: option.title,
+            seriesYear: option.year ?? '',
+            picked: option,
+          });
+          submitForm();
         }
       }}
       renderOption={(optionProps, { title, year, provider, seriesIdentifiers }) => (

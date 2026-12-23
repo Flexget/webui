@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { cleanup, fireEvent, within, getNodeText, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within, getNodeText, waitFor } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { renderWithWrapper } from 'utils/tests';
 import AppBar from 'core/layout/AppBar';
@@ -18,7 +18,7 @@ describe('plugins/lists/base/entries', () => {
     ${'entry'}   | ${'entry_list'}   | ${'entries'} | ${EntryListContainer.Provider}
     ${'movie'}   | ${'movie_list'}   | ${'movies'}  | ${MovieListContainer.Provider}
     ${'series'}  | ${'series_list'}  | ${'series'}  | ${SeriesListContainer.Provider}
-  `('$name', ({ prefix, Provider, itemPrefix }) => {
+  `('$name', ({ name, prefix, Provider, itemPrefix }) => {
     const TestEntries: FC = () => {
       return (
         <TaskContainer.Provider>
@@ -88,7 +88,16 @@ describe('plugins/lists/base/entries', () => {
       });
     });
 
-    describe('AddFab', () => {
+    describe('adding', () => {
+      if (name === 'series') {
+        it('should have the fields on the page instead of the fab', async () => {
+          renderWithWrapper(<TestEntries />);
+          await waitFor(() => expect(screen.getByLabelText('Series Name')).toBeEnabled());
+          expect(screen.queryByLabelText('Add')).not.toBeInTheDocument();
+        });
+        return;
+      }
+
       it('should open add entry dialog when pressing the fab', async () => {
         const { getByLabelText, findByRole } = renderWithWrapper(<TestEntries />);
         fireEvent.click(getByLabelText('Add'));

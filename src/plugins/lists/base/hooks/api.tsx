@@ -44,6 +44,8 @@ interface ListState<T extends Entry> {
   api: API;
   card?: Card<T>;
   hideInject?: boolean;
+  /** Add entries directly at the top of the page, instead of with a button that opens a dialog */
+  inlineAdd?: boolean;
   useMenuProps?: () => OverflowMenuProps[];
   sortByOptions: Option[];
   addEntryProps: EntryFields[];
