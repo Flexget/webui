@@ -1,4 +1,4 @@
-import { FC, FormEvent, useCallback } from 'react';
+import { FC, FormEvent, ReactNode, useCallback } from 'react';
 import {
   Button,
   Dialog,
@@ -17,6 +17,8 @@ interface Props {
   open?: boolean;
   onClose: () => void;
   name: string;
+  description?: string;
+  children?: ReactNode;
 }
 
 const errorStyle = (theme: Theme) => css`
@@ -30,6 +32,8 @@ const RemoveDialog: FC<Props> = ({
   request,
   state: { error, loading },
   name,
+  description = `Are you sure you would like to remove this ${name}?`,
+  children,
 }) => {
   const handleSubmit = useCallback(
     async (e: FormEvent<HTMLFormElement>) => {
@@ -47,7 +51,8 @@ const RemoveDialog: FC<Props> = ({
         <DialogTitle>Remove {name}</DialogTitle>
         <DialogContent>
           {error && <DialogContentText css={errorStyle}>{error.message}</DialogContentText>}
-          <DialogContentText>Are you sure you would like to remove this {name}?</DialogContentText>
+          <DialogContentText>{description}</DialogContentText>
+          {children}
         </DialogContent>
         <DialogActions>
           <Button onClick={onClose} type="button">

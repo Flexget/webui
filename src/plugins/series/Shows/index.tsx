@@ -1,22 +1,20 @@
-import { FC, useCallback } from 'react';
-import { css } from '@emotion/react';
-import { Fab, Theme } from '@mui/material';
-import { Add } from '@mui/icons-material';
-import { useInjectPageTitle } from 'core/layout/AppBar/hooks';
+import { FC, SyntheticEvent, useCallback, useMemo } from 'react';
+import { Delete } from '@mui/icons-material';
+import { Formik } from 'formik';
+import { useContainer } from 'unstated-next';
+import { useInjectContent, useInjectPageTitle, useSetMenuProps } from 'core/layout/AppBar/hooks';
+import AddListDialog from 'plugins/lists/base/AddFab/AddListDialog';
+import RemoveListDialog from 'plugins/lists/base/RemoveListDialog';
+import TabList from 'plugins/lists/base/TabList';
+import { ListContainer, actions, useGetLists } from 'plugins/lists/base/hooks/list';
 import { Direction } from 'utils/query';
 import { useMergeState, useOverlayState } from 'utils/hooks';
-import { Formik } from 'formik';
+import { SeriesListContainer } from '../hooks/lists';
 import { ShowContainer } from '../hooks/shows';
-import ShowList from './ShowList';
 import { GetShowOptions, SortByShow, ConfigState } from '../types';
+import AddSeriesBar from './AddSeriesBar';
 import Header from './Header';
-import AddShowDialog from './AddShowDialog';
-
-const speedDialCss = (theme: Theme) => css`
-  position: absolute;
-  bottom: ${theme.typography.pxToRem(parseFloat(theme.spacing(2)))};
-  right: ${theme.typography.pxToRem(parseFloat(theme.spacing(2)))};
-`;
+import ShowList from './ShowList';
 
 const ShowPage: FC = () => {
   useInjectPageTitle('Series');
@@ -24,30 +22,63 @@ const ShowPage: FC = () => {
   const [options, setOptions] = useMergeState<GetShowOptions>({
     page: 0,
     perPage: 30,
-    order: Direction.Desc,
+    order: Direction.Asc,
     sortBy: SortByShow.ShowName,
-    inConfig: ConfigState.Configured,
+    inConfig: ConfigState.Active,
   });
 
-  const handleSubmit = useCallback(
-    (values: GetShowOptions) => setOptions(values),
-    [setOptions],
+  const [{ lists, listId }, dispatch] = useContainer(ListContainer);
+  useGetLists();
+
+  const handleChange = useCallback(
+    (_: SyntheticEvent, selected: number) => {
+      dispatch(actions.selectList(selected));
+      setOptions({ page: 0 });
+    },
+    [dispatch, setOptions],
   );
 
-  const [isOpen, { close, open }] = useOverlayState();
+  const [addListIsOpen, { open: addListOpen, close: addListClose }] = useOverlayState();
+  const [removeListIsOpen, { open: removeListOpen, close: removeListClose }] = useOverlayState();
+
+  const content = useMemo(
+    () => (
+      <TabList
+        showAll
+        handleChange={handleChange}
+        listId={listId}
+        lists={lists}
+        onAddList={addListOpen}
+      />
+    ),
+    [addListOpen, handleChange, listId, lists],
+  );
+  const menuProps = useMemo(
+    () => (listId ? [{ Icon: Delete, name: 'Remove List', onClick: removeListOpen }] : []),
+    [listId, removeListOpen],
+  );
+  useInjectContent(content);
+  useSetMenuProps(menuProps);
 
   return (
     <ShowContainer.Provider>
-      <Formik initialValues={options} onSubmit={handleSubmit}>
+      {/* The key drops what was typed, and a possible error, when changing the list */}
+      <AddSeriesBar key={`add-${listId}`} />
+      {/* The key makes the form start from the first page as well */}
+      <Formik key={`header-${listId}`} initialValues={options} onSubmit={setOptions}>
         <Header options={options} />
       </Formik>
       <ShowList options={options} />
-      <Fab aria-label="Add" onClick={open} css={speedDialCss} color="primary">
-        <Add />
-      </Fab>
-      <AddShowDialog open={isOpen} onClose={close} />
+      <AddListDialog open={addListIsOpen} onClose={addListClose} />
+      <RemoveListDialog open={removeListIsOpen} onClose={removeListClose} />
     </ShowContainer.Provider>
   );
 };
 
-export default ShowPage;
+const Shows: FC = () => (
+  <SeriesListContainer.Provider>
+    <ShowPage />
+  </SeriesListContainer.Provider>
+);
+
+export default Shows;

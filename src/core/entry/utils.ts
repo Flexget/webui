@@ -12,6 +12,9 @@ import {
   SeriesFieldNames,
   RawSeriesEntry,
   SeriesGetters,
+  TVDBFields,
+  TVMazeFields,
+  TraktFields,
 } from './fields/series';
 import {
   EpisodeEntry,
@@ -84,6 +87,12 @@ export const toSeriesEntry = (entry: RawSeriesEntry): SeriesEntry => ({
   ...entry,
   ...getSeriesProps(entry),
 });
+
+export const getSeriesLinks = (entry: Partial<RawSeriesEntry>) => [
+  { url: entry[TVMazeFields.Url], label: 'TVMaze' },
+  { url: entry[TVDBFields.Url], label: 'TVDB' },
+  { url: entry[TraktFields.Url], label: 'Trakt' },
+];
 
 export const toEpisodeEntry = (entry: RawEpisodeEntry): EpisodeEntry => ({
   ...entry,
