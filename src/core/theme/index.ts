@@ -5,10 +5,26 @@ import { common, orange, blueGrey } from '@mui/material/colors';
 import { createTheme as createMuiTheme, Theme, PaletteMode } from '@mui/material';
 import { rgba } from 'polished';
 
-export const ThemeContainer = createContainer(() => {
-  const [state, setState] = useState<PaletteMode>('light');
+const themeKey = 'flexget.theme';
 
-  const toggle = useCallback(() => setState(state === 'light' ? 'dark' : 'light'), [state]);
+export const ThemeContainer = createContainer(() => {
+  const [state, setState] = useState<PaletteMode>(() => {
+    try {
+      return localStorage.getItem(themeKey) === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  const toggle = useCallback(() => {
+    const next = state === 'light' ? 'dark' : 'light';
+    setState(next);
+    try {
+      localStorage.setItem(themeKey, next);
+    } catch {
+      // Storage may be disabled. The theme still works for this session.
+    }
+  }, [state]);
 
   return [state, toggle] as const;
 });
