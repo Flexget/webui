@@ -28,7 +28,6 @@
   },
   "homepage": "https://github.com/Flexget/webui",
   "devDependencies": {
-    "@emotion/eslint-plugin": "^11.12.0",
     "@emotion/jest": "^11.14.2",
     "@eslint/compat": "^2",
     "@faker-js/faker": "^10",
@@ -37,7 +36,6 @@
     "@testing-library/jest-dom": "^8",
     "@testing-library/react": "^16",
     "@testing-library/user-event": "^14",
-    "@types/faker": "^4.1.5",
     "@types/fetch-mock": "^7.3.2",
     "@types/jest": "^30",
     "@types/loadable__component": "^5.10.0",
@@ -86,6 +84,7 @@
   "dependencies": {
     "@emotion/react": "^11",
     "@emotion/styled": "^11",
+    "@fontsource/roboto": "^6.0.1",
     "@loadable/component": "^5.11.0",
     "@monaco-editor/react": "^4.6",
     "@mui/icons-material": "^9",
@@ -106,7 +105,6 @@
     "react-virtualized": "^10.0.2",
     "react-virtualized-auto-sizer": "^2.0.4",
     "semver": "^7.1.2",
-    "typeface-roboto": "0.0.75",
     "unstated-next": "^1.1.0",
     "yaml": "^2.9.1"
   },
