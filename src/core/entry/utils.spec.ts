@@ -1,4 +1,3 @@
-import { compose } from 'utils';
 import {
   makeRawEntry,
   withMovieRawEntry,
@@ -35,105 +34,81 @@ describe('core/entry/utils', () => {
 
     describe('movies', () => {
       it('should work with no additional fields', () => {
-        const entry = compose(withMovieRawEntry)(rawEntry);
-        expect.assertions(2);
-        if (isMovie(entry)) {
-          const movie = toMovieEntry(entry);
-          expect(movie.movieName).toBeDefined();
-          expect(movie.movieYear).toBeDefined();
-        }
+        const entry = withMovieRawEntry(rawEntry);
+        expect(isMovie(entry)).toBeTrue();
+        const movie = toMovieEntry(entry);
+        expect(movie.movieName).toBeDefined();
+        expect(movie.movieYear).toBeDefined();
       });
 
       it('should work with imdb additional fields', () => {
-        const entry = compose(withTMDBFields, withMovieRawEntry)(rawEntry);
-        expect.assertions(2);
-        if (isMovie(entry)) {
-          const movie = toMovieEntry(entry);
-          expect(movie.genres).toEqual(entry[TMDBFields.Genres]);
-          expect(movie.posters).toEqual(entry[TMDBFields.Posters]);
-        }
+        const entry = withTMDBFields(withMovieRawEntry(rawEntry));
+        expect(isMovie(entry)).toBeTrue();
+        const movie = toMovieEntry(entry);
+        expect(movie.genres).toEqual(entry[TMDBFields.Genres]);
+        expect(movie.posters).toEqual(entry[TMDBFields.Posters]);
       });
 
       it('should work with multiple additional fields', () => {
-        const entry = compose(withTraktFields, withIMDBFields, withMovieRawEntry)(rawEntry);
-        expect.assertions(2);
-        if (isMovie(entry)) {
-          const movie = toMovieEntry(entry);
-          expect(movie.genres).toEqual(entry[TraktFields.Genres]);
-          expect(movie.posters).toEqual(entry[IMDBFields.Posters]);
-        }
+        const entry = withTraktFields(withIMDBFields(withMovieRawEntry(rawEntry)));
+        expect(isMovie(entry)).toBeTrue();
+        const movie = toMovieEntry(entry);
+        expect(movie.genres).toEqual(entry[TraktFields.Genres]);
+        expect(movie.posters).toEqual(entry[IMDBFields.Posters]);
       });
     });
 
     describe('series', () => {
       it('should work with no additional fields', () => {
-        const entry = compose(withSeriesRawEntry)(rawEntry);
-        expect.assertions(2);
-        if (isSeries(entry)) {
-          const series = toSeriesEntry(entry);
-          expect(series.seriesName).toBeDefined();
-          expect(series.seriesYear).toBeDefined();
-        }
+        const entry = withSeriesRawEntry(rawEntry);
+        expect(isSeries(entry)).toBeTrue();
+        const series = toSeriesEntry(entry);
+        expect(series.seriesName).toBeDefined();
+        expect(series.seriesYear).toBeDefined();
       });
 
       it('should work with imdb additional fields', () => {
-        const entry = compose(withTVMazeSeriesFields, withSeriesRawEntry)(rawEntry);
-        expect.assertions(2);
-        if (isSeries(entry)) {
-          const series = toSeriesEntry(entry);
-          expect(series.genres).toEqual(entry[TVMazeSeriesFields.Genres]);
-          expect(series.posters).toEqual(entry[TVMazeSeriesFields.Posters]);
-        }
+        const entry = withTVMazeSeriesFields(withSeriesRawEntry(rawEntry));
+        expect(isSeries(entry)).toBeTrue();
+        const series = toSeriesEntry(entry);
+        expect(series.genres).toEqual(entry[TVMazeSeriesFields.Genres]);
+        expect(series.posters).toEqual(entry[TVMazeSeriesFields.Posters]);
       });
 
       it('should work with multiple additional fields', () => {
-        const entry = compose(
-          withTraktSeriesFields,
-          withTVMazeSeriesFields,
-          withSeriesRawEntry,
-        )(rawEntry);
-        expect.assertions(2);
-        if (isSeries(entry)) {
-          const series = toSeriesEntry(entry);
-          expect(series.genres).toEqual(entry[TraktSeriesFields.Genres]);
-          expect(series.posters).toEqual(entry[TVMazeSeriesFields.Posters]);
-        }
+        const entry = withTraktSeriesFields(withTVMazeSeriesFields(withSeriesRawEntry(rawEntry)));
+        expect(isSeries(entry)).toBeTrue();
+        const series = toSeriesEntry(entry);
+        expect(series.genres).toEqual(entry[TraktSeriesFields.Genres]);
+        expect(series.posters).toEqual(entry[TVMazeSeriesFields.Posters]);
       });
     });
 
     describe('episodes', () => {
       it('should work with no additional fields', () => {
-        const entry = compose(withEpisodeRawEntry)(rawEntry);
-        expect.assertions(2);
-        if (isEpisode(entry)) {
-          const episode = toEpisodeEntry(entry);
-          expect(episode.seriesEpisode).toBeDefined();
-          expect(episode.seriesSeason).toBeDefined();
-        }
+        const entry = withEpisodeRawEntry(rawEntry);
+        expect(isEpisode(entry)).toBeTrue();
+        const episode = toEpisodeEntry(entry);
+        expect(episode.seriesEpisode).toBeDefined();
+        expect(episode.seriesSeason).toBeDefined();
       });
 
       it('should work with imdb additional fields', () => {
-        const entry = compose(withTVMazeEpisodeFields, withEpisodeRawEntry)(rawEntry);
-        expect.assertions(2);
-        if (isEpisode(entry)) {
-          const episode = toEpisodeEntry(entry);
-          expect(episode.description).toEqual(entry[TVMazeEpisodeFields.Description]);
-          expect(episode.image).toEqual(entry[TVMazeEpisodeFields.Image]);
-        }
+        const entry = withTVMazeEpisodeFields(withEpisodeRawEntry(rawEntry));
+        expect(isEpisode(entry)).toBeTrue();
+        const episode = toEpisodeEntry(entry);
+        expect(episode.description).toEqual(entry[TVMazeEpisodeFields.Description]);
+        expect(episode.image).toEqual(entry[TVMazeEpisodeFields.Image]);
       });
 
       it('should work with multiple additional fields', () => {
-        const entry = compose(
-          withTraktEpisodeFields,
-          withTVMazeEpisodeFields,
-          withEpisodeRawEntry,
-        )(rawEntry);
-        expect.assertions(2);
-        if (isEpisode(entry)) {
-          const episode = toEpisodeEntry(entry);
-          expect(episode.description).toEqual(entry[TraktEpisodeFields.Description]);
-          expect(episode.image).toEqual(entry[TVMazeEpisodeFields.Image]);
-        }
+        const entry = withTraktEpisodeFields(
+          withTVMazeEpisodeFields(withEpisodeRawEntry(rawEntry)),
+        );
+        expect(isEpisode(entry)).toBeTrue();
+        const episode = toEpisodeEntry(entry);
+        expect(episode.description).toEqual(entry[TraktEpisodeFields.Description]);
+        expect(episode.image).toEqual(entry[TVMazeEpisodeFields.Image]);
       });
     });
   });
