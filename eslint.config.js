@@ -1,4 +1,4 @@
-const { fixupConfigRules, fixupPluginRules } = require('@eslint/compat');
+const { fixupConfigRules } = require('@eslint/compat');
 const tseslint = require('typescript-eslint');
 const react = require('eslint-plugin-react');
 const reactHooks = require('eslint-plugin-react-hooks');
@@ -7,7 +7,6 @@ const jest = require('eslint-plugin-jest');
 const jestDom = require('eslint-plugin-jest-dom');
 const testingLibrary = require('eslint-plugin-testing-library');
 const a11y = require('eslint-plugin-jsx-a11y');
-const emotion = require('@emotion/eslint-plugin');
 const prettier = require('eslint-config-prettier');
 const globals = require('globals');
 
@@ -20,7 +19,7 @@ module.exports = tseslint.config(
   ...tseslint.configs.recommended,
 
   // React (automatic JSX runtime via jsxImportSource: no React-in-scope rules)
-  // fixup*: eslint-plugin-react and @emotion still use context APIs removed in ESLint 10
+  // eslint-plugin-react still uses context APIs removed in ESLint 10
   ...fixupConfigRules([react.configs.flat.recommended, react.configs.flat['jsx-runtime']]),
 
   // Prettier disables formatting rules that conflict with prettier
@@ -30,7 +29,6 @@ module.exports = tseslint.config(
     plugins: {
       import: importPlugin,
       'jsx-a11y': a11y,
-      '@emotion': fixupPluginRules(emotion),
       'react-hooks': reactHooks,
     },
     languageOptions: {
@@ -68,12 +66,12 @@ module.exports = tseslint.config(
       '@typescript-eslint/no-require-imports': 'off',
       '@typescript-eslint/no-wrapper-object-types': 'error',
 
-      // Emotion
-      '@emotion/import-from-emotion': 'error',
-      '@emotion/no-vanilla': 'error',
-      '@emotion/styled-import': 'error',
-
       // Import
+      'no-restricted-imports': [
+        'error',
+        { name: 'react-emotion', message: 'Use @emotion/react or @emotion/styled.' },
+        { name: '@emotion/css', message: 'Use @emotion/react.' },
+      ],
       'import/extensions': ['error', 'ignorePackages', { ts: 'never', tsx: 'never', js: 'never', jsx: 'never' }],
       'import/no-extraneous-dependencies': ['error', { devDependencies: true }],
       'import/no-named-as-default': 'off',

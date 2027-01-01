@@ -4,13 +4,15 @@ import { renderWithWrapper } from 'utils/tests';
 import Card from './Card';
 
 describe('plugins/tasks/Card', () => {
+  const lastExecutionTime = new Date(2020, 4, 12);
+
   beforeEach(() => {
     fetchMock
       .get('glob:/api/tasks/status?*', [
         {
           id: 2,
           name: 'task',
-          lastExecutionTime: new Date(2020, 4, 12).toISOString(),
+          lastExecutionTime: lastExecutionTime.toISOString(),
         },
       ])
       .get('glob:/api/tasks/queue', [
@@ -47,6 +49,6 @@ describe('plugins/tasks/Card', () => {
     const el = await screen.findByText(/^: task \(/, { selector: 'p' });
     expect(el).toHaveTextContent('Last Task Execution');
     expect(el).toBeInTheDocument();
-    expect(el).toHaveTextContent(': task (5/12/2020, 12:00:00 AM)');
+    expect(el).toHaveTextContent(`: task (${lastExecutionTime.toLocaleString()})`);
   });
 });
