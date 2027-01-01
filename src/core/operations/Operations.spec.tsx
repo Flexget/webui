@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import fetchMock from 'fetch-mock';
-import { cleanup, fireEvent, RenderResult } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { renderWithWrapper } from 'utils/tests';
 import InfoStatus from 'core/status/InfoStatus';
 import { DatabaseOperation } from './types';
@@ -19,10 +19,10 @@ const TestOperations: FC<Props> = ({ open = false }) => {
   );
 };
 
-const buttonsDisabled = (getByText: RenderResult['getByText']) => {
-  expect(getByText('Cleanup').closest('button')).toBeDisabled();
-  expect(getByText('Vacuum').closest('button')).toBeDisabled();
-  expect(getByText('Reset Plugin').closest('button')).toBeDisabled();
+const buttonsDisabled = () => {
+  expect(screen.getByRole('button', { name: 'Cleanup' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Vacuum' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Reset Plugin' })).toBeDisabled();
 };
 
 describe('core/layout/SideNav/Operations', () => {
@@ -34,83 +34,74 @@ describe('core/layout/SideNav/Operations', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
   it('should render operations drawer if open', () => {
-    const { queryByRole } = renderWithWrapper(<TestOperations open />);
+    renderWithWrapper(<TestOperations open />);
 
-    expect(queryByRole('presentation')).toBeInTheDocument();
+    expect(screen.getByRole('presentation')).toBeInTheDocument();
   });
 
   it('should not render operations drawer if closed', () => {
-    const { queryByRole } = renderWithWrapper(<TestOperations />);
+    renderWithWrapper(<TestOperations />);
 
-    expect(queryByRole('presentation')).not.toBeInTheDocument();
+    expect(screen.queryByRole('presentation')).not.toBeInTheDocument();
   });
 
   describe('cleanup', () => {
     it('should make request when clicked', () => {
-      const { getByText } = renderWithWrapper(<TestOperations open />);
-      const button = getByText('Cleanup').closest('button');
+      renderWithWrapper(<TestOperations open />);
+      const button = screen.getByRole('button', { name: 'Cleanup' });
 
-      if (button) {
-        fireEvent.click(button);
-      }
+      fireEvent.click(button);
 
       expect(
         fetchMock.called('/api/database', {
           body: { operation: DatabaseOperation.Cleanup },
         }),
       ).toBeTrue();
-      buttonsDisabled(getByText);
+      buttonsDisabled();
     });
   });
 
   describe('vacuum', () => {
     it('should make request when clicked', () => {
-      const { getByText } = renderWithWrapper(<TestOperations open />);
-      const button = getByText('Vacuum').closest('button');
+      renderWithWrapper(<TestOperations open />);
+      const button = screen.getByRole('button', { name: 'Vacuum' });
 
-      if (button) {
-        fireEvent.click(button);
-      }
+      fireEvent.click(button);
       expect(
         fetchMock.called('/api/database', {
           body: { operation: DatabaseOperation.Vacuum },
         }),
       ).toBeTrue();
-      buttonsDisabled(getByText);
+      buttonsDisabled();
     });
   });
 
   describe('plugin reset', () => {
     it('should make request when clicked', async () => {
-      const { getByLabelText, getByText, findAllByRole } = renderWithWrapper(
-        <TestOperations open />,
-      );
-      const button = getByText('Reset Plugin').closest('button');
+      renderWithWrapper(<TestOperations open />);
+      const button = screen.getByRole('button', { name: 'Reset Plugin' });
 
-      const dropdown = getByLabelText('Plugin name');
+      const dropdown = screen.getByLabelText('Plugin name');
 
       fireEvent.mouseDown(dropdown);
 
-      const options = await findAllByRole('option');
+      const options = await screen.findAllByRole('option');
 
       expect(options).toHaveLength(2);
       fireEvent.click(options[1]);
 
-      if (button) {
-        fireEvent.click(button);
-      }
+      fireEvent.click(button);
 
       expect(
         fetchMock.called('/api/database', {
-          body: { operation: DatabaseOperation.PluginReset, plugin_name: 'another_plugin' }, // eslint-disable-line @typescript-eslint/naming-convention
+          body: { operation: DatabaseOperation.PluginReset, plugin_name: 'another_plugin' },
         }),
       ).toBeTrue();
-      buttonsDisabled(getByText);
+      buttonsDisabled();
     });
   });
 });

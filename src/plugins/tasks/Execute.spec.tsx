@@ -1,4 +1,4 @@
-import { cleanup, fireEvent } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { ReadyState } from 'core/api';
 import { renderWithWrapper } from 'utils/tests';
 import * as hooks from './hooks';
@@ -41,27 +41,24 @@ const testData: Row[] = [
 
 describe('plugins/tasks/Execute', () => {
   afterEach(() => {
-    cleanup();
     jest.restoreAllMocks();
   });
 
   describe('disconnected', () => {
     it('should render execute button', () => {
-      const { getByText } = renderWithWrapper(<Execute tasks={tasks} />);
+      renderWithWrapper(<Execute tasks={tasks} />);
 
-      expect(getByText('Execute').closest('button')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Execute' })).toBeInTheDocument();
     });
 
     it('should open the dialog if you click the button', () => {
-      const { getByText, queryByRole } = renderWithWrapper(<Execute tasks={tasks} />);
-      const button = getByText('Execute').closest('button');
+      renderWithWrapper(<Execute tasks={tasks} />);
+      const button = screen.getByRole('button', { name: 'Execute' });
 
-      expect(queryByRole('dialog')).not.toBeInTheDocument();
-      if (button) {
-        fireEvent.click(button);
-      }
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      fireEvent.click(button);
 
-      expect(queryByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
   });
 
@@ -91,36 +88,36 @@ describe('plugins/tasks/Execute', () => {
       });
 
       it('should render tabs', () => {
-        const { queryByRole } = renderWithWrapper(<Execute tasks={tasks} />);
+        renderWithWrapper(<Execute tasks={tasks} />);
 
-        expect(queryByRole('tablist')).toBeInTheDocument();
+        expect(screen.getByRole('tablist')).toBeInTheDocument();
 
-        expect(queryByRole('tab')).toHaveTextContent('something');
+        expect(screen.queryByRole('tab')).toHaveTextContent('something');
       });
 
       it('should  have have the phase', () => {
-        const { queryByText } = renderWithWrapper(<Execute tasks={tasks} />);
+        renderWithWrapper(<Execute tasks={tasks} />);
 
-        expect(queryByText(phaseString)).toBeInTheDocument();
+        expect(screen.getByText(phaseString)).toBeInTheDocument();
       });
 
       if (summary.aborted) {
-        it('should render aborted text ', () => {
-          const { queryByText } = renderWithWrapper(<Execute tasks={tasks} />);
+        it('should render aborted text', () => {
+          renderWithWrapper(<Execute tasks={tasks} />);
 
-          expect(queryByText('Aborted!!')).toBeInTheDocument();
-          expect(queryByText(`Reason: ${summary.abortReason}`)).toBeInTheDocument();
-          expect(queryByText(`Accepted: `)).not.toBeInTheDocument();
+          expect(screen.getByText('Aborted!!')).toBeInTheDocument();
+          expect(screen.getByText(`Reason: ${summary.abortReason}`)).toBeInTheDocument();
+          expect(screen.queryByText(`Accepted: `)).not.toBeInTheDocument();
         });
       } else {
         it('should render summary', () => {
-          const { queryByText } = renderWithWrapper(<Execute tasks={tasks} />);
+          renderWithWrapper(<Execute tasks={tasks} />);
 
-          expect(queryByText('Aborted!!')).not.toBeInTheDocument();
-          expect(queryByText(`Accepted: ${summary.accepted}`)).toBeInTheDocument();
-          expect(queryByText(`Rejected: ${summary.rejected}`)).toBeInTheDocument();
-          expect(queryByText(`Failed: ${summary.failed}`)).toBeInTheDocument();
-          expect(queryByText(`Undecided: ${summary.undecided}`)).toBeInTheDocument();
+          expect(screen.queryByText('Aborted!!')).not.toBeInTheDocument();
+          expect(screen.getByText(`Accepted: ${summary.accepted}`)).toBeInTheDocument();
+          expect(screen.getByText(`Rejected: ${summary.rejected}`)).toBeInTheDocument();
+          expect(screen.getByText(`Failed: ${summary.failed}`)).toBeInTheDocument();
+          expect(screen.getByText(`Undecided: ${summary.undecided}`)).toBeInTheDocument();
         });
       }
     });

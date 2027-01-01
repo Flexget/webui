@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { fireEvent, waitFor, screen } from '@testing-library/react';
 import { renderWithWrapper } from 'utils/tests';
 import fetchMock from 'fetch-mock';
 import AddShowDialog from './AddShowDialog';
@@ -25,7 +25,6 @@ describe('plugins/series/Shows/AddShowDialog', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
@@ -33,21 +32,21 @@ describe('plugins/series/Shows/AddShowDialog', () => {
   const component = <TestAddShowDialog open onClose={handleClose} />;
 
   it('should find dialog when open', () => {
-    const { queryByRole } = renderWithWrapper(component);
+    renderWithWrapper(component);
 
-    expect(queryByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
   it('should not find dialog when closed', () => {
-    const { queryByRole } = renderWithWrapper(<TestAddShowDialog onClose={handleClose} />);
+    renderWithWrapper(<TestAddShowDialog onClose={handleClose} />);
 
-    expect(queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('should call fetch when pressing add', async () => {
-    const { getByRole } = renderWithWrapper(component);
+    renderWithWrapper(component);
 
-    const submitButton = getByRole('button', { name: 'Add' });
+    const submitButton = screen.getByRole('button', { name: 'Add' });
 
     fireEvent.click(submitButton);
     await waitFor(() => {
@@ -57,9 +56,9 @@ describe('plugins/series/Shows/AddShowDialog', () => {
   });
 
   it('should call close when pressing cancel', () => {
-    const { getByRole } = renderWithWrapper(component);
+    renderWithWrapper(component);
 
-    const cancelButton = getByRole('button', { name: 'Cancel' });
+    const cancelButton = screen.getByRole('button', { name: 'Cancel' });
 
     fireEvent.click(cancelButton);
     expect(fetchMock.called('/api/series')).toBeFalse();

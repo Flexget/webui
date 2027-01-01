@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { AuthContainer } from 'core/auth/hooks';
 import { renderWithWrapper } from 'utils/tests';
@@ -21,17 +21,14 @@ describe('core/Login/LoginCard', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
   it('should call handleSubmit on submit', async () => {
-    const { container } = renderWithWrapper(<TestLogin />);
+    renderWithWrapper(<TestLogin />);
     expect(screen.getByLabelText('login-state')).toHaveTextContent('false');
 
-    // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
-    const form = container.querySelector('form')!;
-    fireEvent.submit(form);
+    fireEvent.click(screen.getByRole('button', { name: 'Login' }));
     await waitFor(() => expect(screen.getByLabelText('login-state')).toHaveTextContent('true'));
   });
 });

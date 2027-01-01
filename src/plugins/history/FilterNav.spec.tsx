@@ -1,6 +1,6 @@
 import { Formik } from 'formik';
 import fetchMock from 'fetch-mock';
-import { cleanup, render } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { Direction } from 'utils/query';
 import { BaseProviders } from 'utils/tests';
 import { TaskContainer } from 'plugins/tasks/hooks';
@@ -13,7 +13,6 @@ describe('plugins/history/FilterNav', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 

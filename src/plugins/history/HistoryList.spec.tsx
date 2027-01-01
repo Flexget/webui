@@ -1,4 +1,4 @@
-import { cleanup } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { renderWithWrapper } from 'utils/tests';
 import { Direction } from 'utils/query';
@@ -15,12 +15,11 @@ describe('plugins/history/HistoryList', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
   it('renders correctly', async () => {
-    const { findByText } = renderWithWrapper(
+    renderWithWrapper(
       <HistoryList
         options={{
           order: Direction.Desc,
@@ -33,6 +32,6 @@ describe('plugins/history/HistoryList', () => {
       />,
     );
 
-    expect(await findByText('2017-09-09')).toBeInTheDocument();
+    expect(await screen.findByText('2017-09-09')).toBeInTheDocument();
   });
 });

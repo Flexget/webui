@@ -1,7 +1,7 @@
 import { FC, useEffect } from 'react';
-import { cleanup } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { AuthContainer } from 'core/auth/hooks';
-import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import { Home, PowerSettingsNew } from '@mui/icons-material';
 import { useContainer } from 'unstated-next';
 import { renderWithWrapper } from 'utils/tests';
@@ -35,14 +35,9 @@ const TestRoutes: FC<Props> = ({ loggedIn = false }) => {
     setAuth(loggedIn);
   }, [loggedIn, setAuth]);
 
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    navigate('/home'); // eslint-disable-line react-hooks/exhaustive-deps
-  }, []);
-
   return (
     <Routes>
+      <Route path="/" element={<Navigate to="/home" replace />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="*" element={<AppRoutes />} />
     </Routes>
@@ -50,18 +45,14 @@ const TestRoutes: FC<Props> = ({ loggedIn = false }) => {
 };
 
 describe('core/routes/PrivateRoute', () => {
-  afterEach(() => {
-    cleanup();
-  });
-
   it('renders correctly when logged in', async () => {
-    const { findByText } = renderWithWrapper(<TestRoutes loggedIn />);
+    renderWithWrapper(<TestRoutes loggedIn />);
 
-    expect(await findByText('Private Page')).toBeInTheDocument();
+    expect(await screen.findByText('Private Page')).toBeInTheDocument();
   });
 
   it('renders correctly when logged out', async () => {
-    const { findByText } = renderWithWrapper(<TestRoutes />);
-    expect(await findByText('Login Page')).toBeInTheDocument();
+    renderWithWrapper(<TestRoutes />);
+    expect(await screen.findByText('Login Page')).toBeInTheDocument();
   });
 });

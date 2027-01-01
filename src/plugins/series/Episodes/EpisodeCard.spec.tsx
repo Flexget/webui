@@ -1,4 +1,4 @@
-import { cleanup, fireEvent } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { renderWithWrapper } from 'utils/tests';
 import fetchMock from 'fetch-mock';
 import EpisodeCard from './EpisodeCard';
@@ -27,7 +27,6 @@ describe('plugins/series/episodes', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
@@ -55,14 +54,14 @@ describe('plugins/series/episodes', () => {
   );
 
   it('should call onRemoveClick when remove pressed', () => {
-    const { getByText } = renderWithWrapper(component);
-    fireEvent.click(getByText('Delete Episode'));
+    renderWithWrapper(component);
+    fireEvent.click(screen.getByText('Delete Episode'));
     expect(handleRemoveClick).toHaveBeenCalled();
   });
 
   it('should endpoint with pressing update releases', () => {
-    const { getByText } = renderWithWrapper(component);
-    fireEvent.click(getByText('Reset Releases'));
+    renderWithWrapper(component);
+    fireEvent.click(screen.getByText('Reset Releases'));
     expect(fetchMock.called('/api/series/2/episodes/3/releases')).toBeTrue();
   });
 });

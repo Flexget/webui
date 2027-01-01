@@ -1,6 +1,6 @@
 import React, { FC, useEffect } from 'react';
 import { useContainer } from 'unstated-next';
-import { cleanup, render, fireEvent } from '@testing-library/react';
+import { render, fireEvent, screen } from '@testing-library/react';
 import { BaseProviders } from 'utils/tests';
 import { makeRawEntry } from 'core/entry/fixtures';
 import fetchMock from 'fetch-mock';
@@ -40,7 +40,6 @@ describe('plugins/pendingList/EntryList/EntryCard', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
   const entry = makeRawEntry();
@@ -65,14 +64,14 @@ describe('plugins/pendingList/EntryList/EntryCard', () => {
     );
 
     it('should render approvedEntry properly', () => {
-      const { queryByText } = render(component, { wrapper });
+      render(component, { wrapper });
 
-      expect(queryByText('Approved')).toBeInTheDocument();
+      expect(screen.getByText('Approved')).toBeInTheDocument();
     });
 
     it('should call endpoint when pressing reject', () => {
-      const { getByLabelText } = render(component, { wrapper });
-      fireEvent.click(getByLabelText('reject'));
+      render(component, { wrapper });
+      fireEvent.click(screen.getByLabelText('reject'));
       expect(fetchMock.called('/api/pending_list/1/entries/1')).toBeTrue();
     });
   });
@@ -97,14 +96,14 @@ describe('plugins/pendingList/EntryList/EntryCard', () => {
     );
 
     it('should render approvedEntry properly', () => {
-      const { queryByText } = render(component, { wrapper });
+      render(component, { wrapper });
 
-      expect(queryByText('Approved')).not.toBeInTheDocument();
+      expect(screen.queryByText('Approved')).not.toBeInTheDocument();
     });
 
     it('should call endpoint when pressing approve', () => {
-      const { getByLabelText } = render(component, { wrapper });
-      fireEvent.click(getByLabelText('approve'));
+      render(component, { wrapper });
+      fireEvent.click(screen.getByLabelText('approve'));
 
       expect(fetchMock.called('/api/pending_list/1/entries/2')).toBeTrue();
     });

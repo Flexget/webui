@@ -1,6 +1,6 @@
 import React, { FC, useEffect } from 'react';
 import { useContainer } from 'unstated-next';
-import { cleanup, render, fireEvent, waitFor } from '@testing-library/react';
+import { render, fireEvent, waitFor, screen } from '@testing-library/react';
 import { BaseProviders } from 'utils/tests';
 import { makeRawEntry } from 'core/entry/fixtures';
 import fetchMock from 'fetch-mock';
@@ -55,7 +55,6 @@ describe('plugins/lists/base/EntryList/InjectEntryDialog', () => {
     });
 
     afterEach(() => {
-      cleanup();
       fetchMock.reset();
     });
 
@@ -73,21 +72,21 @@ describe('plugins/lists/base/EntryList/InjectEntryDialog', () => {
     const component = <TestInjectEntryDialog open onClose={handleClose} entryId={entry.id} />;
 
     it('should find dialog when open', () => {
-      const { queryByRole } = render(component, { wrapper });
+      render(component, { wrapper });
 
-      expect(queryByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
     it('should not find dialog when closed', () => {
-      const { queryByRole } = render(<TestInjectEntryDialog onClose={handleClose} />, { wrapper });
+      render(<TestInjectEntryDialog onClose={handleClose} />, { wrapper });
 
-      expect(queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('should call fetch when pressing inject', async () => {
-      const { getByRole } = render(component, { wrapper });
+      render(component, { wrapper });
 
-      const submitButton = getByRole('button', { name: 'Inject' });
+      const submitButton = screen.getByRole('button', { name: 'Inject' });
 
       fireEvent.click(submitButton);
       await waitFor(() => {
@@ -98,9 +97,9 @@ describe('plugins/lists/base/EntryList/InjectEntryDialog', () => {
     });
 
     it('should call close when pressing cancel', () => {
-      const { getByRole } = render(component, { wrapper });
+      render(component, { wrapper });
 
-      const submitButton = getByRole('button', { name: 'Cancel' });
+      const submitButton = screen.getByRole('button', { name: 'Cancel' });
 
       fireEvent.click(submitButton);
       expect(fetchMock.called(`/api/${prefix}/1/${itemPrefix}/1`)).toBeFalse();

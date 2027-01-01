@@ -1,6 +1,6 @@
 import { FC, useEffect, useRef } from 'react';
 import fetchMock from 'fetch-mock';
-import { cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { fireEvent, waitFor, screen } from '@testing-library/react';
 import { useNavigate, Routes, Route } from 'react-router-dom';
 import { renderWithWrapper } from 'utils/tests';
 import AppBar from 'core/layout/AppBar';
@@ -65,41 +65,42 @@ describe('plugins/config/Config', () => {
       .put('/api/variables', {})
       .get('/api/tasks', [])
       .get('/api/schema', { schemas: [] })
-      .get('glob:/api/schema/plugins*', { id: 'http://localhost/api/schema/plugins?interface=task' })
+      .get('glob:/api/schema/plugins*', {
+        id: 'http://localhost/api/schema/plugins?interface=task',
+      })
       .catch();
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
   it('lists the top-level config sections plus Full config and Variables', async () => {
-    const { findByText } = renderWithWrapper(<TestConfig path="/config" />);
+    renderWithWrapper(<TestConfig path="/config" />);
 
-    expect(await findByText('Config Editor', { selector: 'h6' })).toBeInTheDocument();
-    expect(await findByText('Full config')).toBeInTheDocument();
-    expect(await findByText('Variables')).toBeInTheDocument();
-    expect(await findByText('web_server')).toBeInTheDocument();
-    expect(await findByText('tasks')).toBeInTheDocument();
-    expect(await findByText('templates')).toBeInTheDocument();
+    expect(await screen.findByText('Config Editor', { selector: 'h6' })).toBeInTheDocument();
+    expect(await screen.findByText('Full config')).toBeInTheDocument();
+    expect(await screen.findByText('Variables')).toBeInTheDocument();
+    expect(await screen.findByText('web_server')).toBeInTheDocument();
+    expect(await screen.findByText('tasks')).toBeInTheDocument();
+    expect(await screen.findByText('templates')).toBeInTheDocument();
   });
 
   it('saves the full config from /config/full', async () => {
-    const { findByText } = renderWithWrapper(<TestConfig path="/config/full" />);
+    renderWithWrapper(<TestConfig path="/config/full" />);
 
-    const saveButton = (await findByText('Save Config')).closest('button');
-    fireEvent.click(saveButton!);
+    const saveButton = await screen.findByRole('button', { name: 'Save Config' });
+    fireEvent.click(saveButton);
 
     await waitFor(() => expect(fetchMock.called('/api/tasks')).toBeTrue());
     expect(fetchMock.called('/api/server/raw_config', { method: Method.Post })).toBeTrue();
   });
 
   it('saves variables from /config/variables', async () => {
-    const { findByText } = renderWithWrapper(<TestConfig path="/config/variables" />);
+    renderWithWrapper(<TestConfig path="/config/variables" />);
 
-    const saveButton = (await findByText('Save Variables')).closest('button');
-    fireEvent.click(saveButton!);
+    const saveButton = await screen.findByRole('button', { name: 'Save Variables' });
+    fireEvent.click(saveButton);
 
     await waitFor(() =>
       expect(fetchMock.called('/api/variables', { method: Method.Put })).toBeTrue(),
@@ -107,66 +108,72 @@ describe('plugins/config/Config', () => {
   });
 
   it('edits a plain section without disturbing the rest of the document', async () => {
-    const { findByText } = renderWithWrapper(<TestConfig path="/config/web_server" />);
+    renderWithWrapper(<TestConfig path="/config/web_server" />);
 
-    const saveButton = (await findByText('Save')).closest('button');
-    fireEvent.click(saveButton!);
+    const saveButton = await screen.findByRole('button', { name: 'Save' });
+    fireEvent.click(saveButton);
 
-    await waitFor(() => expect(fetchMock.called('/api/server/raw_config', { method: Method.Post })).toBeTrue());
+    await waitFor(() =>
+      expect(fetchMock.called('/api/server/raw_config', { method: Method.Post })).toBeTrue(),
+    );
     const posted = decodePostedConfig();
     expect(posted).toContain('my-task');
     expect(posted).toContain('my-template');
   });
 
   it('shows the task list and the editor for an open task side by side', async () => {
-    const { findByText } = renderWithWrapper(<TestConfig path="/config/tasks/my-task" />);
+    renderWithWrapper(<TestConfig path="/config/tasks/my-task" />);
 
-    expect(await findByText('Save')).toBeInTheDocument();
+    expect(await screen.findByText('Save')).toBeInTheDocument();
     // the list is still visible next to the editor, not swapped out for it
-    expect(await findByText('my-task')).toBeInTheDocument();
-    expect(await findByText('other-task')).toBeInTheDocument();
+    expect(await screen.findByText('my-task')).toBeInTheDocument();
+    expect(await screen.findByText('other-task')).toBeInTheDocument();
   });
 
   it('selecting a task from the list opens its editor without leaving the list', async () => {
-    const { findByText, queryByText } = renderWithWrapper(<TestConfig path="/config/tasks" />);
+    renderWithWrapper(<TestConfig path="/config/tasks" />);
 
-    expect(await findByText('Select a task to edit')).toBeInTheDocument();
+    expect(await screen.findByText('Select a task to edit')).toBeInTheDocument();
 
-    const link = (await findByText('my-task')).closest('a');
-    fireEvent.click(link!);
+    const link = await screen.findByRole('link', { name: 'my-task' });
+    fireEvent.click(link);
 
-    expect(await findByText('Save')).toBeInTheDocument();
-    expect(queryByText('Select a task to edit')).not.toBeInTheDocument();
+    expect(await screen.findByText('Save')).toBeInTheDocument();
+    expect(screen.queryByText('Select a task to edit')).not.toBeInTheDocument();
     // the list stays on screen next to the now-open editor
-    expect(await findByText('other-task')).toBeInTheDocument();
+    expect(await screen.findByText('other-task')).toBeInTheDocument();
   });
 
   it('adds a new task from the tasks item picker', async () => {
-    const { findByLabelText, findByText } = renderWithWrapper(<TestConfig path="/config/tasks" />);
+    renderWithWrapper(<TestConfig path="/config/tasks" />);
 
-    fireEvent.click((await findByText('Add new task')).closest('button')!);
+    fireEvent.click(await screen.findByRole('button', { name: 'Add new task' }));
 
-    const nameField = await findByLabelText('Name');
+    const nameField = await screen.findByLabelText('Name');
     fireEvent.change(nameField, { target: { value: 'new-task' } });
 
-    const addButton = (await findByText('Add')).closest('button');
-    fireEvent.click(addButton!);
+    const addButton = await screen.findByRole('button', { name: 'Add' });
+    fireEvent.click(addButton);
 
-    await waitFor(() => expect(fetchMock.called('/api/server/raw_config', { method: Method.Post })).toBeTrue());
+    await waitFor(() =>
+      expect(fetchMock.called('/api/server/raw_config', { method: Method.Post })).toBeTrue(),
+    );
     expect(decodePostedConfig()).toContain('new-task');
   });
 
   it('removes a task from the tasks item picker', async () => {
-    const { findByText, findAllByLabelText } = renderWithWrapper(<TestConfig path="/config/tasks" />);
+    renderWithWrapper(<TestConfig path="/config/tasks" />);
 
-    await findByText('my-task');
-    const removeButtons = await findAllByLabelText('remove');
+    await screen.findByText('my-task');
+    const removeButtons = await screen.findAllByLabelText('remove');
     fireEvent.click(removeButtons[0]);
 
-    const confirmButton = (await findByText('Remove')).closest('button');
-    fireEvent.click(confirmButton!);
+    const confirmButton = await screen.findByRole('button', { name: 'Remove' });
+    fireEvent.click(confirmButton);
 
-    await waitFor(() => expect(fetchMock.called('/api/server/raw_config', { method: Method.Post })).toBeTrue());
+    await waitFor(() =>
+      expect(fetchMock.called('/api/server/raw_config', { method: Method.Post })).toBeTrue(),
+    );
     const posted = decodePostedConfig();
     expect(posted).not.toContain('my-task');
     expect(posted).toContain('my-template');

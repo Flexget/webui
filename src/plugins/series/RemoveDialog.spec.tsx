@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { fireEvent, waitFor, screen } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { renderWithWrapper } from 'utils/tests';
 import RemoveDialog from './RemoveDialog';
@@ -21,7 +21,6 @@ describe('plugins/series/RemoveDialog', () => {
       fetchMock.delete(`/api/series${path}`, 200).catch();
     });
     afterEach(() => {
-      cleanup();
       fetchMock.reset();
     });
 
@@ -33,25 +32,25 @@ describe('plugins/series/RemoveDialog', () => {
     );
 
     it('should find dialog when open', () => {
-      const { queryByRole } = renderWithWrapper(component);
+      renderWithWrapper(component);
 
-      expect(queryByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
     it('should not find dialog when closed', () => {
-      const { queryByRole } = renderWithWrapper(
+      renderWithWrapper(
         <Provider>
           <TestRemoveDialog onClose={handleClose} name={name} />,
         </Provider>,
       );
 
-      expect(queryByRole('dialog')).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
 
     it('should call request and close when pressing remove', async () => {
-      const { getByRole } = renderWithWrapper(component);
+      renderWithWrapper(component);
 
-      const submitButton = getByRole('button', { name: 'Remove' });
+      const submitButton = screen.getByRole('button', { name: 'Remove' });
 
       fireEvent.click(submitButton);
       await waitFor(() => {
@@ -61,9 +60,9 @@ describe('plugins/series/RemoveDialog', () => {
     });
 
     it('should only call close when pressing cancel', async () => {
-      const { getByRole } = renderWithWrapper(component);
+      renderWithWrapper(component);
 
-      const submitButton = getByRole('button', { name: 'Cancel' });
+      const submitButton = screen.getByRole('button', { name: 'Cancel' });
 
       fireEvent.click(submitButton);
       await waitFor(() => {

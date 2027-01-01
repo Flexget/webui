@@ -1,6 +1,6 @@
 import React, { FC, useEffect } from 'react';
 import { useContainer } from 'unstated-next';
-import { cleanup, render, fireEvent } from '@testing-library/react';
+import { render, fireEvent, screen } from '@testing-library/react';
 import { BaseProviders } from 'utils/tests';
 import { makeRawEntry } from 'core/entry/fixtures';
 import fetchMock from 'fetch-mock';
@@ -46,7 +46,6 @@ describe('plugins/lists/base/EntryList/EntryCard', () => {
     });
 
     afterEach(() => {
-      cleanup();
       fetchMock.reset();
     });
     const rawEntry = makeRawEntry();
@@ -69,14 +68,14 @@ describe('plugins/lists/base/EntryList/EntryCard', () => {
     );
 
     it('should call onRemoveClick when remove pressed', () => {
-      const { getByLabelText } = render(component, { wrapper });
-      fireEvent.click(getByLabelText('remove'));
+      render(component, { wrapper });
+      fireEvent.click(screen.getByLabelText('remove'));
       expect(handleRemoveClick).toHaveBeenCalled();
     });
 
     it('should call onInjectClick when inject pressed', () => {
-      const { getByLabelText } = render(component, { wrapper });
-      fireEvent.click(getByLabelText('inject'));
+      render(component, { wrapper });
+      fireEvent.click(screen.getByLabelText('inject'));
       expect(handleInjectClick).toHaveBeenCalled();
     });
   });

@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { cleanup, fireEvent, getNodeText, waitFor } from '@testing-library/react';
+import { fireEvent, getNodeText, waitFor, screen } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { renderWithWrapper } from 'utils/tests';
 import AppBar from 'core/layout/AppBar';
@@ -20,17 +20,16 @@ describe('plugins/series/shows', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
   describe('Header', () => {
     it('should change order when changing the value', async () => {
-      const { findAllByRole, getByLabelText } = renderWithWrapper(<TestShows />);
-      const dropdown = getByLabelText('Order');
+      renderWithWrapper(<TestShows />);
+      const dropdown = screen.getByLabelText('Order');
 
       fireEvent.mouseDown(dropdown);
-      const options = await findAllByRole('option');
+      const options = await screen.findAllByRole('option');
 
       expect(options).toHaveLength(2);
       expect(dropdown).toHaveTextContent(getNodeText(options[0]));
@@ -44,11 +43,11 @@ describe('plugins/series/shows', () => {
     });
 
     it('should change config when changing the value', async () => {
-      const { findAllByRole, getByLabelText } = renderWithWrapper(<TestShows />);
-      const dropdown = getByLabelText('Configured');
+      renderWithWrapper(<TestShows />);
+      const dropdown = screen.getByLabelText('Configured');
 
       fireEvent.mouseDown(dropdown);
-      const options = await findAllByRole('option');
+      const options = await screen.findAllByRole('option');
 
       expect(options).toHaveLength(3);
       expect(dropdown).toHaveTextContent(getNodeText(options[0]));
@@ -62,11 +61,11 @@ describe('plugins/series/shows', () => {
     });
 
     it('should change sortBy when changing the value', async () => {
-      const { findAllByRole, getByLabelText } = renderWithWrapper(<TestShows />);
-      const dropdown = getByLabelText('Sort By');
+      renderWithWrapper(<TestShows />);
+      const dropdown = screen.getByLabelText('Sort By');
 
       fireEvent.mouseDown(dropdown);
-      const options = await findAllByRole('option');
+      const options = await screen.findAllByRole('option');
 
       expect(options).toHaveLength(2);
       expect(dropdown).toHaveTextContent(getNodeText(options[0]));
