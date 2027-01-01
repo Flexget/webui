@@ -34,7 +34,7 @@ interface Props<T> {
   total: number;
 }
 
-const TaskTable = <T extends {}>({ total, headers, rows }: Props<T>) => {
+const TaskTable = <T extends object>({ total, headers, rows }: Props<T>) => {
   const {
     setFieldValue,
     values: { order, perPage, page, sortBy },

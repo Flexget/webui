@@ -1,8 +1,6 @@
 // NOTE: See https://developer.mozilla.org/en-US/docs/Web/API/WindowBase64/Base64_encoding_and_decoding
 // This is solution 2
 
-/* eslint-disable no-bitwise,no-nested-ternary,no-plusplus */
-
 function b64ToUint6(nChr: number) {
   return nChr > 64 && nChr < 91
     ? nChr - 65

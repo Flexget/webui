@@ -38,7 +38,7 @@ export const useDebounce = <T>(value: T, delay = 500) => {
 };
 
 export const useDebounceFormikSubmit = (delay?: number) => {
-  const { values, submitForm } = useFormikContext<{}>();
+  const { values, submitForm } = useFormikContext<Record<string, unknown>>();
 
   const debouncedValues = useDebounce(values, delay);
   useEffect(() => {

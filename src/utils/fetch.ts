@@ -21,12 +21,12 @@ interface ErrorBody {
   message: string;
 }
 
-export const camelize = <T>(obj: Object | Object[]) =>
-  humps.camelizeKeys<Object, T>(obj, {
+export const camelize = <T>(obj: object) =>
+  humps.camelizeKeys<object, T>(obj, {
     separator: '_',
   });
 
-export const snakeCase = <T>(obj: Object | Object[]): T =>
+export const snakeCase = <T>(obj: object): T =>
   humps.decamelizeKeys(obj, {
     split: /(?=[A-Z])/,
   });
