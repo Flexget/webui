@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { cleanup } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { renderWithWrapper } from 'utils/tests';
 import AppBar from 'core/layout/AppBar';
@@ -25,15 +25,14 @@ describe('plugins/lists/movies', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
   describe('contextual app bar', () => {
     it('should have title Managed List', () => {
-      const { queryByText } = renderWithWrapper(<TestEntryList />);
+      renderWithWrapper(<TestEntryList />);
 
-      expect(queryByText('Movie List', { selector: 'h6' })).toBeInTheDocument();
+      expect(screen.getByText('Movie List', { selector: 'h6' })).toBeInTheDocument();
     });
   });
 });

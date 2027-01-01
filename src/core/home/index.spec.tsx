@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { cleanup } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import AppBar from 'core/layout/AppBar';
 import { renderWithWrapper } from 'utils/tests';
 import { Home, Tv, Movie } from '@mui/icons-material';
@@ -35,31 +35,23 @@ registerPlugin('/movies', {
 });
 
 describe('core/home', () => {
-  afterEach(() => {
-    cleanup();
-  });
-
   it('should have title Managed List', () => {
-    const { queryByText } = renderWithWrapper(<TestHome />);
+    renderWithWrapper(<TestHome />);
 
-    expect(queryByText('Flexget Manager', { selector: 'h6' })).toBeInTheDocument();
+    expect(screen.getByText('Flexget Manager', { selector: 'h6' })).toBeInTheDocument();
   });
 
   it('should render plugin cards', () => {
-    const { queryByText } = renderWithWrapper(<TestHome />);
+    renderWithWrapper(<TestHome />);
 
-    expect(queryByText('Tasks')).toBeInTheDocument();
-    expect(queryByText('Series')).toBeInTheDocument();
-    expect(queryByText('Movies')).not.toBeInTheDocument();
+    expect(screen.getByText('Tasks')).toBeInTheDocument();
+    expect(screen.getByText('Series')).toBeInTheDocument();
+    expect(screen.queryByText('Movies')).not.toBeInTheDocument();
   });
 
   it('should have plugin links', () => {
-    const { queryAllByText } = renderWithWrapper(<TestHome />);
+    renderWithWrapper(<TestHome />);
 
-    const buttons = queryAllByText('See More');
-
-    expect(buttons).toHaveLength(1);
-
-    expect(buttons[0].closest('a')).toHaveAttribute('href', '/tasks');
+    expect(screen.getByRole('link', { name: 'See More' })).toHaveAttribute('href', '/tasks');
   });
 });

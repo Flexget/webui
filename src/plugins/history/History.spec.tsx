@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { cleanup } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { renderWithWrapper } from 'utils/tests';
 import AppBar from 'core/layout/AppBar';
@@ -21,15 +21,14 @@ describe('plugins/history', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
   describe('contextual app bar', () => {
     it('should have title History', () => {
-      const { queryByText } = renderWithWrapper(<TestHistory />);
+      renderWithWrapper(<TestHistory />);
 
-      expect(queryByText('History', { selector: 'h6' })).toBeInTheDocument();
+      expect(screen.getByText('History', { selector: 'h6' })).toBeInTheDocument();
     });
   });
 });

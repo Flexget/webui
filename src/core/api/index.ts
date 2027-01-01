@@ -81,7 +81,7 @@ export const useFlexgetStream = (url: string, method: Method = Method.Get) => {
   const baseURI = useRef(uriParser(document.baseURI));
 
   const connect = useCallback(
-    (body?: Object) => {
+    (body?: object) => {
       setReadyState(ReadyState.Connecting);
       setStream(
         oboe({

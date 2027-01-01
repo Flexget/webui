@@ -1,6 +1,6 @@
 import { FC, useEffect } from 'react';
 import { useNavigate, Routes, Route } from 'react-router-dom';
-import { cleanup, fireEvent, getNodeText, waitFor } from '@testing-library/react';
+import { fireEvent, getNodeText, waitFor, screen } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { renderWithWrapper } from 'utils/tests';
 import AppBar from 'core/layout/AppBar';
@@ -29,7 +29,6 @@ describe('plugins/series/episodes', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
@@ -41,12 +40,12 @@ describe('plugins/series/episodes', () => {
 
   describe('Header', () => {
     it('should change order when changing the value', async () => {
-      const { findAllByRole, getByLabelText } = renderWithWrapper(<TestEpisodes />);
+      renderWithWrapper(<TestEpisodes />);
 
-      const dropdown = getByLabelText('Order');
+      const dropdown = screen.getByLabelText('Order');
 
       fireEvent.mouseDown(dropdown);
-      const options = await findAllByRole('option');
+      const options = await screen.findAllByRole('option');
 
       expect(options).toHaveLength(2);
       expect(dropdown).toHaveTextContent(getNodeText(options[0]));

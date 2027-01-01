@@ -1,5 +1,5 @@
 import fetchMock from 'fetch-mock';
-import { cleanup, fireEvent } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { renderWithWrapper } from 'utils/tests';
 import Card from './Card';
 
@@ -10,13 +10,12 @@ describe('core/operations/Card', () => {
 
   afterEach(() => {
     fetchMock.reset();
-    cleanup();
   });
 
   it('should call reload when the button is clicked', () => {
-    const { getByText } = renderWithWrapper(<Card />);
+    renderWithWrapper(<Card />);
 
-    const button = getByText('Reload');
+    const button = screen.getByText('Reload');
 
     fireEvent.click(button);
 
@@ -30,26 +29,26 @@ describe('core/operations/Card', () => {
   });
 
   it('should open shutdown dialog', () => {
-    const { getByText, queryByRole } = renderWithWrapper(<Card />);
+    renderWithWrapper(<Card />);
 
-    const button = getByText('Shutdown');
+    const button = screen.getByText('Shutdown');
 
-    expect(queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     fireEvent.click(button);
 
-    expect(queryByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 
   it('should open database drawer', () => {
-    const { getByText, queryByText } = renderWithWrapper(<Card />);
+    renderWithWrapper(<Card />);
 
-    const button = getByText('Database');
+    const button = screen.getByText('Database');
 
-    expect(queryByText('DB Operations')).not.toBeInTheDocument();
+    expect(screen.queryByText('DB Operations')).not.toBeInTheDocument();
 
     fireEvent.click(button);
 
-    expect(queryByText('DB Operations')).toBeInTheDocument();
+    expect(screen.getByText('DB Operations')).toBeInTheDocument();
   });
 });

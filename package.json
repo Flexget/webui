@@ -8,7 +8,7 @@
     "start": "NODE_ENV=development webpack serve",
     "build": "NODE_ENV=production webpack",
     "debug": "DEBUG=true yarn build",
-    "lint": "eslint src",
+    "lint": "eslint src --max-warnings 0",
     "lint:css": "stylelint './src/**/*.js'",
     "test": "NODE_ENV=test jest",
     "test:watch": "jest --watch",

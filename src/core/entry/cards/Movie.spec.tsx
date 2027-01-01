@@ -1,4 +1,4 @@
-import { cleanup, waitFor } from '@testing-library/react';
+import { waitFor, screen } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { compose } from 'utils';
 import { normalizeMinutes } from 'utils/time';
@@ -17,7 +17,6 @@ describe('core/entry/cards/Movie', () => {
   afterEach(() => {
     fetchMock.reset();
     clearLookupCache();
-    cleanup();
   });
 
   const baseRawEntry = withMovieRawEntry(makeRawEntry());
@@ -25,15 +24,17 @@ describe('core/entry/cards/Movie', () => {
     const rawEntry = baseRawEntry;
     const entry = toMovieEntry(rawEntry);
     it('contains header', async () => {
-      const { findByText } = renderWithWrapper(<Card entry={entry} />);
+      renderWithWrapper(<Card entry={entry} />);
 
-      expect(await findByText(`${entry.movieName} (${entry.movieYear})`)).toBeInTheDocument();
+      expect(
+        await screen.findByText(`${entry.movieName} (${entry.movieYear})`),
+      ).toBeInTheDocument();
     });
 
     it('contains quality', async () => {
-      const { findByText } = renderWithWrapper(<Card entry={entry} />);
+      renderWithWrapper(<Card entry={entry} />);
 
-      expect(await findByText(entry.quality)).toBeInTheDocument();
+      expect(await screen.findByText(entry.quality)).toBeInTheDocument();
     });
   });
 
@@ -41,25 +42,27 @@ describe('core/entry/cards/Movie', () => {
     const rawEntry = compose(withTraktFields, withTMDBFields)(baseRawEntry);
     const entry = toMovieEntry(rawEntry);
     it('contains header', async () => {
-      const { findByText } = renderWithWrapper(<Card entry={entry} />);
+      renderWithWrapper(<Card entry={entry} />);
 
-      expect(await findByText(`${entry.movieName} (${entry.movieYear})`)).toBeInTheDocument();
+      expect(
+        await screen.findByText(`${entry.movieName} (${entry.movieYear})`),
+      ).toBeInTheDocument();
     });
 
     it('contains quality, runtime, and genres', async () => {
-      const { findByText } = renderWithWrapper(<Card entry={entry} />);
+      renderWithWrapper(<Card entry={entry} />);
 
       expect(
-        await findByText(
+        await screen.findByText(
           `${entry.quality}${normalizeMinutes(entry.runtime ?? 0)}${entry.genres?.join(' ')}`,
         ),
       ).toBeInTheDocument();
     });
 
     it('contains description', async () => {
-      const { findByText } = renderWithWrapper(<Card entry={entry} />);
+      renderWithWrapper(<Card entry={entry} />);
 
-      expect(await findByText(`${entry.description}`)).toBeInTheDocument();
+      expect(await screen.findByText(`${entry.description}`)).toBeInTheDocument();
     });
   });
 
@@ -88,8 +91,12 @@ describe('core/entry/cards/Movie', () => {
     renderWithWrapper(<Card entry={entry} />);
 
     await waitFor(() => {
-      expect(fetchMock.calls().filter(([url]) => String(url).includes('/api/tmdb/movies'))).toHaveLength(1);
-      expect(fetchMock.calls().filter(([url]) => String(url).includes('/api/trakt/movies'))).toHaveLength(0);
+      expect(
+        fetchMock.calls().filter(([url]) => String(url).includes('/api/tmdb/movies')),
+      ).toHaveLength(1);
+      expect(
+        fetchMock.calls().filter(([url]) => String(url).includes('/api/trakt/movies')),
+      ).toHaveLength(0);
     });
   });
 });

@@ -1,5 +1,5 @@
 import { FC, useEffect } from 'react';
-import { cleanup } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useNavigate, Routes, Route } from 'react-router-dom';
 import fetchMock from 'fetch-mock';
 import { renderWithWrapper } from 'utils/tests';
@@ -37,7 +37,6 @@ describe('plugins/tasks', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
@@ -48,9 +47,9 @@ describe('plugins/tasks', () => {
       ${'executions'} | ${'Task Executions'}           | ${'/tasks/1'}
     `('$name', ({ title, path }) => {
       it(`should have title ${title} on ${path}`, async () => {
-        const { findByText } = renderWithWrapper(<TestTasks path={path} />);
+        renderWithWrapper(<TestTasks path={path} />);
 
-        expect(await findByText(title, { selector: 'h6' })).toBeInTheDocument();
+        expect(await screen.findByText(title, { selector: 'h6' })).toBeInTheDocument();
       });
     });
   });

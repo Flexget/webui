@@ -1,5 +1,5 @@
 import { FC, useEffect } from 'react';
-import { cleanup } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { useNavigate, Routes, Route } from 'react-router-dom';
 import fetchMock from 'fetch-mock';
 import { renderWithWrapper } from 'utils/tests';
@@ -36,7 +36,6 @@ describe('plugins/series', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
@@ -47,9 +46,9 @@ describe('plugins/series', () => {
       ${'episodes'} | ${'Episodes'} | ${'/series/1'}
     `('$name', ({ title, path }) => {
       it(`should have title ${title} on ${path}`, async () => {
-        const { findByText } = renderWithWrapper(<TestSeries path={path} />);
+        renderWithWrapper(<TestSeries path={path} />);
 
-        expect(await findByText(title, { selector: 'h6' })).toBeInTheDocument();
+        expect(await screen.findByText(title, { selector: 'h6' })).toBeInTheDocument();
       });
     });
   });

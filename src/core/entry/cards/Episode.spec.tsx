@@ -1,7 +1,7 @@
 import fetchMock from 'fetch-mock';
 import { compose } from 'utils';
 import { renderWithWrapper } from 'utils/tests';
-import { cleanup, waitFor } from '@testing-library/react';
+import { waitFor, screen } from '@testing-library/react';
 import { RawEpisodeEntry } from 'core/entry/fields/episodes';
 import {
   makeRawEntry,
@@ -29,7 +29,6 @@ describe('core/entry/cards/Episode', () => {
   afterEach(() => {
     fetchMock.reset();
     clearLookupCache();
-    cleanup();
   });
 
   const baseRawEntry = withEpisodeRawEntry(makeRawEntry());
@@ -40,19 +39,19 @@ describe('core/entry/cards/Episode', () => {
     };
     const entry = toEpisodeEntry(rawEntry);
     it('contains header', async () => {
-      const { findByText } = renderWithWrapper(<Card entry={entry} />);
+      renderWithWrapper(<Card entry={entry} />);
 
       expect(
-        await findByText(`${entry.seriesName} - ${entry.episodeName} - ${entry.seriesId}`, {
+        await screen.findByText(`${entry.seriesName} - ${entry.episodeName} - ${entry.seriesId}`, {
           selector: 'h2',
         }),
       ).toBeInTheDocument();
     });
 
     it('has quality', async () => {
-      const { findByText } = renderWithWrapper(<Card entry={entry} />);
+      renderWithWrapper(<Card entry={entry} />);
 
-      expect(await findByText(entry.quality, { selector: 'span' })).toBeInTheDocument();
+      expect(await screen.findByText(entry.quality, { selector: 'span' })).toBeInTheDocument();
     });
   });
 
@@ -65,20 +64,20 @@ describe('core/entry/cards/Episode', () => {
     const entry = toEpisodeEntry(rawEntry);
     const series = toSeriesEntry(rawEntry);
     it('contains header', async () => {
-      const { findByText } = renderWithWrapper(<Card entry={entry} />);
+      renderWithWrapper(<Card entry={entry} />);
 
       expect(
-        await findByText(`${series.seriesName} - ${entry.episodeName} - ${entry.seriesId}`, {
+        await screen.findByText(`${series.seriesName} - ${entry.episodeName} - ${entry.seriesId}`, {
           selector: 'h2',
         }),
       ).toBeInTheDocument();
     });
 
     it('has quality, contentRating, and genres', async () => {
-      const { findByText } = renderWithWrapper(<Card entry={entry} />);
+      renderWithWrapper(<Card entry={entry} />);
 
       expect(
-        await findByText(
+        await screen.findByText(
           `${entry.quality}${series.network}${series.contentRating}${series.genres?.join(' ')}`,
           {
             selector: 'span',
@@ -88,10 +87,10 @@ describe('core/entry/cards/Episode', () => {
     });
 
     it('has description', async () => {
-      const { findByText } = renderWithWrapper(<Card entry={entry} />);
+      renderWithWrapper(<Card entry={entry} />);
 
       expect(
-        await findByText(`${entry.description}`, {
+        await screen.findByText(`${entry.description}`, {
           selector: 'p',
         }),
       ).toBeInTheDocument();

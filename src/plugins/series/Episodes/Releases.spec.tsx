@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react';
 import fetchMock from 'fetch-mock';
 import { renderWithWrapper } from 'utils/tests';
 import Releases from './Releases';
@@ -26,8 +27,8 @@ describe('series/episodes/Releases', () => {
   });
 
   it('should render properly', async () => {
-    const { findByText } = renderWithWrapper(<TestReleases showId={1} episodeId={2} />);
+    renderWithWrapper(<TestReleases showId={1} episodeId={2} />);
 
-    expect(await findByText(release.title)).toBeInTheDocument();
+    expect(await screen.findByText(release.title)).toBeInTheDocument();
   });
 });

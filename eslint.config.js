@@ -13,6 +13,8 @@ const globals = require('globals');
 module.exports = tseslint.config(
   { ignores: ['dist/', 'node_modules/', '**/*.d.ts'] },
 
+  { linterOptions: { reportUnusedDisableDirectives: 'error' } },
+
   // TypeScript base rules
   ...tseslint.configs.recommended,
 
@@ -59,10 +61,10 @@ module.exports = tseslint.config(
       ],
       '@typescript-eslint/prefer-nullish-coalescing': 'error',
       '@typescript-eslint/prefer-optional-chain': 'error',
-      '@typescript-eslint/unified-signatures': 'warn',
-      '@typescript-eslint/no-empty-object-type': 'warn',
+      '@typescript-eslint/unified-signatures': 'error',
+      '@typescript-eslint/no-empty-object-type': 'error',
       '@typescript-eslint/no-require-imports': 'off',
-      '@typescript-eslint/no-wrapper-object-types': 'warn',
+      '@typescript-eslint/no-wrapper-object-types': 'error',
 
       // Import
       'no-restricted-imports': [
@@ -95,7 +97,7 @@ module.exports = tseslint.config(
       'react/static-property-placement': 'off',
 
       // React Hooks
-      'react-hooks/exhaustive-deps': 'warn',
+      'react-hooks/exhaustive-deps': 'error',
       'react-hooks/rules-of-hooks': 'error',
 
       // A11y
@@ -121,14 +123,14 @@ module.exports = tseslint.config(
       ...jest.configs['flat/recommended'].rules,
       ...jestDom.configs['flat/recommended'].rules,
       ...testingLibrary.configs['flat/react'].rules,
-      'jest/no-conditional-expect': 'warn',
-      'jest/no-test-prefixes': 'warn',
-      'jest/valid-title': 'warn',
-      'testing-library/no-container': 'warn',
-      'testing-library/no-manual-cleanup': 'warn',
-      'testing-library/no-node-access': 'warn',
-      'testing-library/prefer-presence-queries': 'warn',
-      'testing-library/prefer-screen-queries': 'warn',
+      'jest/no-conditional-expect': 'error',
+      'jest/no-test-prefixes': 'error',
+      'jest/valid-title': 'error',
+      'testing-library/no-container': 'error',
+      'testing-library/no-manual-cleanup': 'error',
+      'testing-library/no-node-access': 'error',
+      'testing-library/prefer-presence-queries': 'error',
+      'testing-library/prefer-screen-queries': 'error',
     },
   },
 );

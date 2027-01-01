@@ -1,14 +1,10 @@
-import { cleanup, render } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { Formik } from 'formik';
 import { themed } from 'utils/tests';
 import { ReadyState } from 'core/api';
 import Header from './Header';
 
 describe('plugins/log/Header', () => {
-  afterEach(() => {
-    cleanup();
-  });
-
   it('renders correctly', () => {
     const { container } = render(
       themed(

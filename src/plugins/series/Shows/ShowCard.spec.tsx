@@ -1,4 +1,4 @@
-import { cleanup, fireEvent } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { renderWithWrapper } from 'utils/tests';
 import fetchMock from 'fetch-mock';
 import ShowCard from './ShowCard';
@@ -21,7 +21,6 @@ describe('plugins/series/shows', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
@@ -35,8 +34,8 @@ describe('plugins/series/shows', () => {
   const component = <TestShowCard show={show} onRemoveClick={handleRemoveClick} />;
 
   it('should call onRemoveClick when remove pressed', () => {
-    const { getByLabelText } = renderWithWrapper(component);
-    fireEvent.click(getByLabelText('remove'));
+    renderWithWrapper(component);
+    fireEvent.click(screen.getByLabelText('remove'));
     expect(handleRemoveClick).toHaveBeenCalled();
   });
 });

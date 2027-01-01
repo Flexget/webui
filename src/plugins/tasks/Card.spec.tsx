@@ -1,5 +1,5 @@
 import fetchMock from 'fetch-mock';
-import { cleanup } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { renderWithWrapper } from 'utils/tests';
 import Card from './Card';
 
@@ -27,28 +27,27 @@ describe('plugins/tasks/Card', () => {
   });
 
   afterEach(() => {
-    cleanup();
     fetchMock.reset();
   });
 
   it('should render task queue quanity', async () => {
-    const { findByText } = renderWithWrapper(<Card />);
+    renderWithWrapper(<Card />);
 
-    expect(await findByText('1 in Queue')).toBeInTheDocument();
+    expect(await screen.findByText('1 in Queue')).toBeInTheDocument();
   });
 
-  it('should have the right plugin executing ', async () => {
-    const { findByText } = renderWithWrapper(<Card />);
+  it('should have the right plugin executing', async () => {
+    renderWithWrapper(<Card />);
 
-    const el = (await findByText('Currently Executing')).closest('p');
-    expect(el).toBeInTheDocument();
-    expect(el).toHaveTextContent(': task');
+    const el = await screen.findByText(': task', { selector: 'p' });
+    expect(el).toHaveTextContent('Currently Executing: task');
   });
 
-  it('should display last task execution properly ', async () => {
-    const { findByText } = renderWithWrapper(<Card />);
+  it('should display last task execution properly', async () => {
+    renderWithWrapper(<Card />);
 
-    const el = (await findByText('Last Task Execution')).closest('p');
+    const el = await screen.findByText(/^: task \(/, { selector: 'p' });
+    expect(el).toHaveTextContent('Last Task Execution');
     expect(el).toBeInTheDocument();
     expect(el).toHaveTextContent(`: task (${lastExecutionTime.toLocaleString()})`);
   });
